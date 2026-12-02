@@ -1,0 +1,17 @@
+{
+  "description": "Event contains one or more public DNS resolvers (expressed as hostname) as attribute with an IDS flag set",
+  "list": [
+    "0.it4tech.ru",
+    "dns.google",
+    "dns.quad9.net"
+  ],
+  "matching_attributes": [
+    "hostname",
+    "domain",
+    "url",
+    "domain|ip"
+  ],
+  "name": "List of known public DNS resolvers expressed as hostname",
+  "type": "hostname",
+  "version": 20240615
+}

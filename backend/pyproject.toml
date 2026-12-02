@@ -1,0 +1,100 @@
+[project]
+name = "tia"
+version = "0.1.0"
+description = "PivotHunter: agentic adversary-infrastructure hunting, from IOCs to Athar rules (codename tia)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.27.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.0",
+    "redis>=5.2.0",
+    "arq>=0.26.0",
+    "keyring>=25.5.0",
+    "typer>=0.14.0",
+    "structlog>=24.4.0",
+    "pyyaml>=6.0.0",
+    "anthropic>=1.0",
+    "jsonschema>=4.23",
+    "jinja2>=3.1.6",
+    "stix2>=3.0.2",
+    "stix2-validator>=3.3.1",
+    "argon2-cffi>=25.1.0",
+    "yara-x>=1.22.1",
+    # T2.18.b: parse CCADB CA certificates (public-CA noise list); already locked transitively.
+    "cryptography>=50.0.2",
+    "langgraph>=1.2.20",
+    "langgraph-checkpoint-postgres>=3.2.0",
+    "psycopg[binary]>=3.2.0",
+    "google-re2>=1.1.20251105",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "httpx>=0.27.0",
+    "aiosqlite>=0.20.0",
+    "bandit>=1.8.0",
+    "pip-audit>=2.7.0",
+    "types-pyyaml>=6.0",
+    "types-jsonschema>=4.26.0.20261006",
+]
+
+[project.scripts]
+tia = "tia.cli.main:app"
+pivothunter = "tia.cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tia"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["."]  # `tia` and `tests` are first-party
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tia/api/routes/*.py" = ["B008"]
+"tia/cli/*.py" = ["B008"]  # Typer declares options as call defaults
+"alembic/versions/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["tia"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+# stix2 / stix2-validator ship no py.typed marker; their APIs are used through plain constructors.
+[[tool.mypy.overrides]]
+module = ["stix2.*", "stix2validator.*"]
+ignore_missing_imports = true
+
+# google-re2 (T2.25, the RE2 binding of the RE2 authors, BSD) ships no py.typed marker.
+[[tool.mypy.overrides]]
+module = ["re2"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,39 @@
+{
+  "id": "62973ff62098420ab08053d95fdce359",
+  "created": 1793372844,
+  "model": "mistral-small-2603",
+  "usage": {
+    "prompt_tokens": 104,
+    "total_tokens": 127,
+    "completion_tokens": 23,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "service_tier": "standard"
+  },
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "SFkZQ3kMp",
+            "type": "function",
+            "function": {
+              "name": "lookup_ip",
+              "arguments": "{\"ip\": \"198.51.100.23\"}"
+            },
+            "index": 0
+          }
+        ],
+        "content": ""
+      }
+    }
+  ]
+}

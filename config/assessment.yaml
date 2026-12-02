@@ -1,0 +1,83 @@
+# Assessment validator rules (code review F-006 / F-020, T1.40), read by
+# backend/tia/assessment/validator.py. The LLM's assessment text is checked, never trusted
+# (spec §6.5, §9.2 rule 6). Strict schema, fail closed: a typo here stops the service.
+# HUMAN-REVIEW(HR-14): the analyst tunes these lists (review queue #59, T1.40).
+
+# --- (ANALYST TUNING) -------------------------------------------------------------------------
+
+# Every sentence of these fields must cite evidence ([E:n]). `error` rejects the draft, `warn`
+# only tells the analyst. The narrative warns: the recorded drafts (eval, 2026-11) state the
+# computed metrics in uncited sentences ("the members show full temporal coherence").
+citation_per_sentence:
+  error: [summary]
+  warn: [narrative]
+
+# A sentence matching one of these (case-insensitive regex, anchored at its start) may stand
+# without a citation: it says what is missing, not what is true.
+uncited_hedges:
+  - "no (?:evidence|link|observation|trait|data)\\b"
+  - "nothing (?:in the evidence|ties|links)\\b"
+  - "there is no\\b"
+  - "the evidence (?:does not|cannot)\\b"
+
+# Attribution is the riskiest claim. A sentence that names one of these, an actor code
+# (APT28, TA505, UNC2452, FIN7, DEV-0537, Storm-0558) or "attributed to <Name>" must cite an
+# evidence item of a type in `attribution_types`; TIA links infrastructure, it does not attribute.
+named_actors:
+  - Lazarus
+  - Kimsuky
+  - Andariel
+  - BlueNoroff
+  - TraderTraitor
+  - Sandworm
+  - Turla
+  - Gamaredon
+  - Volt Typhoon
+  - Salt Typhoon
+  - Mustang Panda
+  - Fancy Bear
+  - Cozy Bear
+  - Charming Kitten
+  - MuddyWater
+  - OilRig
+  - Scattered Spider
+  - Cobalt Strike
+  - Sliver
+  - Brute Ratel
+  - Havoc
+  - Mythic
+  - Pikabot
+  - Qakbot
+  - Emotet
+  - IcedID
+attribution_types: [opencti_object]
+
+# Next steps must be passive (spec §9 OPSEC): a step naming one of these is rejected. Plain
+# words, matched case-insensitively on word boundaries.
+active_step_terms:
+  - nmap
+  - masscan
+  - zmap
+  - port scan
+  - port-scan
+  - active scan
+  - active scanning
+  - scan the host
+  - scan the ip
+  - probe
+  - connect to
+  - browse to
+  - visit the site
+  - visit the page
+  - curl
+  - wget
+  - download from
+  - submit to urlscan
+  - banner grab
+  - fingerprint the host directly
+
+# Arguing a confidence this many levels away from the computed one needs at least
+# `min_citations` distinct evidence ids in the justification, one of them listed as decisive.
+confidence_shift:
+  levels: 2
+  min_citations: 2

@@ -1,0 +1,46 @@
+# Live DNS through a public DoH resolver (tia/gateway/sources/dns). Free, no key.
+# opsec `active` (analyst decision 2026-10-31): the analyst's IP never talks to the domain's
+# nameservers, but an uncached query reaches the authoritative server, which the adversary may
+# run. Off unless TIA_ACTIVE_TRANSFORMS=true; never in the enrichment wave or the agent's plans.
+# Passive alternatives: virustotal.domain_report / *_resolutions (pDNS), rdap (NS), shodan.ip_host.
+transforms:
+  - id: dns.domain_resolve
+    input: domain
+    output: [ipv4, ipv6, domain]
+    source: dns
+    params: {call: resolve}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 20
+    opsec: active
+    description: Current A/AAAA records of the domain (and its CNAME chain), via a public DoH resolver.
+  - id: dns.domain_ns
+    input: domain
+    output: [nameserver]
+    source: dns
+    params: {call: ns}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 20
+    opsec: active
+    description: Current NS records of the domain (only for zone apexes; subdomains usually have none).
+  - id: dns.ip_ptr
+    input: ipv4
+    output: [domain]
+    source: dns
+    params: {call: ptr}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 10
+    opsec: active
+    description: Reverse DNS (PTR) of the IPv4 address. Set by the IP owner; it does not prove the name points back.
+  - id: dns.ipv6_ptr
+    input: ipv6
+    output: [domain]
+    source: dns
+    params: {call: ptr}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 10
+    opsec: active
+    description: Reverse DNS (PTR) of the IPv6 address. Set by the IP owner; it does not prove the name points back.

@@ -1,0 +1,90 @@
+# urlscan.io Search API (tia/gateway/sources/urlscan). SEARCH ONLY: the client has no code path
+# to POST /api/v1/scan/ — never submit scans (analyst rule 2026-11-01). The key allows 1,000
+# searches/day (HR-05); each transform costs one search (`cost.quota_requests`), counted against
+# `urlscan_daily_search_budget` from the api_calls table (UTC day, like urlscan's own reset).
+# The agent planner uses them like any passive transform (`planner: auto`, analyst
+# 2026-11-21; each pivot waited for an approval from 2026-11-04). One search carries `total` (exact up
+# to 10,000, then `has_more`) plus the first page (size = fanout_threshold, capped at 100); above
+# the threshold the hits aggregate on the input entity instead of flooding the graph. Free
+# accounts search only the last 365 days (`search_date_limit_days`, verified live 2026-11-01).
+# Docs: https://docs.urlscan.io/apis/urlscan-openapi/search ,
+# https://docs.urlscan.io/pages/search-api-reference ,
+# https://docs.urlscan.io/pages/api-rate-limits (all checked + live 2026-11-01).
+transforms:
+  - id: urlscan.domain_scans
+    input: domain
+    output: [domain, ipv4, ipv6, asn, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: domain
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Historical urlscan.io scans that contacted this domain or a subdomain of it (1 search from the daily budget).
+  - id: urlscan.page_domain_scans
+    input: domain
+    output: [domain, ipv4, ipv6, asn, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: page.domain
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: high
+    fanout_threshold: 50
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Scans whose final page is on this exact domain (page.domain) - the site itself was scanned (1 search).
+  - id: urlscan.ipv4_scans
+    input: ipv4
+    output: [domain, ipv4, asn, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: ip
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Historical scans that contacted this IPv4 address (1 search).
+  - id: urlscan.ipv6_scans
+    input: ipv6
+    output: [domain, ipv6, asn, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: ip
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Historical scans that contacted this IPv6 address (1 search).
+  - id: urlscan.asn_scans
+    input: asn
+    output: [domain, ipv4, ipv6, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: asn
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: low
+    fanout_threshold: 25  # an ASN is contacted by a huge number of scans
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Historical scans that contacted this ASN (1 search; usually a big fan-out, aggregated).
+  - id: urlscan.url_scans
+    input: url
+    output: [domain, ipv4, ipv6, asn, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: task.url
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: high
+    fanout_threshold: 25
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Scans of this exact URL (task.url), e.g. repeated phishing page submissions (1 search).
+  - id: urlscan.file_hash_scans
+    input: file_hash
+    output: [domain, ipv4, ipv6, asn, url, urlscan_scan, http_header]
+    source: urlscan
+    filter: files.sha256
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 25
+    opsec: passive
+    planner: auto  # analyst 2026-11-21 (was approval, 2026-11-04); daily cap still applies
+    description: Scans that downloaded a file with this SHA-256 (files.sha256); needs the SHA-256 of the hash (1 search).

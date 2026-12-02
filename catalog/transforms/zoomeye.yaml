@@ -1,0 +1,117 @@
+# ZoomEye `/v2/search` (tia/gateway/sources/zoomeye). Checked live with the analyst's key on
+# 2026-11-28: one point per record returned, a query with no hit is free, there is no free count
+# (`pagesize: 0` returns and charges 10). Every transform probes with one record (the answer
+# carries the total), keeps that record when the total is 1, and searches only when
+# 1 < total <= `fanout_threshold` (100 at most, one point a record). A pivot is recorded at its
+# worst case (`quota_requests: 2`) against `zoomeye_daily_request_budget` (config, ANALYST
+# TUNING). Analyst 2026-11-28: "Auto, daily cap", with caps above Shodan's (the allowance is
+# larger); fan-outs of 100, analyst 2026-11-28 (review queue #68: "on peut augmenter à 100").
+# ZoomEye returns certificates as text (no fingerprint): its results never add an
+# `x509_certificate`; `cert_to_hosts` searches by the SHA-1 the graph already holds.
+# Pivot strengths follow the matching Shodan transforms.
+transforms:
+  - id: zoomeye.ip_services
+    input: ipv4
+    output: [ipv4, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: ip
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 100  # a shared IP (1.1.1.1: 28,823 records) is probed, not searched
+    opsec: passive
+    planner: auto
+    description: What ZoomEye scanned on this IPv4 address (services, JARM, Server header, names served on it). Probes first; searches within the fan-out.
+  - id: zoomeye.ipv6_services
+    input: ipv6
+    output: [ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: ip
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: What ZoomEye scanned on this IPv6 address. Probes first; searches within the fan-out.
+  - id: zoomeye.domain_services
+    input: domain
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: domain
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: The IPs where ZoomEye served this domain name or its subdomains, with what they served. Probes first; searches within the fan-out.
+  - id: zoomeye.cert_to_hosts
+    input: x509_certificate
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: ssl.cert.fingerprint
+    value_from: attributes.sha1
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: high
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: Hosts presenting this exact certificate (by its SHA-1, the fingerprint ZoomEye indexes). Probes first; searches within the fan-out.
+  - id: zoomeye.jarm_to_hosts
+    input: jarm
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: ssl.jarm
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: low  # a JARM is a TLS stack's, shared by every server built the same way
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: Hosts with this JARM TLS fingerprint. Probes first; searches within the fan-out.
+  - id: zoomeye.favicon_to_hosts
+    input: favicon_mmh3
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: iconhash
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: Hosts serving a favicon with this mmh3 hash (Shodan's algorithm; counted live). Probes first; searches within the fan-out.
+  - id: zoomeye.cert_cn_to_hosts
+    input: cert_cn
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: ssl.cert.subject.cn
+    input_role: subject
+    params: {match: exact}
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: low  # default hostnames (WIN-…) are shared by many unrelated hosts
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: Hosts whose certificate subject CN is exactly this value (`==`, case-sensitive). Probes first; searches within the fan-out.
+  - id: zoomeye.cert_issuer_cn_to_hosts
+    input: cert_cn
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: ssl.cert.issuer.cn
+    input_role: issuer
+    params: {match: exact}
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: high  # as shodan.cert_issuer_cn_to_hosts (analyst 2026-11-28, queue #63 option B); public CA names are hidden and blocked by the noise policy
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: Hosts whose certificate issuer CN is exactly this value (a private CA's name). Probes first; searches within the fan-out.
+  - id: zoomeye.http_header_to_hosts
+    input: http_header
+    output: [ipv4, ipv6, asn, domain, jarm, http_header]
+    source: zoomeye
+    filter: http.header.server
+    params: {match: exact}
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: low  # common Server values match millions of hosts; the probe stops them
+    fanout_threshold: 100
+    opsec: passive
+    planner: auto
+    description: Hosts whose Server header is exactly this value (Server header tokens only). Probes first; searches within the fan-out.

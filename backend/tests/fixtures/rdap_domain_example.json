@@ -1,0 +1,27 @@
+{
+  "objectClassName": "domain",
+  "handle": "EXAMPLE.COM",
+  "ldhName": "EXAMPLE.COM",
+  "status": ["client delete prohibited"],
+  "entities": [
+    {
+      "objectClassName": "entity",
+      "handle": "REG-EXAMPLE",
+      "roles": ["registrar"],
+      "vcardArray": [
+        "vcard",
+        [
+          ["version", {}, "text", "4.0"],
+          ["fn", {}, "text", "Example Registrar Inc."]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {"objectClassName": "nameserver", "ldhName": "NS1.EXAMPLE.COM"},
+    {"objectClassName": "nameserver", "ldhName": "NS2.EXAMPLE.COM"}
+  ],
+  "events": [
+    {"eventAction": "registration", "eventDate": "1995-08-14T04:00:00Z"}
+  ]
+}

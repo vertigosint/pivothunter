@@ -1,0 +1,168 @@
+# Shodan search transforms follow the source-shodan credit policy: a free `count` first; the
+# 1-credit `search` runs only when 0 < total <= min(fanout_threshold, 100). Above that, the
+# result is aggregated on the input entity (counts + facets) and not expanded.
+transforms:
+  - id: shodan.ip_host
+    input: ipv4
+    output: [ipv4, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 25  # a host lookup lists one host's services, not a fan-out
+    opsec: passive
+    description: Services, certificates and fingerprints Shodan saw on this IPv4 address (free).
+  - id: shodan.ipv6_host
+    input: ipv6
+    output: [ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 25  # a host lookup lists one host's services, not a fan-out
+    opsec: passive
+    description: Services, certificates and fingerprints Shodan saw on this IPv6 address (free).
+  - id: shodan.cert_to_hosts
+    input: x509_certificate
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: ssl.cert.fingerprint
+    value_from: attributes.sha1
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: high
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts presenting this exact certificate (needs its SHA-1, see crtsh.cert_fingerprint).
+  - id: shodan.jarm_to_hosts
+    input: jarm
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: ssl.jarm
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: low
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts with the same JARM (weak alone; combine with another feature).
+  - id: shodan.favicon_to_hosts
+    input: favicon_mmh3
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: http.favicon.hash
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts serving the same favicon (Shodan mmh3).
+  - id: shodan.body_hash_to_hosts
+    input: http_body_hash
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: http.html_hash
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: high
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts returning the same HTML body (Shodan html_hash).
+  - id: shodan.headers_hash_to_hosts
+    input: http_headers_fp
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: http.headers_hash
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts returning the same set of HTTP headers (Shodan headers_hash).
+  # T2.18.b (ADR-0006): pivots on screened tokens. The planner only sees a token once the screener
+  # (and, when needed, the LLM classifier) has cleared it. Filters checked live 2026-11-05.
+  - id: shodan.cert_cn_to_hosts
+    input: cert_cn
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: ssl.cert.subject.cn
+    input_role: subject
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: low  # default hostnames (WIN-…) are shared by many unrelated hosts
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts whose certificate subject CN is this token (a hostname-like CN that is not a domain, e.g. WIN-JG1E0O7FSBS). Weak alone; check the count first.
+  # T2.19.a: the issuer CN of a private CA (mkcert, an operator's own CA) ties every leaf it signed,
+  # whatever their subjects. Public CAs never get here: their names are hidden noise (`public_ca`).
+  # `ssl.cert.issuer.cn` is on the official filter page (checked 2026-10-30, FILTERS in the client).
+  - id: shodan.cert_issuer_cn_to_hosts
+    input: cert_cn
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: ssl.cert.issuer.cn
+    input_role: issuer
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: high  # analyst 2026-11-28, review queue #63 option B: a private CA's issuer is identity evidence (infra-pivoting v2); public CA names are hidden and blocked by the noise policy, and a name counted on many hosts stays weak by prevalence
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts whose certificate was issued by a CA with this CN (a private or self-made CA such as mkcert). Strong when the count is small; a default CA name is shared widely.
+  - id: shodan.cert_org_to_hosts
+    input: cert_org
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: ssl
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: low  # default orgs (Internet Widgits Pty Ltd) are very common
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts whose certificate text contains this organisation (Shodan `ssl` full-text; there is no O filter). Weak alone; combine with another feature.
+  # ADR-0008: the certificate OU. mkcert writes the `user@machine` that issued a leaf there, so
+  # one CA key copied to several operator machines shows several subject OUs. Shodan has no OU
+  # filter; the `ssl` full text covers it (verified live 2026-11-13 with free counts:
+  # `ssl:"halid@halid-Raider-GE78-HX-14VIG (Halid)"` -> 2 hosts, as many as the issuer CN).
+  - id: shodan.cert_ou_to_hosts
+    input: cert_ou
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: ssl
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: medium  # a user@machine OU names one machine; generic OUs (IT, Domain Control Validated) are caught by the count first
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts whose certificate text contains this OU (Shodan `ssl` full text; there is no OU filter). Strong when it names a user and a machine (mkcert); a generic department name is shared widely.
+  - id: shodan.banner_hash_to_hosts
+    input: banner_hash
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: hash
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    description: Hosts whose non-HTTP banner (SSH, FTP…) has exactly this Shodan banner hash.
+  # T2.18.d (ADR-0006): a cleared `http_header` token (`Server: X`) is searchable as a Shodan
+  # full-text phrase — the `text` pseudo-field, rendered as a bare quoted phrase. Shodan has no
+  # header-text filter; the phrase searches the banner `data`. Verified live 2026-11-05 with a
+  # free count: "Server: NetDNA-cache/2.2" -> 241 hosts.
+  - id: shodan.http_header_to_hosts
+    input: http_header
+    output: [ipv4, ipv6, asn, domain, x509_certificate, jarm, favicon_mmh3, http_body_hash, http_headers_fp, ssh_host_key_fp, cert_cn, cert_org, cert_ou, banner_hash, http_header]
+    source: shodan
+    filter: text
+    cost: {api_credits: 1, free_probe: count}
+    pivot_strength_prior: low  # common Server values (nginx, cloudflare) match millions of hosts; the count-first rule aggregates them
+    fanout_threshold: 50
+    opsec: passive
+    description: "Hosts whose banner contains this header line as full text (e.g. a Server header value). Weak alone for common values; check the count first."
+  - id: shodan.domain_resolve
+    input: domain
+    output: [domain, ipv4, ipv6]
+    source: shodan
+    params: {op: dns_resolve}
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 10
+    opsec: passive
+    description: Current A/AAAA resolution of this domain from Shodan's own DNS database (GET /dns/resolve) - free (no query credit, verified live 2026-11-01) and passive (no query reaches the domain's nameservers).
+  - id: shodan.domain_dns_records
+    input: domain
+    output: [domain, ipv4, ipv6, nameserver]
+    source: shodan
+    params: {op: dns_domain}
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 100
+    opsec: passive
+    description: Shodan's cached DNS records for this domain (GET /dns/domain/{domain}) - subdomains, A/AAAA with last_seen, NS, CNAME, MX/TXT (quarantined text). Free (no query credit, verified live 2026-11-01), passive.

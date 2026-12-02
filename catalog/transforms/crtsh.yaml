@@ -1,0 +1,31 @@
+transforms:
+  - id: crtsh.domain_to_certs
+    input: domain
+    output: [x509_certificate, domain, email]
+    source: crtsh
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 200
+    opsec: passive
+    description: Certificates logged in CT for the domain, and the names (SANs) they cover.
+  - id: crtsh.subdomains_via_certs
+    input: domain
+    output: [x509_certificate, domain, email]
+    source: crtsh
+    params: {include_subdomains: true}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 200  # crt.sh returns at most 500 certs: keep the threshold below that cap
+    opsec: passive
+    description: Certificates for the domain and all its subdomains (%.domain), revealing hostnames.
+  - id: crtsh.cert_fingerprint
+    input: x509_certificate
+    output: [x509_certificate]
+    source: crtsh
+    cost: {api_credits: 0}
+    pivot_strength_prior: high
+    fanout_threshold: 1
+    opsec: passive
+    description: >-
+      Download the certificate from crt.sh and record its SHA-256 and SHA-1 (Shodan pivots need
+      the SHA-1). Works from a crt.sh id or a SHA-256.

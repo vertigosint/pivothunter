@@ -1,0 +1,22 @@
+{
+ "engines": [
+  "fofa",
+  "shodan",
+  "censys",
+  "zoomeye",
+  "modat",
+  "urlscan"
+ ],
+ "oracle": {
+  "asset": "athar_v0.5.0_windows_amd64.zip",
+  "commit": "87055a803cee13011ea54511ff115d087fe3811c",
+  "sha256": "b0a803780e123cb6aeb8a1427bfd75e170446adf92d40ba37f2c61196673bf8a",
+  "version": "v0.5.0"
+ },
+ "recorded_on": "2026-11-29",
+ "sets": [
+  "tia-per-query",
+  "tia-per-service",
+  "upstream-v0.5.0"
+ ]
+}

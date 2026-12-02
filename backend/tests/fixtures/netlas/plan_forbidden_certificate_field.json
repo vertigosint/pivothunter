@@ -1,0 +1,5 @@
+{
+ "type": "access_denied",
+ "title": "Access Denied",
+ "detail": "Search by the selected field is not available for this plan"
+}

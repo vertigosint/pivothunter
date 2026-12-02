@@ -1,0 +1,149 @@
+# Local-first stack (ADR-0001). Every published port is bound to 127.0.0.1 only.
+# Postgres/Redis stay on the internal network; see docker-compose.dev.yml to expose them for local dev.
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+x-backend-env: &backend-env
+  TIA_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-tia}:${POSTGRES_PASSWORD:-tia}@postgres:5432/${POSTGRES_DB:-tia}
+  TIA_REDIS_URL: redis://redis:6379/0
+  # API keys: one file per key in ./secrets (see secrets/README.md). Writable for the API only, so
+  # an admin can set a key from Settings (T1.36, ADR-0011); read-only for the worker, which
+  # re-reads it before each job.
+  TIA_SECRET_STORE: file
+  TIA_SECRETS_DIR: /run/secrets/tia
+  # Stable login token from secrets/access_token (`uv run tia auth token`).
+  TIA_ACCESS_TOKEN_SOURCE: secret
+  TIA_BLOB_ROOT: /app/backend/.data/blobs
+  # T2.17.a spike, proven off by default: LangSmith tracing only activates on
+  # LANGCHAIN_TRACING_V2/LANGSMITH_TRACING_V2=true. Pinned off explicitly so no telemetry
+  # can leave the stack (ADR-0005 decision 2).
+  LANGCHAIN_TRACING_V2: "false"
+  LANGSMITH_TRACING: "false"
+  # ADR-0005: agent engine, v1 by default until T2.17.g.
+  TIA_AGENT_ENGINE: ${TIA_AGENT_ENGINE:-v1}
+  TIA_AGENT_SUPERVISOR: ${TIA_AGENT_SUPERVISOR:-false}
+  TIA_AGENT_MEMORY: ${TIA_AGENT_MEMORY:-true}
+  # T2.31.a: free enrichment one hop past the seeds (passive lookups only, capped by
+  # catalog/playbooks/enrichment.yaml `tier2`). On by default since HR-45 decision 4 (2026-12-01).
+  TIA_AGENT_TIER2_ENRICHMENT: ${TIA_AGENT_TIER2_ENRICHMENT:-true}
+  # T2.31.b: the planner is asked once more when it stops with leads still open.
+  TIA_AGENT_STOP_GUARD: ${TIA_AGENT_STOP_GUARD:-true}
+  # ADR-0018: 6 = run journal, previous hypothesis, links and clusters in the digest.
+  TIA_AGENT_PLANNER_CONTEXT: ${TIA_AGENT_PLANNER_CONTEXT:-5}
+  # T2.31.k: assessments also argue the best explanation that is not one adversary
+  # (`cluster_assessment@v7`, ICD 203 analysis of alternatives). On by default since 2026-12-01.
+  TIA_ASSESSMENT_ALTERNATIVE: ${TIA_ASSESSMENT_ALTERNATIVE:-true}
+
+services:
+  postgres:
+    # postgres:16-alpine, pinned by digest (code review F-030, resolved 2026-11-22)
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tia}
+      POSTGRES_DB: ${POSTGRES_DB:-tia}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
+
+  redis:
+    <<: *hardening
+    # redis:7-alpine, pinned by digest (code review F-030, resolved 2026-11-22)
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    user: "999:1000"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: tia-backend:local
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    read_only: true
+    tmpfs: [/tmp]
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *hardening
+    image: tia-backend:local
+    environment: *backend-env
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - blobs:/app/backend/.data
+      # Writable here only (T1.36): the API writes a key an admin sets from Settings.
+      - ./secrets:/run/secrets/tia
+      # Report templates are analyst-editable (HR-15): new ones show up without a rebuild.
+      - ./templates/reports:/app/templates/reports:ro
+      # Imported packs (T2.11.a): git-ignored, read-only; staged imports are never loaded.
+      - ./skills-local:/app/skills-local:ro
+    ports:
+      - "127.0.0.1:${TIA_API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *hardening
+    image: tia-backend:local
+    command: ["arq", "tia.worker.settings.WorkerSettings"]
+    environment: *backend-env
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - blobs:/app/backend/.data
+      - ./secrets:/run/secrets/tia:ro
+      - ./skills-local:/app/skills-local:ro
+    healthcheck:
+      test: ["CMD", "arq", "--check", "tia.worker.settings.WorkerSettings"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    # A fixed name, so CI scans it whatever the checkout folder is called (T0.07).
+    image: tia-web:local
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx]
+    ports:
+      - "127.0.0.1:${TIA_WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  blobs:

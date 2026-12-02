@@ -1,0 +1,57 @@
+{
+  "abuseConfidenceScore": 100,
+  "abuseContact": {
+    "email": "abuse@for-privacy.net",
+    "handle": "ACRO42986-RIPE",
+    "name": "ForPrivacyNET"
+  },
+  "asn": 60729,
+  "asnDomain": "renewablefreedom.org",
+  "asnDrop": null,
+  "asnName": "TORSERVERS-NET",
+  "asnOrg": "Stiftung Erneuerbare Freiheit",
+  "blacklistSources": [
+    "Tor Exit Nodes",
+    "Tor Exit Nodes (IPv6)",
+    "James Brine Brute-Force Hosts",
+    "Malicious IP (romainmarcoux)",
+    "Data-Shield IPv4 Blocklist"
+  ],
+  "city": "Berlin",
+  "countryCode": "DE",
+  "countryName": "Germany",
+  "distinctReporters": 1,
+  "dnsbl": [
+    {
+      "codes": [
+        "127.0.0.2"
+      ],
+      "label": "SpamCop",
+      "listed": true,
+      "zone": "bl.spamcop.net"
+    }
+  ],
+  "ipAddress": "185.220.101.45",
+  "ipVersion": 4,
+  "isPrivate": false,
+  "isp": "TOR-EXIT",
+  "lastReportedAt": "2026-08-28T15:37:09",
+  "liftedListing": null,
+  "networkType": "tor",
+  "prefixNeighbourhood": {
+    "block": "185.220.101.0/24",
+    "blockSize": 256,
+    "listed": 143,
+    "percent": 55.9
+  },
+  "reportUrl": "https://ip-db.com/en/ip/185.220.101.45",
+  "scoreBreakdown": {
+    "dnsbl": 10,
+    "feeds": 90,
+    "liftedListing": 0,
+    "neighbourhood": 20,
+    "reports": 10
+  },
+  "scoreLabel": "critical",
+  "totalReports": 1
+}

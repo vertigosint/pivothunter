@@ -1,0 +1,29 @@
+{
+  "id": "2fa5debfad0342cda20a08e66ebb11ef",
+  "created": 1793372843,
+  "model": "mistral-small-2603",
+  "usage": {
+    "prompt_tokens": 35,
+    "total_tokens": 51,
+    "completion_tokens": 16,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "service_tier": "standard"
+  },
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "tool_calls": null,
+        "content": "{\"verdict\": \"benign\", \"confidence\": \"high\"}"
+      }
+    }
+  ]
+}

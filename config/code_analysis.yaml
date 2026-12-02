@@ -1,0 +1,151 @@
+# Framework code analysis (T1.32, ADR-0008 decision 5): which trait values are *generic*.
+# (ANALYST TUNING) HUMAN-REVIEW(HR-41). A generic value is never the first clause of a rule: it
+# names a library, a web server or a default that thousands of unrelated servers share.
+# Only citable sources: each entry says where the default comes from. Matching is
+# case-insensitive; `values` must match the whole value, `server_prefixes` and `header_names`
+# the start of a header value or name. An IP address is always generic (code, T2.25.j: a
+# certificate CN `127.0.0.1` matched 27,684 hosts).
+
+generic:
+  # Web servers and frameworks that answer with their own name in `Server` (their docs and
+  # default configurations); a framework that sends exactly one of these blends in on purpose.
+  server_prefixes:
+    - nginx            # https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens
+    - Apache           # https://httpd.apache.org/docs/2.4/mod/core.html#servertokens
+    - Microsoft-IIS    # https://learn.microsoft.com/iis/configuration/system.webserver/security/requestfiltering/
+    - Microsoft-HTTPAPI
+    - Werkzeug         # Flask's development server
+    - uvicorn          # https://www.uvicorn.org/settings/#http (server_header)
+    - gunicorn
+    - Python/          # http.server, BaseHTTPServer
+    - BaseHTTP
+    - SimpleHTTP
+    - Kestrel          # ASP.NET Core
+    - Jetty
+    - Caddy
+    - cloudflare
+    - openresty
+    - lighttpd
+    - Express          # X-Powered-By default of Express
+    - PHP/
+  # Exact values that say nothing about one framework.
+  values:
+    - localhost
+    - example.com
+    - Internet Widgits Pty Ltd  # OpenSSL's default organisation (openssl.cnf)
+    - Default Company Ltd       # OpenSSL's default on some distributions
+    - Some-State                # OpenSSL's default state
+    - 404 Not Found
+    - Not Found
+    - Page not found
+    - Page not found.
+    - 403 Forbidden
+    - Forbidden
+    # Status lines and reason phrases (RFC 9110 §15, https://www.rfc-editor.org/rfc/rfc9110#section-15):
+    # every server answers with them (T2.25.j, measure 2 of T2.25.i).
+    - OK
+    - 200 OK
+    - Bad Request
+    - 400 Bad Request
+    - Unauthorized
+    - 401 Unauthorized
+    - Method Not Allowed
+    - 405 Method Not Allowed
+    - Internal Server Error
+    - 500 Internal Server Error
+    - Bad Gateway
+    - 502 Bad Gateway
+    - Service Unavailable
+    - 503 Service Unavailable
+    - Index of /
+    - Welcome to nginx!
+    - Apache2 Ubuntu Default Page
+    - It works!
+    - IIS Windows Server
+    - Hello World!   # HR-41, analyst 2026-11-14: the listener page of cobbr/Covenant, and every tutorial
+    - Hello, World!
+    - Hello world
+    # Common UI words: a page title made of one of them names no product (live trial
+    # 2026-11-14: ARTEX's dashboard title 总览 = 997 Shodan hosts, its login title 登录).
+    - Login
+    - Log in
+    - Sign in
+    - Dashboard
+    - Overview
+    - Home
+    - Admin
+    - Settings
+    - Console
+    - Welcome
+    - Loading...
+    - 登录
+    - 登陆
+    - 总览
+    - 首页
+    - 仪表盘
+    - 控制台
+    - 设置
+    - 管理
+    - 欢迎
+    - 加载中...
+    - index
+    - text/html
+    - application/json
+    - no-cache
+    - nosniff
+    - SAMEORIGIN
+    - DENY
+    - close
+    - keep-alive
+    - chunked
+    - gzip
+    - "*"
+  # Response headers every web stack sends (RFC 9110, Fetch CORS, the OWASP secure-headers
+  # list): their values describe a library's defaults, never one framework. Prefixes of the
+  # header's name (live trial 2026-11-14: `Access-Control-Allow-Origin: *` = 7.1 M hosts).
+  header_names:
+    - access-control-   # https://fetch.spec.whatwg.org/#http-responses
+    - content-type
+    - content-disposition  # https://www.rfc-editor.org/rfc/rfc6266 (interactsh `attachment`: 6,390 hosts, T2.25.i)
+    - content-length
+    - content-encoding
+    - content-security-policy
+    - cache-control
+    - connection
+    - date
+    - etag
+    - expires
+    - keep-alive
+    - last-modified
+    - pragma
+    - referrer-policy
+    - strict-transport-security
+    - transfer-encoding
+    - vary
+    - x-content-type-options
+    - x-frame-options
+    - x-xss-protection
+
+# Ports of back-end services a framework runs beside its server (databases, brokers, caches).
+# They are not the framework's own fingerprint: a trait on one of them is dropped
+# (`backend_port`). Live trial 2026-11-14: ARTEX's PostgreSQL 5432 was taken for a listener.
+# IANA registry https://www.iana.org/assignments/service-names-port-numbers unless noted.
+backend_ports:
+  - 1433   # ms-sql-s
+  - 1521   # Oracle listener (https://docs.oracle.com/en/database/oracle/oracle-database/19/ladbi/oracle-database-default-ports.html)
+  - 2181   # ZooKeeper client (https://zookeeper.apache.org/doc/current/zookeeperStarted.html)
+  - 2379   # etcd-client
+  - 3306   # mysql
+  - 4369   # epmd (Erlang, RabbitMQ)
+  - 5432   # postgresql
+  - 5672   # amqp
+  - 5984   # couchdb
+  - 6379   # redis
+  - 8086   # InfluxDB (https://docs.influxdata.com/influxdb/v2/reference/urls/)
+  - 9042   # Cassandra native protocol (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/security.html)
+  - 9092   # Kafka (https://kafka.apache.org/documentation/#brokerconfigs_listeners)
+  - 9200   # Elasticsearch HTTP (https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-network.html)
+  - 11211  # memcache
+  - 15672  # RabbitMQ management (https://www.rabbitmq.com/docs/networking#ports)
+  - 25672  # RabbitMQ inter-node (https://www.rabbitmq.com/docs/networking#ports)
+  - 27017  # mongodb

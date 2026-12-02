@@ -1,0 +1,258 @@
+{
+ "result": {
+  "extensions": {},
+  "resource": {
+   "added_at": "2026-10-23T18:44:27Z",
+   "ever_seen_in_scan": true,
+   "fingerprint_md5": "f18003a14c8e7072916f90fc91de17a5",
+   "fingerprint_sha1": "94110b1a608e0fa53b9cf3bbc8f779d637464a3b",
+   "fingerprint_sha256": "6388f2d30443841db3a0d32c789bf6195064f2dd04720d07c45c8a7ddfa3e908",
+   "modified_at": "2026-10-23T18:44:27Z",
+   "names": [
+    "*.dns.google.com",
+    "8.8.4.4",
+    "8.8.8.53",
+    "8.8.8.8",
+    "8888.google",
+    "dns.google",
+    "dns.google.com",
+    "dns64.dns.google"
+   ],
+   "parent_spki_subject_fingerprint_sha256": "95b148afc4c249d314067527813d43973574f8e11a905040c881510026ae74f9",
+   "parse_status": "success",
+   "parsed": {
+    "extensions": {
+     "authority_info_access": {
+      "issuer_urls": [
+       "http://i.pki.goog/wr2.crt"
+      ]
+     },
+     "authority_key_id": "de1b1eed7915d43e3724c321bbec34396d42b230",
+     "basic_constraints": {},
+     "certificate_policies": [
+      {
+       "id": "2.23.140.1.2.1"
+      }
+     ],
+     "crl_distribution_points": [
+      "http://c.pki.goog/wr2/9UVbN0w5E6Y.crl"
+     ],
+     "extended_key_usage": {
+      "server_auth": true
+     },
+     "key_usage": {
+      "digital_signature": true,
+      "key_encipherment": true,
+      "value": 5
+     },
+     "signed_certificate_timestamps": [
+      {
+       "log_id": "d809553b944f7affc816196f944f85abb0f8fc5e8755260f15d12e72bb454b14",
+       "signature": {
+        "hash_algorithm": "SHA256",
+        "signature": "304502203ed98912beb99afc2918de68ff0810c1086dae82257bcc6457c0047802a3c7b8022100b6b1fdab2ff7f18750c998e1d07e08bddee6a89fa73ba39fe8f1743a0f4ce0fa",
+        "signature_algorithm": "ECDSA"
+       },
+       "timestamp": "2026-10-07T20:09:52Z"
+      },
+      {
+       "log_id": "25b7efdea1130193ed93079770aa322a26620de35ac8aa7c75197de0b1a9e065",
+       "signature": {
+        "hash_algorithm": "SHA256",
+        "signature": "30450221009f10ded9d8321bb9fdc800981ad3676315cfae7d75bf46e94c39d849c9af81d3022022283e24485f3b8b094a12595cffcd5ed4fd4ba3ab4d2414de56d1a43f819afd",
+        "signature_algorithm": "ECDSA"
+       },
+       "timestamp": "2026-10-07T20:09:52Z"
+      }
+     ],
+     "subject_alt_name": {
+      "dns_names": [
+       "dns.google",
+       "dns.google.com",
+       "*.dns.google.com",
+       "8888.google",
+       "dns64.dns.google"
+      ],
+      "ip_addresses": [
+       "8.8.8.8",
+       "8.8.4.4",
+       "8.8.8.53",
+       "2001:4860:4860::8888",
+       "2001:4860:4860::8844",
+       "2001:4860:4860::6464",
+       "2001:4860:4860::64"
+      ]
+     },
+     "subject_key_id": "e83a5887cfd77513ea20bdc2706b2458133f7c72"
+    },
+    "issuer": {
+     "common_name": [
+      "WR2"
+     ],
+     "country": [
+      "US"
+     ],
+     "organization": [
+      "Google Trust Services"
+     ]
+    },
+    "issuer_dn": "C=US, O=Google Trust Services, CN=WR2",
+    "serial_number": "80067645711634776643162758675595138486",
+    "serial_number_hex": "3c3c77b79994daa00a1786a9ca2215b6",
+    "signature": {
+     "signature_algorithm": {
+      "name": "SHA256-RSA",
+      "oid": "1.2.840.113549.1.1.11"
+     },
+     "valid": true,
+     "value": "1f06e4a6e781728360550a5ae295cb1071fe0221bf709b749a75699625f8d043491d4c87f79add9a4b5478c83537f36aedf74d6df22a32644e553393aa6896de70e7aae463f51ff409df50349298fe6ce30ef6105d90672f8ff7e7e4b5becc632265ff8f0d36d4d646a3dad242681e837ff29f58b4435b0f38053ba75b77e28d396d5cd73677581f61192a2cb173b0bbdc3bae938d0a9e2c66916a060edcec1563b157700b0de53ceaa26f83477efe68ccc55ff571e766f3d8ef9cd24ca21e5601694044c546a78a8191e290dfa8cbaa0883383979c923e05476994bfb2483d02ad0f538f1267899ce1882d96721a4d0bd371d90455743abf753161861ab858f"
+    },
+    "subject": {
+     "common_name": [
+      "dns.google"
+     ]
+    },
+    "subject_dn": "CN=dns.google",
+    "subject_key_info": {
+     "fingerprint_sha256": "86cd8366408f31f1637a0862cc01dd86b790c76da1ff97cf5e90ad57885e7a3f",
+     "key_algorithm": {
+      "name": "RSA",
+      "oid": "1.2.840.113549.1.1.1"
+     },
+     "rsa": {
+      "exponent": 65537,
+      "length": 2048,
+      "modulus": "ba169d3b0e57dcd9e32fd9b8554aae986d88f8fcc115103b22a22371997a182bcb720fac45320f208cbee01c53115001965630962a1fd9eb1b08b00900e3bc232338e64504e1466d28e996f8b52ba747e9331d08b2f44d54357d725d4626827c11f78c58d1769c69551e051e680a4d4f18232b52c45f541370ab484e0a5a67b09ae53b81b165cc3fe52b32601b48a6a9a5c48b96791eba4b76812d97e34f1f1738e6b490f653a790da991c1e2219ec37e33dd883ca5481034a43b89c3453e5f4af01dcef0b085899fc7e8cba5ff27081da36acee57531d977b533e81fbf0012a084e1cfbbecb675ec5293c5e03291626f900cfe3d3cdbda6d5151b899d1165af"
+     }
+    },
+    "validity_period": {
+     "length_seconds": 7257600,
+     "not_after": "2026-12-30T19:09:49Z",
+     "not_before": "2026-10-07T19:09:50Z"
+    },
+    "version": 3
+   },
+   "revocation": {
+    "crl": {
+     "reason": "unspecified"
+    },
+    "ocsp": {}
+   },
+   "spki_subject_fingerprint_sha256": "80e8d510a89958dbaf231a259d4c4327c16e6167c99277404858431f585d445e",
+   "tbs_fingerprint_sha256": "e538e44ea3a794d72112f818503794bd810d8c02ea177b3e91d2df7a049e1ad9",
+   "tbs_no_ct_fingerprint_sha256": "bdc1b0b9533ff31961d16cb24592dce23b11ef40d676cbbaa86b288f7f35a8ca",
+   "validated_at": "2026-10-31T16:45:40Z",
+   "validation": {
+    "apple": {
+     "chains": [
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+       ]
+      },
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+        "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99"
+       ]
+      }
+     ],
+     "ever_valid": true,
+     "had_trusted_path": true,
+     "has_trusted_path": true,
+     "is_valid": true,
+     "parents": [
+      "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+     ],
+     "type": "leaf"
+    },
+    "chrome": {
+     "chains": [
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+       ]
+      }
+     ],
+     "ever_valid": true,
+     "had_trusted_path": true,
+     "has_trusted_path": true,
+     "is_valid": true,
+     "parents": [
+      "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+     ],
+     "type": "leaf"
+    },
+    "microsoft": {
+     "chains": [
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "2a575471e31340bc21581cbd2cf13e158463203ece94bcf9d3cc196bf09a5472"
+       ]
+      },
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+       ]
+      },
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+        "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99"
+       ]
+      }
+     ],
+     "ever_valid": true,
+     "had_trusted_path": true,
+     "has_trusted_path": true,
+     "is_valid": true,
+     "parents": [
+      "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+     ],
+     "type": "leaf"
+    },
+    "nss": {
+     "chains": [
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+       ]
+      },
+      {
+       "sha256fp": [
+        "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+        "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99"
+       ]
+      }
+     ],
+     "ever_valid": true,
+     "had_trusted_path": true,
+     "has_trusted_path": true,
+     "is_valid": true,
+     "parents": [
+      "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+     ],
+     "type": "leaf"
+    }
+   },
+   "validation_level": "dv",
+   "zlint": {
+    "failed_lints": [
+     "w_ext_subject_key_identifier_not_recommended_subscriber",
+     "w_subject_common_name_included"
+    ],
+    "timestamp": "2026-10-23T18:44:27Z",
+    "version": 3,
+    "warnings_present": true
+   }
+  }
+ }
+}

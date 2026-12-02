@@ -1,0 +1,26 @@
+# Deterministic enrichment wave (spec §6.4, agentic mode step 1): free transforms run on every
+# seed before the planner sees anything, then once on what they produced when the second hop is
+# on (`tier2` below). ANALYST TUNING (HR-09): add or remove transforms per type.
+# Only free transforms are allowed here (no credits, no daily quota such as VirusTotal's);
+# the loader rejects the others, and any `opsec: active` transform (live DNS).
+enrichment:
+  ipv4: [shodan.ip_host, ripestat.ip_network]
+  ipv6: [shodan.ipv6_host, ripestat.ipv6_network]
+  domain: [rdap.domain_registration, crtsh.domain_to_certs, shodan.domain_resolve]
+  x509_certificate: [crtsh.cert_fingerprint]
+  asn: [ripestat.asn_overview]
+  netblock: [ripestat.prefix_routing_history]
+
+# Second hop (T2.31.a): once the seeds are enriched, the same playbook runs once on the entities
+# those lookups produced (the IP a seed domain resolves to, the names a seed IP serves), so the
+# planner does not spend its steps on free lookups. Never a third hop. Runs only when the stack
+# turns it on (`TIA_AGENT_TIER2_ENRICHMENT`, HR-45 decision 4); off in the tests and the eval replay.
+# ANALYST TUNING:
+#   max_entities  how many discovered entities get the second hop in one run (0 = none);
+#   types         which types, in priority order when there are more candidates than the cap
+#                 (a type left out gets no second hop);
+#   skip          playbook transforms left out of the second hop (for instance a slow one).
+tier2:
+  max_entities: 15
+  types: [ipv4, ipv6, domain, x509_certificate, asn, netblock]
+  skip: []

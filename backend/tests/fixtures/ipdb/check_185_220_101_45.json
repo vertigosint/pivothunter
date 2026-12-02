@@ -1,0 +1,38 @@
+{
+  "ipAddress": "185.220.101.45",
+  "ipVersion": 4,
+  "isPrivate": false,
+  "abuseConfidenceScore": 35,
+  "scoreLabel": "low",
+  "scoreBreakdown": {
+    "feeds": 15,
+    "reports": 20,
+    "dnsbl": 0,
+    "liftedListing": 0,
+    "neighbourhood": 0
+  },
+  "liftedListing": null,
+  "prefixNeighbourhood": {
+    "block": "185.220.101.0/24",
+    "listed": 3,
+    "blockSize": 256,
+    "percent": 1.2
+  },
+  "countryCode": "DE",
+  "countryName": "Germany",
+  "city": "Berlin",
+  "asn": 208091,
+  "asnOrg": "TOR-EXIT",
+  "isp": "Contabo GmbH",
+  "abuseContact": {
+    "email": "abuse@contabo.de",
+    "name": "Abuse Contact",
+    "handle": "MNTR-CONTABO"
+  },
+  "reportUrl": "https://ip-db.com/en/ip/185.220.101.1",
+  "totalReports": 2,
+  "distinctReporters": 2,
+  "lastReportedAt": "2026-08-20T09:14:00+00:00",
+  "blacklistSources": ["Tor Exit Nodes"],
+  "dnsbl": []
+}

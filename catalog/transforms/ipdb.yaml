@@ -1,0 +1,28 @@
+# ip-db.com IP Reputation API v1 (tia/gateway/sources/ipdb). LOOKUP ONLY: the op allowlist is
+# `check` alone - there is no code path to POST /report (writing to a third party), GET
+# /blacklist or GET /feed.txt (the feed authenticates with ?key= in the URL; TIA sends the `Key`
+# header only). Free key: 1,000 checks/day (10,000 with a verified e-mail), per ACCOUNT, resetting
+# at 00:00 UTC+3 (https://ip-db.com/en/api-docs + /openapi.json, checked 2026-11-03). TIA
+# enforces a local daily cap `ipdb_daily_request_budget` (default 1,000) from the `api_calls`
+# table and maps the provider's 429 to a retryable skip. Analyst decision 2026-11-03: unlike
+# VirusTotal (1 request/day) the quota is generous, so these transforms carry NO
+# `quota_requests` and ARE offered to the agent planner.
+transforms:
+  - id: ipdb.ipv4_check
+    input: ipv4
+    output: [ipv4, asn]
+    source: ipdb
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 10  # a lookup returns one report, not a fan-out
+    opsec: passive
+    description: IP-DB reputation report for this IPv4 address - abuse score and breakdown, blacklist/DNSBL matches, network type (vpn/tor/datacenter), ASN, geolocation, abuse contact (1 request of the daily quota).
+  - id: ipdb.ipv6_check
+    input: ipv6
+    output: [ipv6, asn]
+    source: ipdb
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 10
+    opsec: passive
+    description: IP-DB reputation report for this IPv6 address - abuse score and breakdown, blacklist/DNSBL matches, network type, ASN, geolocation, abuse contact (1 request of the daily quota).

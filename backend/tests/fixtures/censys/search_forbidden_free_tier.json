@@ -1,0 +1,5 @@
+{
+ "title": "Forbidden",
+ "status": 403,
+ "detail": "This endpoint requires an organization ID for API access. Free users can only access this endpoint through the Platform UI."
+}

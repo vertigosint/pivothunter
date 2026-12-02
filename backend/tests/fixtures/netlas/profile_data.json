@@ -1,0 +1,18 @@
+{
+ "requests_left": {
+  "remained": 47,
+  "limit": 50,
+  "will_be_updated": "2026-11-22T16:27:12Z"
+ },
+ "coins": {
+  "total_coins_spent": 21,
+  "left": 2479,
+  "plan_coins_amount": 2500,
+  "next_time_coins_will_be_updated": "2026-12-16"
+ },
+ "scan_coins": {
+  "plan_scan_coins_amount": 0,
+  "left": 0,
+  "reserved_coins": 0
+ }
+}

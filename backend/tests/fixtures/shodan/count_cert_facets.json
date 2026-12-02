@@ -1,0 +1,50 @@
+{
+ "matches": [],
+ "facets": {
+  "org": [
+   {
+    "count": 53,
+    "value": "UltraNET Ltd"
+   },
+   {
+    "count": 9,
+    "value": "Google LLC"
+   },
+   {
+    "count": 9,
+    "value": "Studio WIK Sp. z o.o."
+   },
+   {
+    "count": 8,
+    "value": "FPT Telecom Company"
+   },
+   {
+    "count": 5,
+    "value": "Hetzner Online GmbH"
+   }
+  ],
+  "port": [
+   {
+    "count": 183,
+    "value": 443
+   },
+   {
+    "count": 25,
+    "value": 10911
+   },
+   {
+    "count": 17,
+    "value": 10909
+   },
+   {
+    "count": 14,
+    "value": 10250
+   },
+   {
+    "count": 13,
+    "value": 10443
+   }
+  ]
+ },
+ "total": 304
+}

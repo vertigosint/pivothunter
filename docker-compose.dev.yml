@@ -1,0 +1,9 @@
+# Dev override: expose Postgres/Redis on loopback for running the backend outside Docker.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres redis
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${TIA_PG_PORT:-5432}:5432"
+  redis:
+    ports:
+      - "127.0.0.1:${TIA_REDIS_PORT:-6379}:6379"

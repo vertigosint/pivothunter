@@ -1,0 +1,35 @@
+# Trend snapshots across framework cases (T1.38, ADR-0013).
+# (ANALYST TUNING) HUMAN-REVIEW(review queue #58). Read by `tia/trends/config.py` (strict schema:
+# an unknown key is refused, so a typo never silently changes the spend).
+
+# Shodan facets read for each heuristic with a free `host/count` (Shodan allows at most 5 per
+# call). Each must be in the Shodan client's live-checked FACETS.
+facets: [asn, org, port, country, ssl.cert.issuer.cn]
+# Values kept per facet for a heuristic (Shodan's maximum is 100).
+top_values: 20
+
+# Broad free counts that give each facet value its expected share (lift = share among the
+# heuristic's hosts / share here). Verified live 2026-11-17 with all five facets:
+# `http.status:200` answered 74.8 M hosts, `has_ssl:true` 99.7 M. A filtered query skews its own
+# facet (`port:443` only answers port 443), so the port baseline is never a port query.
+# Each baseline keeps the top 100 values; a value outside them gets no lift.
+baselines:
+  - query: [[http.status, "200", eq]]
+    facets: [asn, org, port, country]
+  - query: [[has_ssl, "true", eq]]
+    facets: [ssl.cert.issuer.cn]
+
+# Shodan search credits one snapshot may spend (analyst 2026-11-16: "on peut plafonner les
+# crédits Shodan à 10 dans un premier temps"). One credit = one page of up to 100 hosts, only
+# when 0 < total <= search_max_total and the total changed since the last searched snapshot.
+shodan_search_credits: 10
+search_max_total: 100
+
+# ip-db.com `/check` requests per snapshot: kept below the account's daily pool (1,000 a day on a
+# free key, shared with the transforms). IPs past the cap are left pending for the next snapshot.
+ipdb_per_snapshot: 500
+# Unique IPs a snapshot enriches at most (RIPEstat fair use asks for a registered sourceapp past
+# about 1,000 requests a day).
+max_ips: 1000
+# Days a cached IP metadata row stays fresh.
+metadata_cache_days: 7

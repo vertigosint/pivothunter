@@ -1,0 +1,6 @@
+{
+ "search_quota": 100,
+ "search_results_quota": 1000,
+ "remaining_search_quota": 100,
+ "remaining_results_quota": 1000
+}

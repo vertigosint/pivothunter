@@ -1,0 +1,2212 @@
+{
+ "convert": [
+  {
+   "engine": "censys",
+   "fidelity": "superset",
+   "notes": [
+    "censys has no field for tls.cert.san (dropped)"
+   ],
+   "path": "aof_artex_antifox_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title: \"自主渗透测试控制台\" or endpoints.http.html_title: \"자율 침투 테스트 콘솔\" or endpoints.http.html_title: \"Autonomous Penetration Testing Console\")",
+   "rule": "7f66a665-386f-490a-b4c2-8e93741c1d29",
+   "title": "Agentic Offensive Framework - AntiFox"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "superset",
+   "notes": [
+    "fofa has no field for tls.cert.san (dropped)"
+   ],
+   "path": "aof_artex_antifox_nov26.yml",
+   "query": "title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\"",
+   "rule": "7f66a665-386f-490a-b4c2-8e93741c1d29",
+   "title": "Agentic Offensive Framework - AntiFox"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "superset",
+   "notes": [
+    "modat has no field for tls.cert.san (dropped)"
+   ],
+   "path": "aof_artex_antifox_nov26.yml",
+   "query": "http.title~\"自主渗透测试控制台\" or http.title~\"자율 침투 테스트 콘솔\" or http.title~\"Autonomous Penetration Testing Console\"",
+   "rule": "7f66a665-386f-490a-b4c2-8e93741c1d29",
+   "title": "Agentic Offensive Framework - AntiFox"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "superset",
+   "notes": [
+    "tls.cert.san|re \"(?i)^antifox\\\\..+\\\\.nip\\\\.io$\": shodan has no regex (dropped)"
+   ],
+   "path": "aof_artex_antifox_nov26.yml",
+   "query": "http.title:\"自主渗透测试控制台\",\"자율 침투 테스트 콘솔\",\"Autonomous Penetration Testing Console\"",
+   "rule": "7f66a665-386f-490a-b4c2-8e93741c1d29",
+   "title": "Agentic Offensive Framework - AntiFox"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "superset",
+   "notes": [
+    "urlscan has no field for tls.cert.san (dropped)",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_artex_antifox_nov26.yml",
+   "query": "page.title.keyword:/.*自主渗透测试控制台.*/ OR page.title.keyword:/.*자율 침투 테스트 콘솔.*/ OR page.title.keyword:/.*autonomous penetration testing console.*/",
+   "rule": "7f66a665-386f-490a-b4c2-8e93741c1d29",
+   "title": "Agentic Offensive Framework - AntiFox"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "superset",
+   "notes": [
+    "zoomeye has no field for tls.cert.san (dropped)"
+   ],
+   "path": "aof_artex_antifox_nov26.yml",
+   "query": "title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\"",
+   "rule": "7f66a665-386f-490a-b4c2-8e93741c1d29",
+   "title": "Agentic Offensive Framework - AntiFox"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_artex_favicon_nov26.yml",
+   "rule": "425e5153-ed37-41c1-875f-537808d58078",
+   "title": "Agentic Offensive Framework - ARTEX favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_artex_artex_favicon_nov26.yml",
+   "query": "icon_hash=\"-576220750\"",
+   "rule": "425e5153-ed37-41c1-875f-537808d58078",
+   "title": "Agentic Offensive Framework - ARTEX favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_artex_artex_favicon_nov26.yml",
+   "query": "http.files.mmh3=-576220750",
+   "rule": "425e5153-ed37-41c1-875f-537808d58078",
+   "title": "Agentic Offensive Framework - ARTEX favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_artex_artex_favicon_nov26.yml",
+   "query": "http.favicon.hash:-576220750",
+   "rule": "425e5153-ed37-41c1-875f-537808d58078",
+   "title": "Agentic Offensive Framework - ARTEX favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_artex_favicon_nov26.yml",
+   "rule": "425e5153-ed37-41c1-875f-537808d58078",
+   "title": "Agentic Offensive Framework - ARTEX favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_artex_artex_favicon_nov26.yml",
+   "query": "iconhash=\"-576220750\"",
+   "rule": "425e5153-ed37-41c1-875f-537808d58078",
+   "title": "Agentic Offensive Framework - ARTEX favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "superset",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)"
+   ],
+   "path": "aof_artex_artex_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title: \"自主渗透测试控制台\" or endpoints.http.html_title: \"자율 침투 테스트 콘솔\" or endpoints.http.html_title: \"Autonomous Penetration Testing Console\")",
+   "rule": "0536c409-98ed-4d1d-8e07-7c80b39a4f53",
+   "title": "Agentic Offensive Framework - ARTEX"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "approximate",
+   "path": "aof_artex_artex_nov26.yml",
+   "query": "(title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\") && (title=\"ARTEX\" || icon_hash=\"-576220750\")",
+   "rule": "0536c409-98ed-4d1d-8e07-7c80b39a4f53",
+   "title": "Agentic Offensive Framework - ARTEX"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_artex_artex_nov26.yml",
+   "query": "(http.title~\"自主渗透测试控制台\" or http.title~\"자율 침투 테스트 콘솔\" or http.title~\"Autonomous Penetration Testing Console\") and (http.title=~\"^ARTEX\" or http.files.mmh3=-576220750)",
+   "rule": "0536c409-98ed-4d1d-8e07-7c80b39a4f53",
+   "title": "Agentic Offensive Framework - ARTEX"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "superset",
+   "notes": [
+    "shodan can only OR values of one filter, not (http.title|startswith \"ARTEX\" or http.favicon.mmh3 = \"-576220750\") (dropped)"
+   ],
+   "path": "aof_artex_artex_nov26.yml",
+   "query": "http.title:\"自主渗透测试控制台\",\"자율 침투 테스트 콘솔\",\"Autonomous Penetration Testing Console\"",
+   "rule": "0536c409-98ed-4d1d-8e07-7c80b39a4f53",
+   "title": "Agentic Offensive Framework - ARTEX"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "superset",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_artex_artex_nov26.yml",
+   "query": "page.title.keyword:/.*自主渗透测试控制台.*/ OR page.title.keyword:/.*자율 침투 테스트 콘솔.*/ OR page.title.keyword:/.*autonomous penetration testing console.*/",
+   "rule": "0536c409-98ed-4d1d-8e07-7c80b39a4f53",
+   "title": "Agentic Offensive Framework - ARTEX"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_artex_artex_nov26.yml",
+   "query": "(title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\") && (title=\"ARTEX\" || iconhash=\"-576220750\")",
+   "rule": "0536c409-98ed-4d1d-8e07-7c80b39a4f53",
+   "title": "Agentic Offensive Framework - ARTEX"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.headers.www-authenticate = \"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\": header search on censys is not verified yet (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_basic_auth_nov26.yml",
+   "rule": "5607d053-741c-4d83-9b38-5b3d48e91f45",
+   "title": "Agentic Offensive Framework - ARTEX (Basic auth)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "approximate",
+   "notes": [
+    "fofa searches the whole header block for \"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\", not one header"
+   ],
+   "path": "aof_artex_basic_auth_nov26.yml",
+   "query": "header=\"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\"",
+   "rule": "5607d053-741c-4d83-9b38-5b3d48e91f45",
+   "title": "Agentic Offensive Framework - ARTEX (Basic auth)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_artex_basic_auth_nov26.yml",
+   "query": "http.headers: (key = \"Www-Authenticate\" and value = \"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\")",
+   "rule": "5607d053-741c-4d83-9b38-5b3d48e91f45",
+   "title": "Agentic Offensive Framework - ARTEX (Basic auth)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "notes": [
+    "shodan searches http.headers.www-authenticate as full text"
+   ],
+   "path": "aof_artex_basic_auth_nov26.yml",
+   "query": "\"Www-Authenticate: Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\"",
+   "rule": "5607d053-741c-4d83-9b38-5b3d48e91f45",
+   "title": "Agentic Offensive Framework - ARTEX (Basic auth)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.headers.www-authenticate = \"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\": urlscan indexes no response header except Server (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_basic_auth_nov26.yml",
+   "rule": "5607d053-741c-4d83-9b38-5b3d48e91f45",
+   "title": "Agentic Offensive Framework - ARTEX (Basic auth)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "notes": [
+    "zoomeye searches the whole header block for \"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\", not one header"
+   ],
+   "path": "aof_artex_basic_auth_nov26.yml",
+   "query": "http.header=\"Basic realm=\\\"ARTEX\\\", charset=\\\"UTF-8\\\"\"",
+   "rule": "5607d053-741c-4d83-9b38-5b3d48e91f45",
+   "title": "Agentic Offensive Framework - ARTEX (Basic auth)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body.sha256 = \"ae4102a077dab88ea88279cc154042314817d61f42f45c74197bbf1dbe345b3e\" uses the custom probe \"css_0ssdcatqoq6i\", which engines don't index (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_frontend_files_nov26.yml",
+   "rule": "a13d3b6f-cf60-4f55-965f-62462cdb8213",
+   "title": "Agentic Offensive Framework - ARTEX frontend files"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body.sha256 = \"ae4102a077dab88ea88279cc154042314817d61f42f45c74197bbf1dbe345b3e\" uses the custom probe \"css_0ssdcatqoq6i\", which engines don't index (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_frontend_files_nov26.yml",
+   "rule": "a13d3b6f-cf60-4f55-965f-62462cdb8213",
+   "title": "Agentic Offensive Framework - ARTEX frontend files"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body.sha256 = \"ae4102a077dab88ea88279cc154042314817d61f42f45c74197bbf1dbe345b3e\" uses the custom probe \"css_0ssdcatqoq6i\", which engines don't index (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_frontend_files_nov26.yml",
+   "rule": "a13d3b6f-cf60-4f55-965f-62462cdb8213",
+   "title": "Agentic Offensive Framework - ARTEX frontend files"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body.sha256 = \"ae4102a077dab88ea88279cc154042314817d61f42f45c74197bbf1dbe345b3e\" uses the custom probe \"css_0ssdcatqoq6i\", which engines don't index (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_frontend_files_nov26.yml",
+   "rule": "a13d3b6f-cf60-4f55-965f-62462cdb8213",
+   "title": "Agentic Offensive Framework - ARTEX frontend files"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan finds the file of probe \"css_0ssdcatqoq6i\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_1w2j12qeluzit\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_21_ph5otuqxv2\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_2ks5kxw4iystr\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_2qc_y9g_62l\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_33cj8z03rhzhn\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_3em9qoz6fv46y\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_3hq2fsi98ozj1\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_3ij6fl1kqv7_b\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_4384baud_6ozc\" only on pages that loaded it",
+    "urlscan finds the file of probe \"css_eba9231147484ecf\" only on pages that loaded it",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_artex_frontend_files_nov26.yml",
+   "query": "hash:ae4102a077dab88ea88279cc154042314817d61f42f45c74197bbf1dbe345b3e OR hash:152340f54a71398cc26063110e4cc7046a455390e951e32294e63661494e8a00 OR hash:c455b9a8cfd0ea9223c9043053f9cf8cc83a6357e78b53800c989f7a6037ec42 OR hash:c37a40193c02b10c9e6b71141b9cde1f132f1a0333fbeee0163da067d78fbd80 OR hash:a0fae68213aa665c72567d817bbd26a44804d2226d5b12c7d0fe058c8f2a7a13 OR hash:5ebb38600ac88894b633d8b3308adc11ed7de0ec441a3d3e4a881db91e240beb OR hash:af647826f4b700eb191faa953eaa5dc7187477b5d2618ab168ad93fced8b633e OR hash:3ee4eaec891fa8173fdcbae159bf6c3ea3865ab67a22ca60c7fdc64e2281a097 OR hash:c4186f06f5b1c6a89e47736f5ef32d037917f52c3c6e6e5df0b54ec571373e77 OR hash:ff75f55ed6baeb22cee166fd7281a5f3b9243678b9b04ae41c8a84ae39cc02f5 OR hash:37761e79441b9be7852117179316c4893cba3077be14e2dc293a4d87478576ce OR hash:432281d1bc8715666a33ba779673f805b698d7a229b2fb2a0250eacca9855ceb",
+   "rule": "a13d3b6f-cf60-4f55-965f-62462cdb8213",
+   "title": "Agentic Offensive Framework - ARTEX frontend files"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body.sha256 = \"ae4102a077dab88ea88279cc154042314817d61f42f45c74197bbf1dbe345b3e\" uses the custom probe \"css_0ssdcatqoq6i\", which engines don't index (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_frontend_files_nov26.yml",
+   "rule": "a13d3b6f-cf60-4f55-965f-62462cdb8213",
+   "title": "Agentic Offensive Framework - ARTEX frontend files"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "censys searches only the first 6 KB of some bodies; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_artex_llm_console_nov26.yml",
+   "query": "host.services: (endpoints.http.body: \"LLM 驱动的自主渗透测试系统控制台\")",
+   "rule": "899dbe5b-73dd-442f-a20c-ef16c0c50020",
+   "title": "Agentic Offensive Framework - LLM-driven console"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_artex_llm_console_nov26.yml",
+   "query": "body=\"LLM 驱动的自主渗透测试系统控制台\"",
+   "rule": "899dbe5b-73dd-442f-a20c-ef16c0c50020",
+   "title": "Agentic Offensive Framework - LLM-driven console"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "approximate",
+   "notes": [
+    "modat matches whole words on http.body"
+   ],
+   "path": "aof_artex_llm_console_nov26.yml",
+   "query": "http.body~\"LLM 驱动的自主渗透测试系统控制台\"",
+   "rule": "899dbe5b-73dd-442f-a20c-ef16c0c50020",
+   "title": "Agentic Offensive Framework - LLM-driven console"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "notes": [
+    "shodan does not index all of a large body; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_artex_llm_console_nov26.yml",
+   "query": "http.html:\"LLM 驱动的自主渗透测试系统控制台\"",
+   "rule": "899dbe5b-73dd-442f-a20c-ef16c0c50020",
+   "title": "Agentic Offensive Framework - LLM-driven console"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body|contains \"LLM 驱动的自主渗透测试系统控制台\": urlscan doesn't index the HTML body; text.content holds only the visible text (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_llm_console_nov26.yml",
+   "rule": "899dbe5b-73dd-442f-a20c-ef16c0c50020",
+   "title": "Agentic Offensive Framework - LLM-driven console"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_artex_llm_console_nov26.yml",
+   "query": "http.body=\"LLM 驱动的自主渗透测试系统控制台\"",
+   "rule": "899dbe5b-73dd-442f-a20c-ef16c0c50020",
+   "title": "Agentic Offensive Framework - LLM-driven console"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_artex_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title: \"自主渗透测试控制台\" or endpoints.http.html_title: \"자율 침투 테스트 콘솔\" or endpoints.http.html_title: \"Autonomous Penetration Testing Console\")",
+   "rule": "0ce69e91-baee-4475-81ee-4b8eca1a6c3b",
+   "title": "Agentic Offensive Framework - ARTEX family"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_artex_nov26.yml",
+   "query": "title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\"",
+   "rule": "0ce69e91-baee-4475-81ee-4b8eca1a6c3b",
+   "title": "Agentic Offensive Framework - ARTEX family"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_artex_nov26.yml",
+   "query": "http.title~\"自主渗透测试控制台\" or http.title~\"자율 침투 테스트 콘솔\" or http.title~\"Autonomous Penetration Testing Console\"",
+   "rule": "0ce69e91-baee-4475-81ee-4b8eca1a6c3b",
+   "title": "Agentic Offensive Framework - ARTEX family"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_artex_nov26.yml",
+   "query": "http.title:\"自主渗透测试控制台\",\"자율 침투 테스트 콘솔\",\"Autonomous Penetration Testing Console\"",
+   "rule": "0ce69e91-baee-4475-81ee-4b8eca1a6c3b",
+   "title": "Agentic Offensive Framework - ARTEX family"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_artex_nov26.yml",
+   "query": "page.title.keyword:/.*自主渗透测试控制台.*/ OR page.title.keyword:/.*자율 침투 테스트 콘솔.*/ OR page.title.keyword:/.*autonomous penetration testing console.*/",
+   "rule": "0ce69e91-baee-4475-81ee-4b8eca1a6c3b",
+   "title": "Agentic Offensive Framework - ARTEX family"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_artex_nov26.yml",
+   "query": "title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\"",
+   "rule": "0ce69e91-baee-4475-81ee-4b8eca1a6c3b",
+   "title": "Agentic Offensive Framework - ARTEX family"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "censys searches only the first 6 KB of some bodies; a body condition can miss hosts the scanner finds",
+    "case sensitivity of censys regex is not documented"
+   ],
+   "path": "aof_artex_opx_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title: \"运维控制台\" and endpoints.http.body: \"LLM 驱动的自主渗透测试系统控制台\" and endpoints.http.html_title =~ \"^OPX\")",
+   "rule": "876d83c3-a599-42fe-910c-ba92eadaf833",
+   "title": "Agentic Offensive Framework - OPX"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "approximate",
+   "path": "aof_artex_opx_nov26.yml",
+   "query": "title=\"运维控制台\" && body=\"LLM 驱动的自主渗透测试系统控制台\" && title=\"OPX\"",
+   "rule": "876d83c3-a599-42fe-910c-ba92eadaf833",
+   "title": "Agentic Offensive Framework - OPX"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "approximate",
+   "notes": [
+    "modat matches whole words on http.body"
+   ],
+   "path": "aof_artex_opx_nov26.yml",
+   "query": "http.title~\"运维控制台\" and http.body~\"LLM 驱动的自主渗透测试系统控制台\" and http.title=~\"^OPX\"",
+   "rule": "876d83c3-a599-42fe-910c-ba92eadaf833",
+   "title": "Agentic Offensive Framework - OPX"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "notes": [
+    "shodan does not index all of a large body; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_artex_opx_nov26.yml",
+   "query": "http.title:\"运维控制台\" http.html:\"LLM 驱动的自主渗透测试系统控制台\" http.title:\"OPX\"",
+   "rule": "876d83c3-a599-42fe-910c-ba92eadaf833",
+   "title": "Agentic Offensive Framework - OPX"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "superset",
+   "notes": [
+    "http.body|contains \"LLM 驱动的自主渗透测试系统控制台\": urlscan doesn't index the HTML body; text.content holds only the visible text (dropped)",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_artex_opx_nov26.yml",
+   "query": "page.title.keyword:/.*运维控制台.*/ AND page.title.keyword:/opx.*/",
+   "rule": "876d83c3-a599-42fe-910c-ba92eadaf833",
+   "title": "Agentic Offensive Framework - OPX"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_artex_opx_nov26.yml",
+   "query": "title=\"运维控制台\" && http.body=\"LLM 驱动的自主渗透测试系统控制台\" && title=\"OPX\"",
+   "rule": "876d83c3-a599-42fe-910c-ba92eadaf833",
+   "title": "Agentic Offensive Framework - OPX"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "superset",
+   "notes": [
+    "case sensitivity of censys regex is not documented",
+    "censys has no field for http.favicon.mmh3 (dropped)"
+   ],
+   "path": "aof_artex_rebrands_nov26.yml",
+   "query": "host.services: ((endpoints.http.html_title: \"自主渗透测试控制台\" or endpoints.http.html_title: \"자율 침투 테스트 콘솔\" or endpoints.http.html_title: \"Autonomous Penetration Testing Console\") and not endpoints.http.html_title =~ \"^ARTEX\")",
+   "rule": "7b24901b-6476-48a0-9d08-a28544384844",
+   "title": "Agentic Offensive Framework - ARTEX rebrands"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "superset",
+   "notes": [
+    "not http.title|startswith \"ARTEX\": fofa's != excludes every value that contains \"ARTEX\", which would also exclude services the rule matches (dropped)"
+   ],
+   "path": "aof_artex_rebrands_nov26.yml",
+   "query": "(title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\") && icon_hash!=\"-576220750\"",
+   "rule": "7b24901b-6476-48a0-9d08-a28544384844",
+   "title": "Agentic Offensive Framework - ARTEX rebrands"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_artex_rebrands_nov26.yml",
+   "query": "(http.title~\"自主渗透测试控制台\" or http.title~\"자율 침투 테스트 콘솔\" or http.title~\"Autonomous Penetration Testing Console\") and not http.title=~\"^ARTEX\" and not http.files.mmh3=-576220750",
+   "rule": "7b24901b-6476-48a0-9d08-a28544384844",
+   "title": "Agentic Offensive Framework - ARTEX rebrands"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "superset",
+   "notes": [
+    "not http.title|startswith \"ARTEX\": shodan's -http.title excludes \"ARTEX\" anywhere in the text, which would also exclude services the rule matches (dropped)"
+   ],
+   "path": "aof_artex_rebrands_nov26.yml",
+   "query": "http.title:\"自主渗透测试控制台\",\"자율 침투 테스트 콘솔\",\"Autonomous Penetration Testing Console\" -http.favicon.hash:-576220750",
+   "rule": "7b24901b-6476-48a0-9d08-a28544384844",
+   "title": "Agentic Offensive Framework - ARTEX rebrands"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "superset",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_artex_rebrands_nov26.yml",
+   "query": "(page.title.keyword:/.*自主渗透测试控制台.*/ OR page.title.keyword:/.*자율 침투 테스트 콘솔.*/ OR page.title.keyword:/.*autonomous penetration testing console.*/) AND NOT page.title.keyword:/artex.*/",
+   "rule": "7b24901b-6476-48a0-9d08-a28544384844",
+   "title": "Agentic Offensive Framework - ARTEX rebrands"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "superset",
+   "notes": [
+    "not http.title|startswith \"ARTEX\": zoomeye's != excludes every value that contains \"ARTEX\", which would also exclude services the rule matches (dropped)"
+   ],
+   "path": "aof_artex_rebrands_nov26.yml",
+   "query": "(title=\"自主渗透测试控制台\" || title=\"자율 침투 테스트 콘솔\" || title=\"Autonomous Penetration Testing Console\") && iconhash!=\"-576220750\"",
+   "rule": "7b24901b-6476-48a0-9d08-a28544384844",
+   "title": "Agentic Offensive Framework - ARTEX rebrands"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "censys searches only the first 6 KB of some bodies; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_artex_stylesheet_nov26.yml",
+   "query": "host.services: (endpoints.http.body: \"/_next/static/chunks/4384baud_6ozc.css\" or endpoints.http.body: \"/_next/static/chunks/33cj8z03rhzhn.css\" or endpoints.http.body: \"/_next/static/chunks/21_ph5otuqxv2.css\" or endpoints.http.body: \"/_next/static/chunks/3ij6fl1kqv7_b.css\" or endpoints.http.body: \"/_next/static/css/eba9231147484ecf.css\" or endpoints.http.body: \"/_next/static/chunks/2ks5kxw4iystr.css\" or endpoints.http.body: \"/_next/static/chunks/2qc_y9g_-62l-.css\" or endpoints.http.body: \"/_next/static/chunks/0ssdcatqoq6i-.css\" or endpoints.http.body: \"/_next/static/chunks/3em9qoz6fv46y.css\" or endpoints.http.body: \"/_next/static/chunks/1w2j12qeluzit.css\" or endpoints.http.body: \"/_next/static/chunks/3hq2fsi98ozj1.css\")",
+   "rule": "ec6bb4f5-737d-4a20-ad55-7054aa89cb41",
+   "title": "Agentic Offensive Framework - ARTEX stylesheets"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_artex_stylesheet_nov26.yml",
+   "query": "body=\"/_next/static/chunks/4384baud_6ozc.css\" || body=\"/_next/static/chunks/33cj8z03rhzhn.css\" || body=\"/_next/static/chunks/21_ph5otuqxv2.css\" || body=\"/_next/static/chunks/3ij6fl1kqv7_b.css\" || body=\"/_next/static/css/eba9231147484ecf.css\" || body=\"/_next/static/chunks/2ks5kxw4iystr.css\" || body=\"/_next/static/chunks/2qc_y9g_-62l-.css\" || body=\"/_next/static/chunks/0ssdcatqoq6i-.css\" || body=\"/_next/static/chunks/3em9qoz6fv46y.css\" || body=\"/_next/static/chunks/1w2j12qeluzit.css\" || body=\"/_next/static/chunks/3hq2fsi98ozj1.css\"",
+   "rule": "ec6bb4f5-737d-4a20-ad55-7054aa89cb41",
+   "title": "Agentic Offensive Framework - ARTEX stylesheets"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "approximate",
+   "notes": [
+    "modat matches whole words on http.body"
+   ],
+   "path": "aof_artex_stylesheet_nov26.yml",
+   "query": "http.body~\"/_next/static/chunks/4384baud_6ozc.css\" or http.body~\"/_next/static/chunks/33cj8z03rhzhn.css\" or http.body~\"/_next/static/chunks/21_ph5otuqxv2.css\" or http.body~\"/_next/static/chunks/3ij6fl1kqv7_b.css\" or http.body~\"/_next/static/css/eba9231147484ecf.css\" or http.body~\"/_next/static/chunks/2ks5kxw4iystr.css\" or http.body~\"/_next/static/chunks/2qc_y9g_-62l-.css\" or http.body~\"/_next/static/chunks/0ssdcatqoq6i-.css\" or http.body~\"/_next/static/chunks/3em9qoz6fv46y.css\" or http.body~\"/_next/static/chunks/1w2j12qeluzit.css\" or http.body~\"/_next/static/chunks/3hq2fsi98ozj1.css\"",
+   "rule": "ec6bb4f5-737d-4a20-ad55-7054aa89cb41",
+   "title": "Agentic Offensive Framework - ARTEX stylesheets"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "notes": [
+    "shodan does not index all of a large body; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_artex_stylesheet_nov26.yml",
+   "query": "http.html:\"/_next/static/chunks/4384baud_6ozc.css\",\"/_next/static/chunks/33cj8z03rhzhn.css\",\"/_next/static/chunks/21_ph5otuqxv2.css\",\"/_next/static/chunks/3ij6fl1kqv7_b.css\",\"/_next/static/css/eba9231147484ecf.css\",\"/_next/static/chunks/2ks5kxw4iystr.css\",\"/_next/static/chunks/2qc_y9g_-62l-.css\",\"/_next/static/chunks/0ssdcatqoq6i-.css\",\"/_next/static/chunks/3em9qoz6fv46y.css\",\"/_next/static/chunks/1w2j12qeluzit.css\",\"/_next/static/chunks/3hq2fsi98ozj1.css\"",
+   "rule": "ec6bb4f5-737d-4a20-ad55-7054aa89cb41",
+   "title": "Agentic Offensive Framework - ARTEX stylesheets"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body|contains \"/_next/static/chunks/4384baud_6ozc.css\": urlscan doesn't index the HTML body; text.content holds only the visible text (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_artex_stylesheet_nov26.yml",
+   "rule": "ec6bb4f5-737d-4a20-ad55-7054aa89cb41",
+   "title": "Agentic Offensive Framework - ARTEX stylesheets"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_artex_stylesheet_nov26.yml",
+   "query": "http.body=\"/_next/static/chunks/4384baud_6ozc.css\" || http.body=\"/_next/static/chunks/33cj8z03rhzhn.css\" || http.body=\"/_next/static/chunks/21_ph5otuqxv2.css\" || http.body=\"/_next/static/chunks/3ij6fl1kqv7_b.css\" || http.body=\"/_next/static/css/eba9231147484ecf.css\" || http.body=\"/_next/static/chunks/2ks5kxw4iystr.css\" || http.body=\"/_next/static/chunks/2qc_y9g_-62l-.css\" || http.body=\"/_next/static/chunks/0ssdcatqoq6i-.css\" || http.body=\"/_next/static/chunks/3em9qoz6fv46y.css\" || http.body=\"/_next/static/chunks/1w2j12qeluzit.css\" || http.body=\"/_next/static/chunks/3hq2fsi98ozj1.css\"",
+   "rule": "ec6bb4f5-737d-4a20-ad55-7054aa89cb41",
+   "title": "Agentic Offensive Framework - ARTEX stylesheets"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_autocve_favicon_nov26.yml",
+   "rule": "8e5abde7-dd20-401a-b3f2-6f21d6c6a126",
+   "title": "Agentic Offensive Framework - AutoCVE favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_autocve_favicon_nov26.yml",
+   "query": "icon_hash=\"1166126950\"",
+   "rule": "8e5abde7-dd20-401a-b3f2-6f21d6c6a126",
+   "title": "Agentic Offensive Framework - AutoCVE favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_autocve_favicon_nov26.yml",
+   "query": "http.files.mmh3=1166126950",
+   "rule": "8e5abde7-dd20-401a-b3f2-6f21d6c6a126",
+   "title": "Agentic Offensive Framework - AutoCVE favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_autocve_favicon_nov26.yml",
+   "query": "http.favicon.hash:1166126950",
+   "rule": "8e5abde7-dd20-401a-b3f2-6f21d6c6a126",
+   "title": "Agentic Offensive Framework - AutoCVE favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_autocve_favicon_nov26.yml",
+   "rule": "8e5abde7-dd20-401a-b3f2-6f21d6c6a126",
+   "title": "Agentic Offensive Framework - AutoCVE favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_autocve_favicon_nov26.yml",
+   "query": "iconhash=\"1166126950\"",
+   "rule": "8e5abde7-dd20-401a-b3f2-6f21d6c6a126",
+   "title": "Agentic Offensive Framework - AutoCVE favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "exact",
+   "path": "aof_autocve_favicon_sha256_nov26.yml",
+   "query": "host.services: (endpoints.http.favicons.hash_sha256 = \"a805c431c4208b9bae3a273bc99320ede36aacec4b9f06b57c6a30779bee62b2\")",
+   "rule": "206da0e5-28a6-4097-a575-d254d77469c3",
+   "title": "Agentic Offensive Framework - AutoCVE favicon (SHA-256)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_autocve_favicon_sha256_nov26.yml",
+   "rule": "206da0e5-28a6-4097-a575-d254d77469c3",
+   "title": "Agentic Offensive Framework - AutoCVE favicon (SHA-256)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_autocve_favicon_sha256_nov26.yml",
+   "query": "http.files.sha256=\"a805c431c4208b9bae3a273bc99320ede36aacec4b9f06b57c6a30779bee62b2\"",
+   "rule": "206da0e5-28a6-4097-a575-d254d77469c3",
+   "title": "Agentic Offensive Framework - AutoCVE favicon (SHA-256)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_autocve_favicon_sha256_nov26.yml",
+   "rule": "206da0e5-28a6-4097-a575-d254d77469c3",
+   "title": "Agentic Offensive Framework - AutoCVE favicon (SHA-256)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan's hash matches any response the page loaded, not only this one",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_autocve_favicon_sha256_nov26.yml",
+   "query": "hash:a805c431c4208b9bae3a273bc99320ede36aacec4b9f06b57c6a30779bee62b2",
+   "rule": "206da0e5-28a6-4097-a575-d254d77469c3",
+   "title": "Agentic Offensive Framework - AutoCVE favicon (SHA-256)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_autocve_favicon_sha256_nov26.yml",
+   "rule": "206da0e5-28a6-4097-a575-d254d77469c3",
+   "title": "Agentic Offensive Framework - AutoCVE favicon (SHA-256)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_autocve_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title = \"AutoCVE\")",
+   "rule": "c5255fbb-590e-4389-a623-430763efd345",
+   "title": "Agentic Offensive Framework - AutoCVE"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_autocve_nov26.yml",
+   "query": "title==\"AutoCVE\"",
+   "rule": "c5255fbb-590e-4389-a623-430763efd345",
+   "title": "Agentic Offensive Framework - AutoCVE"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_autocve_nov26.yml",
+   "query": "http.title=\"AutoCVE\"",
+   "rule": "c5255fbb-590e-4389-a623-430763efd345",
+   "title": "Agentic Offensive Framework - AutoCVE"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_autocve_nov26.yml",
+   "query": "http.title:\"AutoCVE\"",
+   "rule": "c5255fbb-590e-4389-a623-430763efd345",
+   "title": "Agentic Offensive Framework - AutoCVE"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_autocve_nov26.yml",
+   "query": "page.title.keyword:\"autocve\"",
+   "rule": "c5255fbb-590e-4389-a623-430763efd345",
+   "title": "Agentic Offensive Framework - AutoCVE"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_autocve_nov26.yml",
+   "query": "title==\"AutoCVE\"",
+   "rule": "c5255fbb-590e-4389-a623-430763efd345",
+   "title": "Agentic Offensive Framework - AutoCVE"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "the mapping of tls.cert.subject.cn to cert.parsed.subject.common_name is not verified against the censys docs yet"
+   ],
+   "path": "aof_cairn_cert_nov26.yml",
+   "query": "host.services: (cert.parsed.subject.common_name: \"Cairn auto-generated TLS certificate\")",
+   "rule": "aa196f0e-83f4-408e-891d-e9687052441d",
+   "title": "Agentic Offensive Framework - Cairn auto-generated certificate"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_cairn_cert_nov26.yml",
+   "query": "cert.subject.cn=\"Cairn auto-generated TLS certificate\"",
+   "rule": "aa196f0e-83f4-408e-891d-e9687052441d",
+   "title": "Agentic Offensive Framework - Cairn auto-generated certificate"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_cairn_cert_nov26.yml",
+   "query": "tls.subject.common_name~\"Cairn auto-generated TLS certificate\"",
+   "rule": "aa196f0e-83f4-408e-891d-e9687052441d",
+   "title": "Agentic Offensive Framework - Cairn auto-generated certificate"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_cairn_cert_nov26.yml",
+   "query": "ssl.cert.subject.cn:\"Cairn auto-generated TLS certificate\"",
+   "rule": "aa196f0e-83f4-408e-891d-e9687052441d",
+   "title": "Agentic Offensive Framework - Cairn auto-generated certificate"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for tls.cert.subject.cn (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_nov26.yml",
+   "rule": "aa196f0e-83f4-408e-891d-e9687052441d",
+   "title": "Agentic Offensive Framework - Cairn auto-generated certificate"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_cairn_cert_nov26.yml",
+   "query": "ssl.cert.subject.cn=\"Cairn auto-generated TLS certificate\"",
+   "rule": "aa196f0e-83f4-408e-891d-e9687052441d",
+   "title": "Agentic Offensive Framework - Cairn auto-generated certificate"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for tls.cert.subject.o (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_org_nov26.yml",
+   "rule": "f839a5dc-2e31-49bd-a0b2-12f95d8b70b4",
+   "title": "Agentic Offensive Framework - Cairn certificate organisation"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for tls.cert.subject.o (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_org_nov26.yml",
+   "rule": "f839a5dc-2e31-49bd-a0b2-12f95d8b70b4",
+   "title": "Agentic Offensive Framework - Cairn certificate organisation"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "unsupported",
+   "notes": [
+    "modat has no field for tls.cert.subject.o (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_org_nov26.yml",
+   "rule": "f839a5dc-2e31-49bd-a0b2-12f95d8b70b4",
+   "title": "Agentic Offensive Framework - Cairn certificate organisation"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for tls.cert.subject.o (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_org_nov26.yml",
+   "rule": "f839a5dc-2e31-49bd-a0b2-12f95d8b70b4",
+   "title": "Agentic Offensive Framework - Cairn certificate organisation"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for tls.cert.subject.o (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_org_nov26.yml",
+   "rule": "f839a5dc-2e31-49bd-a0b2-12f95d8b70b4",
+   "title": "Agentic Offensive Framework - Cairn certificate organisation"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for tls.cert.subject.o (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cairn_cert_org_nov26.yml",
+   "rule": "f839a5dc-2e31-49bd-a0b2-12f95d8b70b4",
+   "title": "Agentic Offensive Framework - Cairn certificate organisation"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_cairn_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title = \"衍迹 · 自主探索工作台\" or endpoints.http.html_title = \"衍迹 · 意图驱动推理工作台\")",
+   "rule": "de0b1c3f-b9a8-43c7-9073-36b9f91c5a70",
+   "title": "Agentic Offensive Framework - Cairn"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_cairn_nov26.yml",
+   "query": "title==\"衍迹 · 自主探索工作台\" || title==\"衍迹 · 意图驱动推理工作台\"",
+   "rule": "de0b1c3f-b9a8-43c7-9073-36b9f91c5a70",
+   "title": "Agentic Offensive Framework - Cairn"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_cairn_nov26.yml",
+   "query": "http.title=\"衍迹 · 自主探索工作台\" or http.title=\"衍迹 · 意图驱动推理工作台\"",
+   "rule": "de0b1c3f-b9a8-43c7-9073-36b9f91c5a70",
+   "title": "Agentic Offensive Framework - Cairn"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_cairn_nov26.yml",
+   "query": "http.title:\"衍迹 · 自主探索工作台\",\"衍迹 · 意图驱动推理工作台\"",
+   "rule": "de0b1c3f-b9a8-43c7-9073-36b9f91c5a70",
+   "title": "Agentic Offensive Framework - Cairn"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_cairn_nov26.yml",
+   "query": "page.title.keyword:\"衍迹 · 自主探索工作台\" OR page.title.keyword:\"衍迹 · 意图驱动推理工作台\"",
+   "rule": "de0b1c3f-b9a8-43c7-9073-36b9f91c5a70",
+   "title": "Agentic Offensive Framework - Cairn"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_cairn_nov26.yml",
+   "query": "title==\"衍迹 · 自主探索工作台\" || title==\"衍迹 · 意图驱动推理工作台\"",
+   "rule": "de0b1c3f-b9a8-43c7-9073-36b9f91c5a70",
+   "title": "Agentic Offensive Framework - Cairn"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "the mapping of tls.cert.subject.cn to cert.parsed.subject.common_name is not verified against the censys docs yet"
+   ],
+   "path": "aof_cyberstrikeai_cert_nov26.yml",
+   "query": "host.services: (cert.parsed.subject.common_name = \"CyberStrikeAI\")",
+   "rule": "764631b4-728c-4409-a249-9cba47e631c4",
+   "title": "Agentic Offensive Framework - CyberStrikeAI default certificate"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_cert_nov26.yml",
+   "query": "cert.subject.cn==\"CyberStrikeAI\"",
+   "rule": "764631b4-728c-4409-a249-9cba47e631c4",
+   "title": "Agentic Offensive Framework - CyberStrikeAI default certificate"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_cert_nov26.yml",
+   "query": "tls.subject.common_name=\"CyberStrikeAI\"",
+   "rule": "764631b4-728c-4409-a249-9cba47e631c4",
+   "title": "Agentic Offensive Framework - CyberStrikeAI default certificate"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_cyberstrikeai_cert_nov26.yml",
+   "query": "ssl.cert.subject.cn:\"CyberStrikeAI\"",
+   "rule": "764631b4-728c-4409-a249-9cba47e631c4",
+   "title": "Agentic Offensive Framework - CyberStrikeAI default certificate"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for tls.cert.subject.cn (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_cert_nov26.yml",
+   "rule": "764631b4-728c-4409-a249-9cba47e631c4",
+   "title": "Agentic Offensive Framework - CyberStrikeAI default certificate"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_cyberstrikeai_cert_nov26.yml",
+   "query": "ssl.cert.subject.cn==\"CyberStrikeAI\"",
+   "rule": "764631b4-728c-4409-a249-9cba47e631c4",
+   "title": "Agentic Offensive Framework - CyberStrikeAI default certificate"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_favicon_nov26.yml",
+   "rule": "24247b80-5f47-4ab2-bf57-36ec2f2978db",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_favicon_nov26.yml",
+   "query": "icon_hash=\"-1349384020\"",
+   "rule": "24247b80-5f47-4ab2-bf57-36ec2f2978db",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_favicon_nov26.yml",
+   "query": "http.files.mmh3=-1349384020",
+   "rule": "24247b80-5f47-4ab2-bf57-36ec2f2978db",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_favicon_nov26.yml",
+   "query": "http.favicon.hash:-1349384020",
+   "rule": "24247b80-5f47-4ab2-bf57-36ec2f2978db",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_favicon_nov26.yml",
+   "rule": "24247b80-5f47-4ab2-bf57-36ec2f2978db",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_favicon_nov26.yml",
+   "query": "iconhash=\"-1349384020\"",
+   "rule": "24247b80-5f47-4ab2-bf57-36ec2f2978db",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "query": "host.services: (endpoints.http.favicons.hash_sha256 = \"483ddc84a99698971d21d4ac6eb6057fbedb575ab12d7cff51434b305665d4b7\")",
+   "rule": "b25a0154-7e7c-463f-bd4e-14a6d8517d18",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon (SHA-256)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "rule": "b25a0154-7e7c-463f-bd4e-14a6d8517d18",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon (SHA-256)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "query": "http.files.sha256=\"483ddc84a99698971d21d4ac6eb6057fbedb575ab12d7cff51434b305665d4b7\"",
+   "rule": "b25a0154-7e7c-463f-bd4e-14a6d8517d18",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon (SHA-256)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "rule": "b25a0154-7e7c-463f-bd4e-14a6d8517d18",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon (SHA-256)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan's hash matches any response the page loaded, not only this one",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "query": "hash:483ddc84a99698971d21d4ac6eb6057fbedb575ab12d7cff51434b305665d4b7",
+   "rule": "b25a0154-7e7c-463f-bd4e-14a6d8517d18",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon (SHA-256)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "rule": "b25a0154-7e7c-463f-bd4e-14a6d8517d18",
+   "title": "Agentic Offensive Framework - CyberStrikeAI favicon (SHA-256)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_cyberstrikeai_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title = \"CyberStrikeAI\")",
+   "rule": "2876eb4d-df28-4cf0-ac9a-7b831e1d5139",
+   "title": "Agentic Offensive Framework - CyberStrikeAI"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_nov26.yml",
+   "query": "title==\"CyberStrikeAI\"",
+   "rule": "2876eb4d-df28-4cf0-ac9a-7b831e1d5139",
+   "title": "Agentic Offensive Framework - CyberStrikeAI"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_nov26.yml",
+   "query": "http.title=\"CyberStrikeAI\"",
+   "rule": "2876eb4d-df28-4cf0-ac9a-7b831e1d5139",
+   "title": "Agentic Offensive Framework - CyberStrikeAI"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_cyberstrikeai_nov26.yml",
+   "query": "http.title:\"CyberStrikeAI\"",
+   "rule": "2876eb4d-df28-4cf0-ac9a-7b831e1d5139",
+   "title": "Agentic Offensive Framework - CyberStrikeAI"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_cyberstrikeai_nov26.yml",
+   "query": "page.title.keyword:\"cyberstrikeai\"",
+   "rule": "2876eb4d-df28-4cf0-ac9a-7b831e1d5139",
+   "title": "Agentic Offensive Framework - CyberStrikeAI"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_cyberstrikeai_nov26.yml",
+   "query": "title==\"CyberStrikeAI\"",
+   "rule": "2876eb4d-df28-4cf0-ac9a-7b831e1d5139",
+   "title": "Agentic Offensive Framework - CyberStrikeAI"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "censys searches only the first 6 KB of some bodies; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_cyberstrikeai_wordmark_nov26.yml",
+   "query": "host.services: (endpoints.http.body: \"CyberStrike</span><span class=\\\"brand-wordmark__ai\\\">AI\")",
+   "rule": "45f674f9-c2dc-4e65-b075-78b764bbc680",
+   "title": "Agentic Offensive Framework - CyberStrikeAI wordmark"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_wordmark_nov26.yml",
+   "query": "body=\"CyberStrike</span><span class=\\\"brand-wordmark__ai\\\">AI\"",
+   "rule": "45f674f9-c2dc-4e65-b075-78b764bbc680",
+   "title": "Agentic Offensive Framework - CyberStrikeAI wordmark"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "approximate",
+   "notes": [
+    "modat matches whole words on http.body"
+   ],
+   "path": "aof_cyberstrikeai_wordmark_nov26.yml",
+   "query": "http.body~\"CyberStrike</span><span class=\\\"brand-wordmark__ai\\\">AI\"",
+   "rule": "45f674f9-c2dc-4e65-b075-78b764bbc680",
+   "title": "Agentic Offensive Framework - CyberStrikeAI wordmark"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "notes": [
+    "shodan does not index all of a large body; a body condition can miss hosts the scanner finds"
+   ],
+   "path": "aof_cyberstrikeai_wordmark_nov26.yml",
+   "query": "http.html:\"CyberStrike</span><span class=\\\"brand-wordmark__ai\\\">AI\"",
+   "rule": "45f674f9-c2dc-4e65-b075-78b764bbc680",
+   "title": "Agentic Offensive Framework - CyberStrikeAI wordmark"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.body|contains \"CyberStrike</span><span class=\\\"brand-wordmark__ai\\\">AI\": urlscan doesn't index the HTML body; text.content holds only the visible text (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_cyberstrikeai_wordmark_nov26.yml",
+   "rule": "45f674f9-c2dc-4e65-b075-78b764bbc680",
+   "title": "Agentic Offensive Framework - CyberStrikeAI wordmark"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_cyberstrikeai_wordmark_nov26.yml",
+   "query": "http.body=\"CyberStrike</span><span class=\\\"brand-wordmark__ai\\\">AI\"",
+   "rule": "45f674f9-c2dc-4e65-b075-78b764bbc680",
+   "title": "Agentic Offensive Framework - CyberStrikeAI wordmark"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_deepaudit_favicon_nov26.yml",
+   "rule": "71ab1b1a-8772-4abd-8cc5-36dfe804ff73",
+   "title": "Agentic Offensive Framework - DeepAudit favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_favicon_nov26.yml",
+   "query": "icon_hash=\"-757437337\"",
+   "rule": "71ab1b1a-8772-4abd-8cc5-36dfe804ff73",
+   "title": "Agentic Offensive Framework - DeepAudit favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_favicon_nov26.yml",
+   "query": "http.files.mmh3=-757437337",
+   "rule": "71ab1b1a-8772-4abd-8cc5-36dfe804ff73",
+   "title": "Agentic Offensive Framework - DeepAudit favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_favicon_nov26.yml",
+   "query": "http.favicon.hash:-757437337",
+   "rule": "71ab1b1a-8772-4abd-8cc5-36dfe804ff73",
+   "title": "Agentic Offensive Framework - DeepAudit favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_deepaudit_favicon_nov26.yml",
+   "rule": "71ab1b1a-8772-4abd-8cc5-36dfe804ff73",
+   "title": "Agentic Offensive Framework - DeepAudit favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_favicon_nov26.yml",
+   "query": "iconhash=\"-757437337\"",
+   "rule": "71ab1b1a-8772-4abd-8cc5-36dfe804ff73",
+   "title": "Agentic Offensive Framework - DeepAudit favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_favicon_sha256_nov26.yml",
+   "query": "host.services: (endpoints.http.favicons.hash_sha256 = \"63e81620181b1795051f40ef1c8bcd8e5e3f4df5fb1e22d60a31e251e352ad29\")",
+   "rule": "c79f00f2-5cd6-4a86-a887-3acb2a99876d",
+   "title": "Agentic Offensive Framework - DeepAudit favicon (SHA-256)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_deepaudit_favicon_sha256_nov26.yml",
+   "rule": "c79f00f2-5cd6-4a86-a887-3acb2a99876d",
+   "title": "Agentic Offensive Framework - DeepAudit favicon (SHA-256)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_favicon_sha256_nov26.yml",
+   "query": "http.files.sha256=\"63e81620181b1795051f40ef1c8bcd8e5e3f4df5fb1e22d60a31e251e352ad29\"",
+   "rule": "c79f00f2-5cd6-4a86-a887-3acb2a99876d",
+   "title": "Agentic Offensive Framework - DeepAudit favicon (SHA-256)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_deepaudit_favicon_sha256_nov26.yml",
+   "rule": "c79f00f2-5cd6-4a86-a887-3acb2a99876d",
+   "title": "Agentic Offensive Framework - DeepAudit favicon (SHA-256)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan's hash matches any response the page loaded, not only this one",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_deepaudit_favicon_sha256_nov26.yml",
+   "query": "hash:63e81620181b1795051f40ef1c8bcd8e5e3f4df5fb1e22d60a31e251e352ad29",
+   "rule": "c79f00f2-5cd6-4a86-a887-3acb2a99876d",
+   "title": "Agentic Offensive Framework - DeepAudit favicon (SHA-256)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_deepaudit_favicon_sha256_nov26.yml",
+   "rule": "c79f00f2-5cd6-4a86-a887-3acb2a99876d",
+   "title": "Agentic Offensive Framework - DeepAudit favicon (SHA-256)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_deepaudit_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title = \"DeepAudit\")",
+   "rule": "b1968c15-6753-4749-8530-be52d3601827",
+   "title": "Agentic Offensive Framework - DeepAudit"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_nov26.yml",
+   "query": "title==\"DeepAudit\"",
+   "rule": "b1968c15-6753-4749-8530-be52d3601827",
+   "title": "Agentic Offensive Framework - DeepAudit"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_deepaudit_nov26.yml",
+   "query": "http.title=\"DeepAudit\"",
+   "rule": "b1968c15-6753-4749-8530-be52d3601827",
+   "title": "Agentic Offensive Framework - DeepAudit"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_deepaudit_nov26.yml",
+   "query": "http.title:\"DeepAudit\"",
+   "rule": "b1968c15-6753-4749-8530-be52d3601827",
+   "title": "Agentic Offensive Framework - DeepAudit"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_deepaudit_nov26.yml",
+   "query": "page.title.keyword:\"deepaudit\"",
+   "rule": "b1968c15-6753-4749-8530-be52d3601827",
+   "title": "Agentic Offensive Framework - DeepAudit"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_deepaudit_nov26.yml",
+   "query": "title==\"DeepAudit\"",
+   "rule": "b1968c15-6753-4749-8530-be52d3601827",
+   "title": "Agentic Offensive Framework - DeepAudit"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "notes": [
+    "the mapping of tls.cert.issuer.cn to cert.parsed.issuer.common_name is not verified against the censys docs yet"
+   ],
+   "path": "aof_pentagi_cert_nov26.yml",
+   "query": "host.services: (cert.parsed.issuer.common_name = \"PentAGI CA\")",
+   "rule": "8a3101b1-79ac-4e85-b2b4-fe38ed3b9316",
+   "title": "Agentic Offensive Framework - PentAGI default certificate"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_pentagi_cert_nov26.yml",
+   "query": "cert.issuer.cn==\"PentAGI CA\"",
+   "rule": "8a3101b1-79ac-4e85-b2b4-fe38ed3b9316",
+   "title": "Agentic Offensive Framework - PentAGI default certificate"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_pentagi_cert_nov26.yml",
+   "query": "tls.issuer.common_name=\"PentAGI CA\"",
+   "rule": "8a3101b1-79ac-4e85-b2b4-fe38ed3b9316",
+   "title": "Agentic Offensive Framework - PentAGI default certificate"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_pentagi_cert_nov26.yml",
+   "query": "ssl.cert.issuer.cn:\"PentAGI CA\"",
+   "rule": "8a3101b1-79ac-4e85-b2b4-fe38ed3b9316",
+   "title": "Agentic Offensive Framework - PentAGI default certificate"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_pentagi_cert_nov26.yml",
+   "query": "page.tlsIssuer:\"pentagi ca\"",
+   "rule": "8a3101b1-79ac-4e85-b2b4-fe38ed3b9316",
+   "title": "Agentic Offensive Framework - PentAGI default certificate"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_pentagi_cert_nov26.yml",
+   "query": "ssl.cert.issuer.cn==\"PentAGI CA\"",
+   "rule": "8a3101b1-79ac-4e85-b2b4-fe38ed3b9316",
+   "title": "Agentic Offensive Framework - PentAGI default certificate"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for tls.cert.san (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_cert_san_nov26.yml",
+   "rule": "e6346bf9-46b3-494c-9d9c-0099802168bd",
+   "title": "Agentic Offensive Framework - PentAGI certificate name"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for tls.cert.san (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_cert_san_nov26.yml",
+   "rule": "e6346bf9-46b3-494c-9d9c-0099802168bd",
+   "title": "Agentic Offensive Framework - PentAGI certificate name"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "unsupported",
+   "notes": [
+    "modat has no field for tls.cert.san (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_cert_san_nov26.yml",
+   "rule": "e6346bf9-46b3-494c-9d9c-0099802168bd",
+   "title": "Agentic Offensive Framework - PentAGI certificate name"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for tls.cert.san (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_cert_san_nov26.yml",
+   "rule": "e6346bf9-46b3-494c-9d9c-0099802168bd",
+   "title": "Agentic Offensive Framework - PentAGI certificate name"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for tls.cert.san (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_cert_san_nov26.yml",
+   "rule": "e6346bf9-46b3-494c-9d9c-0099802168bd",
+   "title": "Agentic Offensive Framework - PentAGI certificate name"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for tls.cert.san (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_cert_san_nov26.yml",
+   "rule": "e6346bf9-46b3-494c-9d9c-0099802168bd",
+   "title": "Agentic Offensive Framework - PentAGI certificate name"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_favicon_nov26.yml",
+   "rule": "4e88da89-a27f-4f67-a273-c5d5b49f18a1",
+   "title": "Agentic Offensive Framework - PentAGI favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_pentagi_favicon_nov26.yml",
+   "query": "icon_hash=\"1567951828\" || icon_hash=\"535491455\" || icon_hash=\"-1596753120\"",
+   "rule": "4e88da89-a27f-4f67-a273-c5d5b49f18a1",
+   "title": "Agentic Offensive Framework - PentAGI favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_pentagi_favicon_nov26.yml",
+   "query": "http.files.mmh3=1567951828 or http.files.mmh3=535491455 or http.files.mmh3=-1596753120",
+   "rule": "4e88da89-a27f-4f67-a273-c5d5b49f18a1",
+   "title": "Agentic Offensive Framework - PentAGI favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_pentagi_favicon_nov26.yml",
+   "query": "http.favicon.hash:1567951828,535491455,-1596753120",
+   "rule": "4e88da89-a27f-4f67-a273-c5d5b49f18a1",
+   "title": "Agentic Offensive Framework - PentAGI favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_favicon_nov26.yml",
+   "rule": "4e88da89-a27f-4f67-a273-c5d5b49f18a1",
+   "title": "Agentic Offensive Framework - PentAGI favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_pentagi_favicon_nov26.yml",
+   "query": "iconhash=\"1567951828\" || iconhash=\"535491455\" || iconhash=\"-1596753120\"",
+   "rule": "4e88da89-a27f-4f67-a273-c5d5b49f18a1",
+   "title": "Agentic Offensive Framework - PentAGI favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "exact",
+   "path": "aof_pentagi_favicon_sha256_nov26.yml",
+   "query": "host.services: (endpoints.http.favicons.hash_sha256 = \"2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366\" or endpoints.http.favicons.hash_sha256 = \"c3667d36ed782d868a693a16530bd91df49417b6ece9ab63f57a1cacdeebc773\" or endpoints.http.favicons.hash_sha256 = \"ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb\")",
+   "rule": "f4e9daf6-6591-46e7-a4db-a60736679b48",
+   "title": "Agentic Offensive Framework - PentAGI favicon (SHA-256)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_favicon_sha256_nov26.yml",
+   "rule": "f4e9daf6-6591-46e7-a4db-a60736679b48",
+   "title": "Agentic Offensive Framework - PentAGI favicon (SHA-256)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_pentagi_favicon_sha256_nov26.yml",
+   "query": "http.files.sha256=\"2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366\" or http.files.sha256=\"c3667d36ed782d868a693a16530bd91df49417b6ece9ab63f57a1cacdeebc773\" or http.files.sha256=\"ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb\"",
+   "rule": "f4e9daf6-6591-46e7-a4db-a60736679b48",
+   "title": "Agentic Offensive Framework - PentAGI favicon (SHA-256)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_favicon_sha256_nov26.yml",
+   "rule": "f4e9daf6-6591-46e7-a4db-a60736679b48",
+   "title": "Agentic Offensive Framework - PentAGI favicon (SHA-256)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan's hash matches any response the page loaded, not only this one",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_pentagi_favicon_sha256_nov26.yml",
+   "query": "hash:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366 OR hash:c3667d36ed782d868a693a16530bd91df49417b6ece9ab63f57a1cacdeebc773 OR hash:ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb",
+   "rule": "f4e9daf6-6591-46e7-a4db-a60736679b48",
+   "title": "Agentic Offensive Framework - PentAGI favicon (SHA-256)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_pentagi_favicon_sha256_nov26.yml",
+   "rule": "f4e9daf6-6591-46e7-a4db-a60736679b48",
+   "title": "Agentic Offensive Framework - PentAGI favicon (SHA-256)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_redamon_favicon_nov26.yml",
+   "rule": "3813e5e0-bd76-4277-a3f6-96fe2c02cbd0",
+   "title": "Agentic Offensive Framework - RedAmon favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_redamon_favicon_nov26.yml",
+   "query": "icon_hash=\"964522141\" || icon_hash=\"-1953467025\"",
+   "rule": "3813e5e0-bd76-4277-a3f6-96fe2c02cbd0",
+   "title": "Agentic Offensive Framework - RedAmon favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_redamon_favicon_nov26.yml",
+   "query": "http.files.mmh3=964522141 or http.files.mmh3=-1953467025",
+   "rule": "3813e5e0-bd76-4277-a3f6-96fe2c02cbd0",
+   "title": "Agentic Offensive Framework - RedAmon favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_redamon_favicon_nov26.yml",
+   "query": "http.favicon.hash:964522141,-1953467025",
+   "rule": "3813e5e0-bd76-4277-a3f6-96fe2c02cbd0",
+   "title": "Agentic Offensive Framework - RedAmon favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_redamon_favicon_nov26.yml",
+   "rule": "3813e5e0-bd76-4277-a3f6-96fe2c02cbd0",
+   "title": "Agentic Offensive Framework - RedAmon favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_redamon_favicon_nov26.yml",
+   "query": "iconhash=\"964522141\" || iconhash=\"-1953467025\"",
+   "rule": "3813e5e0-bd76-4277-a3f6-96fe2c02cbd0",
+   "title": "Agentic Offensive Framework - RedAmon favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "exact",
+   "path": "aof_redamon_favicon_sha256_nov26.yml",
+   "query": "host.services: (endpoints.http.favicons.hash_sha256 = \"94309d127e1669150c5fd002b4dfd5c7168ee654d4022f6ecb8ad376d92e8ac5\" or endpoints.http.favicons.hash_sha256 = \"ee50a0eb4fc75bda9e004889c2d3c43b0b4c15178aeea66e2eda52e338674201\")",
+   "rule": "91b13e8c-ad91-4663-80b8-64d7ac27358f",
+   "title": "Agentic Offensive Framework - RedAmon favicon (SHA-256)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_redamon_favicon_sha256_nov26.yml",
+   "rule": "91b13e8c-ad91-4663-80b8-64d7ac27358f",
+   "title": "Agentic Offensive Framework - RedAmon favicon (SHA-256)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_redamon_favicon_sha256_nov26.yml",
+   "query": "http.files.sha256=\"94309d127e1669150c5fd002b4dfd5c7168ee654d4022f6ecb8ad376d92e8ac5\" or http.files.sha256=\"ee50a0eb4fc75bda9e004889c2d3c43b0b4c15178aeea66e2eda52e338674201\"",
+   "rule": "91b13e8c-ad91-4663-80b8-64d7ac27358f",
+   "title": "Agentic Offensive Framework - RedAmon favicon (SHA-256)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_redamon_favicon_sha256_nov26.yml",
+   "rule": "91b13e8c-ad91-4663-80b8-64d7ac27358f",
+   "title": "Agentic Offensive Framework - RedAmon favicon (SHA-256)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan's hash matches any response the page loaded, not only this one",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_redamon_favicon_sha256_nov26.yml",
+   "query": "hash:94309d127e1669150c5fd002b4dfd5c7168ee654d4022f6ecb8ad376d92e8ac5 OR hash:ee50a0eb4fc75bda9e004889c2d3c43b0b4c15178aeea66e2eda52e338674201",
+   "rule": "91b13e8c-ad91-4663-80b8-64d7ac27358f",
+   "title": "Agentic Offensive Framework - RedAmon favicon (SHA-256)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_redamon_favicon_sha256_nov26.yml",
+   "rule": "91b13e8c-ad91-4663-80b8-64d7ac27358f",
+   "title": "Agentic Offensive Framework - RedAmon favicon (SHA-256)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_redamon_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title = \"RedAmon\")",
+   "rule": "ce6d9777-bf15-4864-a7e4-4628692bf699",
+   "title": "Agentic Offensive Framework - RedAmon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_redamon_nov26.yml",
+   "query": "title==\"RedAmon\"",
+   "rule": "ce6d9777-bf15-4864-a7e4-4628692bf699",
+   "title": "Agentic Offensive Framework - RedAmon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_redamon_nov26.yml",
+   "query": "http.title=\"RedAmon\"",
+   "rule": "ce6d9777-bf15-4864-a7e4-4628692bf699",
+   "title": "Agentic Offensive Framework - RedAmon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_redamon_nov26.yml",
+   "query": "http.title:\"RedAmon\"",
+   "rule": "ce6d9777-bf15-4864-a7e4-4628692bf699",
+   "title": "Agentic Offensive Framework - RedAmon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_redamon_nov26.yml",
+   "query": "page.title.keyword:\"redamon\"",
+   "rule": "ce6d9777-bf15-4864-a7e4-4628692bf699",
+   "title": "Agentic Offensive Framework - RedAmon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_redamon_nov26.yml",
+   "query": "title==\"RedAmon\"",
+   "rule": "ce6d9777-bf15-4864-a7e4-4628692bf699",
+   "title": "Agentic Offensive Framework - RedAmon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "censys has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_strix_favicon_nov26.yml",
+   "rule": "8b742f79-978c-4675-bfee-a32c549c1142",
+   "title": "Agentic Offensive Framework - Strix favicon"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_strix_favicon_nov26.yml",
+   "query": "icon_hash=\"-566184040\"",
+   "rule": "8b742f79-978c-4675-bfee-a32c549c1142",
+   "title": "Agentic Offensive Framework - Strix favicon"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_strix_favicon_nov26.yml",
+   "query": "http.files.mmh3=-566184040",
+   "rule": "8b742f79-978c-4675-bfee-a32c549c1142",
+   "title": "Agentic Offensive Framework - Strix favicon"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "exact",
+   "path": "aof_strix_favicon_nov26.yml",
+   "query": "http.favicon.hash:-566184040",
+   "rule": "8b742f79-978c-4675-bfee-a32c549c1142",
+   "title": "Agentic Offensive Framework - Strix favicon"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "unsupported",
+   "notes": [
+    "urlscan has no field for http.favicon.mmh3 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_strix_favicon_nov26.yml",
+   "rule": "8b742f79-978c-4675-bfee-a32c549c1142",
+   "title": "Agentic Offensive Framework - Strix favicon"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_strix_favicon_nov26.yml",
+   "query": "iconhash=\"-566184040\"",
+   "rule": "8b742f79-978c-4675-bfee-a32c549c1142",
+   "title": "Agentic Offensive Framework - Strix favicon"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "exact",
+   "path": "aof_strix_favicon_sha256_nov26.yml",
+   "query": "host.services: (endpoints.http.favicons.hash_sha256 = \"a6d5ca4b84523e651c7151d0bcb6bc0c132ecc311566bb48ed2da6c82efcb9eb\")",
+   "rule": "5087162b-5f0b-49eb-8b6c-8ae0e28d2257",
+   "title": "Agentic Offensive Framework - Strix favicon (SHA-256)"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "unsupported",
+   "notes": [
+    "fofa has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_strix_favicon_sha256_nov26.yml",
+   "rule": "5087162b-5f0b-49eb-8b6c-8ae0e28d2257",
+   "title": "Agentic Offensive Framework - Strix favicon (SHA-256)"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_strix_favicon_sha256_nov26.yml",
+   "query": "http.files.sha256=\"a6d5ca4b84523e651c7151d0bcb6bc0c132ecc311566bb48ed2da6c82efcb9eb\"",
+   "rule": "5087162b-5f0b-49eb-8b6c-8ae0e28d2257",
+   "title": "Agentic Offensive Framework - Strix favicon (SHA-256)"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "unsupported",
+   "notes": [
+    "shodan has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_strix_favicon_sha256_nov26.yml",
+   "rule": "5087162b-5f0b-49eb-8b6c-8ae0e28d2257",
+   "title": "Agentic Offensive Framework - Strix favicon (SHA-256)"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan's hash matches any response the page loaded, not only this one",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_strix_favicon_sha256_nov26.yml",
+   "query": "hash:a6d5ca4b84523e651c7151d0bcb6bc0c132ecc311566bb48ed2da6c82efcb9eb",
+   "rule": "5087162b-5f0b-49eb-8b6c-8ae0e28d2257",
+   "title": "Agentic Offensive Framework - Strix favicon (SHA-256)"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "unsupported",
+   "notes": [
+    "zoomeye has no field for http.favicon.sha256 (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_strix_favicon_sha256_nov26.yml",
+   "rule": "5087162b-5f0b-49eb-8b6c-8ae0e28d2257",
+   "title": "Agentic Offensive Framework - Strix favicon (SHA-256)"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "approximate",
+   "path": "aof_strix_nov26.yml",
+   "query": "host.services: (endpoints.http.html_title: \"Strix Results\")",
+   "rule": "808ca4a3-24b1-4359-9e17-8018263205ca",
+   "title": "Agentic Offensive Framework - Strix"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "exact",
+   "path": "aof_strix_nov26.yml",
+   "query": "title=\"Strix Results\"",
+   "rule": "808ca4a3-24b1-4359-9e17-8018263205ca",
+   "title": "Agentic Offensive Framework - Strix"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_strix_nov26.yml",
+   "query": "http.title~\"Strix Results\"",
+   "rule": "808ca4a3-24b1-4359-9e17-8018263205ca",
+   "title": "Agentic Offensive Framework - Strix"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "path": "aof_strix_nov26.yml",
+   "query": "http.title:\"Strix Results\"",
+   "rule": "808ca4a3-24b1-4359-9e17-8018263205ca",
+   "title": "Agentic Offensive Framework - Strix"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "exact",
+   "notes": [
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_strix_nov26.yml",
+   "query": "page.title.keyword:/.*strix results.*/",
+   "rule": "808ca4a3-24b1-4359-9e17-8018263205ca",
+   "title": "Agentic Offensive Framework - Strix"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "exact",
+   "path": "aof_strix_nov26.yml",
+   "query": "title=\"Strix Results\"",
+   "rule": "808ca4a3-24b1-4359-9e17-8018263205ca",
+   "title": "Agentic Offensive Framework - Strix"
+  },
+  {
+   "engine": "censys",
+   "fidelity": "unsupported",
+   "notes": [
+    "http.headers.server|startswith \"StrixViewer\": header search on censys is not verified yet (dropped)",
+    "nothing convertible is left; the query would match everything"
+   ],
+   "path": "aof_strix_server_nov26.yml",
+   "rule": "df701e97-6bf6-4b18-96f9-2db4fb009cb2",
+   "title": "Agentic Offensive Framework - Strix viewer server"
+  },
+  {
+   "engine": "fofa",
+   "fidelity": "approximate",
+   "path": "aof_strix_server_nov26.yml",
+   "query": "server=\"StrixViewer\"",
+   "rule": "df701e97-6bf6-4b18-96f9-2db4fb009cb2",
+   "title": "Agentic Offensive Framework - Strix viewer server"
+  },
+  {
+   "engine": "modat",
+   "fidelity": "exact",
+   "path": "aof_strix_server_nov26.yml",
+   "query": "http.headers: (key = \"Server\" and value =~ \"^StrixViewer\")",
+   "rule": "df701e97-6bf6-4b18-96f9-2db4fb009cb2",
+   "title": "Agentic Offensive Framework - Strix viewer server"
+  },
+  {
+   "engine": "shodan",
+   "fidelity": "approximate",
+   "notes": [
+    "shodan searches http.headers.server as full text"
+   ],
+   "path": "aof_strix_server_nov26.yml",
+   "query": "\"Server: StrixViewer\"",
+   "rule": "df701e97-6bf6-4b18-96f9-2db4fb009cb2",
+   "title": "Agentic Offensive Framework - Strix viewer server"
+  },
+  {
+   "engine": "urlscan",
+   "fidelity": "approximate",
+   "notes": [
+    "urlscan matches words on page.server",
+    "urlscan indexes pages a browser loaded from submitted URLs, after redirects, not first responses from IP:port"
+   ],
+   "path": "aof_strix_server_nov26.yml",
+   "query": "page.server:\"StrixViewer\"",
+   "rule": "df701e97-6bf6-4b18-96f9-2db4fb009cb2",
+   "title": "Agentic Offensive Framework - Strix viewer server"
+  },
+  {
+   "engine": "zoomeye",
+   "fidelity": "approximate",
+   "path": "aof_strix_server_nov26.yml",
+   "query": "http.header.server=\"StrixViewer\"",
+   "rule": "df701e97-6bf6-4b18-96f9-2db4fb009cb2",
+   "title": "Agentic Offensive Framework - Strix viewer server"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "offensive-tool/aof_artex_antifox_nov26.yml",
+   "sha256": "ad560610a91d9d6e30812fa588a05a809c0c7ca056962264989ffadb115503f9"
+  },
+  {
+   "path": "offensive-tool/aof_artex_artex_favicon_nov26.yml",
+   "sha256": "347b1632ed13c6bc9fb4cda87dae11063ae9f78b8bbf2332d8cb18f554787fdf"
+  },
+  {
+   "path": "offensive-tool/aof_artex_artex_nov26.yml",
+   "sha256": "967614e613f813e31ca59770d3b1a73c1c3128257102ba469aaa04574dc2e6ef"
+  },
+  {
+   "path": "offensive-tool/aof_artex_basic_auth_nov26.yml",
+   "sha256": "fdda8c43692f65c3a89ebe0db88445b7479d4b463ef8cff742547d83aa59eefe"
+  },
+  {
+   "path": "offensive-tool/aof_artex_frontend_files_nov26.yml",
+   "sha256": "233e62e3c50fad8da7752922a1898edde9c0f9efc46ba114073807d003a45fc3"
+  },
+  {
+   "path": "offensive-tool/aof_artex_llm_console_nov26.yml",
+   "sha256": "53d15ccc486cd8383626768baadf26eff1215319f8519a91be4f189687e3be69"
+  },
+  {
+   "path": "offensive-tool/aof_artex_nov26.yml",
+   "sha256": "3931c668892d41090f9ec21193567b064384caef91a88c8664169edd617e208d"
+  },
+  {
+   "path": "offensive-tool/aof_artex_opx_nov26.yml",
+   "sha256": "47429b28783f356f7573de68d859cc237bca3b72d2c840e1e357d16a4aa52220"
+  },
+  {
+   "path": "offensive-tool/aof_artex_rebrands_nov26.yml",
+   "sha256": "844dd427b04f41d59abd7c92456bd617a32ceb613656ece1d24e8fc89ed65821"
+  },
+  {
+   "path": "offensive-tool/aof_artex_stylesheet_nov26.yml",
+   "sha256": "e42875ae6808163943edae914ffefffb1c2759f49f85b5297bb27e30046b787d"
+  },
+  {
+   "path": "offensive-tool/aof_autocve_favicon_nov26.yml",
+   "sha256": "b3d7c67513b72f0ded8ccc93c6e3e3bd0d7c73c06083848befe4b5e65dee3bac"
+  },
+  {
+   "path": "offensive-tool/aof_autocve_favicon_sha256_nov26.yml",
+   "sha256": "95b8fd650d9a0a005c2222208248b4bf6504af73d55adc62766bdb1020643120"
+  },
+  {
+   "path": "offensive-tool/aof_autocve_nov26.yml",
+   "sha256": "7f7d487d1b24a1b4cbc28ab0d2f9f8a739d9a3d6f826518371fc1aeb412cd0ec"
+  },
+  {
+   "path": "offensive-tool/aof_cairn_cert_nov26.yml",
+   "sha256": "85e9a06076765c316d2ae0e282221a4329477dd429d7104b0bfede207164ba36"
+  },
+  {
+   "path": "offensive-tool/aof_cairn_cert_org_nov26.yml",
+   "sha256": "7bd98c9743532be4de1cf80cac63a2c53a26cdd4545d070a37f21947fbf64951"
+  },
+  {
+   "path": "offensive-tool/aof_cairn_nov26.yml",
+   "sha256": "32edd72a089d7c2c2206260cea1ff5d66f447d067519f3f4012f1177e29170bc"
+  },
+  {
+   "path": "offensive-tool/aof_cyberstrikeai_cert_nov26.yml",
+   "sha256": "73edc831bc61339eb944d0516f141bb2b5b4c745ec3d018f8ff1b81d5e251bbf"
+  },
+  {
+   "path": "offensive-tool/aof_cyberstrikeai_favicon_nov26.yml",
+   "sha256": "3d3e072b352d2823bf4ae9d86e83e1648b41df03d07bb17beea88721a1c786f9"
+  },
+  {
+   "path": "offensive-tool/aof_cyberstrikeai_favicon_sha256_nov26.yml",
+   "sha256": "56a37d5d4077846bdb1ed665e945d2202a8452fffd74e1fba40c44e0292613dd"
+  },
+  {
+   "path": "offensive-tool/aof_cyberstrikeai_nov26.yml",
+   "sha256": "ec867825d50a52d1516851d45bd67ebda1c2c95bdcdace5821dfa64f3214829b"
+  },
+  {
+   "path": "offensive-tool/aof_cyberstrikeai_wordmark_nov26.yml",
+   "sha256": "5e319a6f58c27cae6f09973def53a2d3ea40b567a5040be699f7a5205387123d"
+  },
+  {
+   "path": "offensive-tool/aof_deepaudit_favicon_nov26.yml",
+   "sha256": "dd5cb69329af295d7fd195dee61af61600b1bea6d135a88597d4e639c3582b4a"
+  },
+  {
+   "path": "offensive-tool/aof_deepaudit_favicon_sha256_nov26.yml",
+   "sha256": "04a20dfdd2de210dee0a09ec51eaca85a511bdd2a8c5794142060c236de38c46"
+  },
+  {
+   "path": "offensive-tool/aof_deepaudit_nov26.yml",
+   "sha256": "d9385b86c7ae2246bb805aaa2a364c8fa585c7068de349586313e85d31114263"
+  },
+  {
+   "path": "offensive-tool/aof_pentagi_cert_nov26.yml",
+   "sha256": "3bf39874c6e336345a689fc3bd272c90381d5195516a6e6aec24027205816cf3"
+  },
+  {
+   "path": "offensive-tool/aof_pentagi_cert_san_nov26.yml",
+   "sha256": "9b51986fb553e942eae12de4a656eab8e92ce8dc69be63f444bcf0c0c3b6ee26"
+  },
+  {
+   "path": "offensive-tool/aof_pentagi_favicon_nov26.yml",
+   "sha256": "44b9f6fb0d33567c04ab2c4dc54726ce3c19ac10f34e7aa9b604cae933227a5d"
+  },
+  {
+   "path": "offensive-tool/aof_pentagi_favicon_sha256_nov26.yml",
+   "sha256": "14d7e166dafce069ab238205f4f7b2cf29dd8d7ef0700fca69f989eff2d78cc3"
+  },
+  {
+   "path": "offensive-tool/aof_redamon_favicon_nov26.yml",
+   "sha256": "7d5781caa4b824863b1989c629a3d184c0a0ef4ae3d9cd2028ad04ba04967e96"
+  },
+  {
+   "path": "offensive-tool/aof_redamon_favicon_sha256_nov26.yml",
+   "sha256": "66d7869868e5b25652b13bc0102ea7ac0c35908b0b7f5378f53332f0ab756393"
+  },
+  {
+   "path": "offensive-tool/aof_redamon_nov26.yml",
+   "sha256": "858401cd19c2e7b85e292e1d3e4c854fcb8c4f90eb7368b125478984c434be2c"
+  },
+  {
+   "path": "offensive-tool/aof_strix_favicon_nov26.yml",
+   "sha256": "c55ceb568aa0e40b4d966f8cce130e32aabd6c6ed6fee323f2f5ba8e87e77194"
+  },
+  {
+   "path": "offensive-tool/aof_strix_favicon_sha256_nov26.yml",
+   "sha256": "b3057817ef7922e81c21bb3eebff6c55372810f12aa4222a9e4e5c8d0bbe6d78"
+  },
+  {
+   "path": "offensive-tool/aof_strix_nov26.yml",
+   "sha256": "01780215290fe26562b0249a7ac517686a6bd8e86a8ff533706aff411d893685"
+  },
+  {
+   "path": "offensive-tool/aof_strix_server_nov26.yml",
+   "sha256": "6afd54423f0f45a22c633c7b58e1a16edb72ba7cd4aa9414050613b545530efc"
+  }
+ ],
+ "verify": {
+  "exit": 0,
+  "output": [
+   "offensive-tool/aof_artex_antifox_nov26.yml                 4/4 tests passed",
+   "offensive-tool/aof_artex_artex_favicon_nov26.yml           3/3 tests passed",
+   "offensive-tool/aof_artex_artex_nov26.yml                   5/5 tests passed",
+   "offensive-tool/aof_artex_basic_auth_nov26.yml              2/2 tests passed",
+   "offensive-tool/aof_artex_frontend_files_nov26.yml          6/6 tests passed",
+   "offensive-tool/aof_artex_llm_console_nov26.yml             3/3 tests passed",
+   "offensive-tool/aof_artex_nov26.yml                         7/7 tests passed",
+   "offensive-tool/aof_artex_opx_nov26.yml                     3/3 tests passed",
+   "offensive-tool/aof_artex_rebrands_nov26.yml                7/7 tests passed",
+   "offensive-tool/aof_artex_stylesheet_nov26.yml              4/4 tests passed",
+   "offensive-tool/aof_autocve_favicon_nov26.yml               2/2 tests passed",
+   "offensive-tool/aof_autocve_favicon_sha256_nov26.yml        2/2 tests passed",
+   "offensive-tool/aof_autocve_nov26.yml                       2/2 tests passed",
+   "offensive-tool/aof_cairn_cert_nov26.yml                    2/2 tests passed",
+   "offensive-tool/aof_cairn_cert_org_nov26.yml                2/2 tests passed",
+   "offensive-tool/aof_cairn_nov26.yml                         6/6 tests passed",
+   "offensive-tool/aof_cyberstrikeai_cert_nov26.yml            2/2 tests passed",
+   "offensive-tool/aof_cyberstrikeai_favicon_nov26.yml         2/2 tests passed",
+   "offensive-tool/aof_cyberstrikeai_favicon_sha256_nov26.yml  2/2 tests passed",
+   "offensive-tool/aof_cyberstrikeai_nov26.yml                 3/3 tests passed",
+   "offensive-tool/aof_cyberstrikeai_wordmark_nov26.yml        3/3 tests passed",
+   "offensive-tool/aof_deepaudit_favicon_nov26.yml             2/2 tests passed",
+   "offensive-tool/aof_deepaudit_favicon_sha256_nov26.yml      2/2 tests passed",
+   "offensive-tool/aof_deepaudit_nov26.yml                     2/2 tests passed",
+   "offensive-tool/aof_pentagi_cert_nov26.yml                  3/3 tests passed",
+   "offensive-tool/aof_pentagi_cert_san_nov26.yml              2/2 tests passed",
+   "offensive-tool/aof_pentagi_favicon_nov26.yml               4/4 tests passed",
+   "offensive-tool/aof_pentagi_favicon_sha256_nov26.yml        4/4 tests passed",
+   "offensive-tool/aof_redamon_favicon_nov26.yml               3/3 tests passed",
+   "offensive-tool/aof_redamon_favicon_sha256_nov26.yml        3/3 tests passed",
+   "offensive-tool/aof_redamon_nov26.yml                       2/2 tests passed",
+   "offensive-tool/aof_strix_favicon_nov26.yml                 2/2 tests passed",
+   "offensive-tool/aof_strix_favicon_sha256_nov26.yml          2/2 tests passed",
+   "offensive-tool/aof_strix_nov26.yml                         2/2 tests passed",
+   "offensive-tool/aof_strix_server_nov26.yml                  2/2 tests passed",
+   "35 rules, 0 failed; 107/107 tests passed; 0 errors, 0 warnings"
+  ]
+ }
+}

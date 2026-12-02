@@ -1,0 +1,6 @@
+{
+ "detail": {
+  "error_code": "rate-limit-exceeded",
+  "message": "Rate limit exceeded: limit is 1 request per 3 seconds. Please retry after 3 seconds."
+ }
+}

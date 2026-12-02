@@ -1,0 +1,547 @@
+{
+ "items": [
+  {
+   "data": {
+    "referer": [
+     "https://88.150.153.42:443/"
+    ],
+    "jarm": "27d40d40d29d40d00042d43d00041dd56d9981e28900c70799551c4feae7c1",
+    "ip": "8.8.8.8",
+    "isp": "Google",
+    "certificate": {
+     "issuer_dn": "C=US, O=Google Trust Services, CN=WE2",
+     "fingerprint_md5": "3ce293df5812d71f47704104c281f62a",
+     "redacted": false,
+     "src": "https://dns.google:443/invalid/",
+     "subject": {
+      "common_name": [
+       "dns.google"
+      ]
+     },
+     "serial_number": "266877566007600812541949219737064798301",
+     "version": 3,
+     "issuer": {
+      "country": [
+       "US"
+      ],
+      "organization": [
+       "Google Trust Services"
+      ],
+      "common_name": [
+       "WE2"
+      ]
+     },
+     "fingerprint_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+     "tbs_noct_fingerprint": "087d8695bdc4d0ed02f1f592726d6292e3c3dfd74556b1e35955582beef10643",
+     "extensions": {
+      "subject_key_id": "605f4fd749c12139bf855d482cba69f416385a7e",
+      "key_usage": {
+       "digital_signature": true,
+       "value": 1
+      },
+      "authority_key_id": "75bec477ae89f644377dcfb1681f1d1aebdc3459",
+      "subject_alt_name": {
+       "dns_names": [
+        "dns.google",
+        "dns.google.com",
+        "*.dns.google.com",
+        "8888.google",
+        "dns64.dns.google"
+       ],
+       "ip_addresses": [
+        "8.8.8.8",
+        "8.8.4.4",
+        "8.8.8.53",
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844",
+        "2001:4860:4860::6464",
+        "2001:4860:4860::64"
+       ]
+      },
+      "authority_info_access": {
+       "issuer_urls": [
+        "http://i.pki.goog/we2.crt"
+       ]
+      },
+      "basic_constraints": {
+       "is_ca": false
+      },
+      "extended_key_usage": {
+       "server_auth": true
+      }
+     },
+     "tbs_fingerprint": "5f1885c9dcc80e895d35018644ababbfe801f58a242c91bca54d44a2b0f222df",
+     "subject_dn": "CN=dns.google",
+     "names": [
+      "*.dns.google.com",
+      "8.8.4.4",
+      "8.8.8.53",
+      "8.8.8.8",
+      "8888.google",
+      "dns.google",
+      "dns.google.com",
+      "dns64.dns.google"
+     ],
+     "fingerprint_sha1": "055259b2ad925605b9f106c1f60461129bd17919",
+     "spki_subject_fingerprint": "8eee681f959e4d6fe5a3a14c194274a15dd34b7e00b6f1e3e38b62e65bee063e",
+     "validity": {
+      "start": "2026-11-03T08:29:40Z",
+      "length": 7257599,
+      "end": "2027-01-26T08:29:39Z"
+     },
+     "validation_level": "DV"
+    },
+    "uri": "https://dns.google:443/invalid/",
+    "host_type": "domain",
+    "prot7": "http",
+    "target": {
+     "ip": "88.150.153.42",
+     "type": "ip"
+    },
+    "geo": {
+     "continent": "North America",
+     "country": "US",
+     "city": "Los Angeles",
+     "tz": "America/Los_Angeles",
+     "accuracy": 1000,
+     "location": {
+      "lon": -118.2441,
+      "lat": 34.0544
+     },
+     "postal": "90009",
+     "registered_country": "US",
+     "subdivisions": [
+      "California"
+     ]
+    },
+    "path": "/invalid/",
+    "prot4": "tcp",
+    "protocol": "https",
+    "@timestamp": "2026-11-16T00:14:57.479Z",
+    "whois": {
+     "related_nets": [],
+     "net": {
+      "range": "8.8.8.0 - 8.8.8.255",
+      "name": "GOGL",
+      "start_ip": "8.8.8.0",
+      "cidr": [
+       "8.8.8.0/24"
+      ],
+      "end_ip": "8.8.8.255"
+     },
+     "asn": {
+      "registry": "arin",
+      "number": [
+       "15169"
+      ],
+      "country": "US",
+      "name": "GOOGLE - Google LLC",
+      "cidr": "8.8.8.0/24",
+      "updated": "2023-12-28"
+     }
+    },
+    "port": 443,
+    "host": "dns.google",
+    "http": {
+     "headers": {
+      "date": [
+       "Mon, 16 Nov 2026 00:14:55 GMT"
+      ],
+      "server": [
+       "scaffolding on HTTPServer2"
+      ],
+      "content_type": [
+       "text/html; charset=UTF-8"
+      ],
+      "x_xss_protection": [
+       "0"
+      ],
+      "alt_svc": [
+       "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "content_length": [
+       "1569"
+      ],
+      "x_frame_options": [
+       "SAMEORIGIN"
+      ]
+     },
+     "status_code": 404,
+     "body_sha256": "1056e3cdb46bb7f4a79b8bdf46288416ec3795af5c0e5ecc21027199876f2d19",
+     "meta": [
+      "charset=utf-8",
+      "name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\""
+     ],
+     "status_line": "404 Not Found",
+     "title": "Error 404 (Not Found)!!1",
+     "body": "<!DOCTYPE html>\n<html lang=en>\n  <meta charset=utf-8>\n  <meta name=viewport content=\"initial-scale=1, minimum-scale=1, width=device-width\">\n  <title>Error 404 (Not Found)!!1</title>\n  <style>\n    *{ma",
+     "version": "1.1",
+     "content_length": 1569
+    },
+    "tag": [
+     {
+      "name": "http_3",
+      "description": "HTTP/3 is the third major version of the Hypertext Transfer Protocol used to exchange information on the World Wide Web.",
+      "fullname": "HTTP/3",
+      "category": [
+       "Miscellaneous"
+      ],
+      "http_3": {
+       "version": ""
+      }
+     }
+    ],
+    "scan_date": "2026-11-11",
+    "linked_hosts": [
+     "www.google.com"
+    ]
+   }
+  },
+  {
+   "data": {
+    "isp": "Google",
+    "ip": "8.8.8.8",
+    "certificate": {
+     "issuer_dn": "C=US, O=Google Trust Services, CN=WR2",
+     "fingerprint_md5": "f18003a14c8e7072916f90fc91de17a5",
+     "redacted": false,
+     "src": "raw_tcp://8.8.8.8:853",
+     "subject": {
+      "common_name": [
+       "dns.google"
+      ]
+     },
+     "serial_number": "80067645711634776643162758675595138486",
+     "version": 3,
+     "issuer": {
+      "country": [
+       "US"
+      ],
+      "organization": [
+       "Google Trust Services"
+      ],
+      "common_name": [
+       "WR2"
+      ]
+     },
+     "tbs_noct_fingerprint": "bdc1b0b9533ff31961d16cb24592dce23b11ef40d676cbbaa86b288f7f35a8ca",
+     "fingerprint_sha256": "6388f2d30443841db3a0d32c789bf6195064f2dd04720d07c45c8a7ddfa3e908",
+     "extensions": {
+      "subject_key_id": "e83a5887cfd77513ea20bdc2706b2458133f7c72",
+      "key_usage": {
+       "digital_signature": true,
+       "key_encipherment": true,
+       "value": 5
+      },
+      "authority_key_id": "de1b1eed7915d43e3724c321bbec34396d42b230",
+      "subject_alt_name": {
+       "dns_names": [
+        "dns.google",
+        "dns.google.com",
+        "*.dns.google.com",
+        "8888.google",
+        "dns64.dns.google"
+       ],
+       "ip_addresses": [
+        "8.8.8.8",
+        "8.8.4.4",
+        "8.8.8.53",
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844",
+        "2001:4860:4860::6464",
+        "2001:4860:4860::64"
+       ]
+      },
+      "authority_info_access": {
+       "issuer_urls": [
+        "http://i.pki.goog/wr2.crt"
+       ]
+      },
+      "basic_constraints": {
+       "is_ca": false
+      },
+      "extended_key_usage": {
+       "server_auth": true
+      }
+     },
+     "tbs_fingerprint": "e538e44ea3a794d72112f818503794bd810d8c02ea177b3e91d2df7a049e1ad9",
+     "subject_dn": "CN=dns.google",
+     "names": [
+      "*.dns.google.com",
+      "8.8.4.4",
+      "8.8.8.53",
+      "8.8.8.8",
+      "8888.google",
+      "dns.google",
+      "dns.google.com",
+      "dns64.dns.google"
+     ],
+     "fingerprint_sha1": "94110b1a608e0fa53b9cf3bbc8f779d637464a3b",
+     "spki_subject_fingerprint": "80e8d510a89958dbaf231a259d4c4327c16e6167c99277404858431f585d445e",
+     "validity": {
+      "start": "2026-10-07T19:09:50Z",
+      "length": 7257599,
+      "end": "2026-12-30T19:09:49Z"
+     },
+     "validation_level": "DV"
+    },
+    "raw": {},
+    "uri": "raw_tcp://8.8.8.8:853",
+    "host_type": "ip",
+    "prot7": "raw",
+    "target": {
+     "ip": "8.8.8.8",
+     "type": "ip"
+    },
+    "geo": {
+     "continent": "North America",
+     "country": "US",
+     "city": "Los Angeles",
+     "tz": "America/Los_Angeles",
+     "accuracy": 1000,
+     "location": {
+      "lon": -118.2441,
+      "lat": 34.0544
+     },
+     "postal": "90009",
+     "registered_country": "US",
+     "subdivisions": [
+      "California"
+     ]
+    },
+    "prot4": "tcp",
+    "protocol": "raw_tcp",
+    "@timestamp": "2026-11-13T19:29:26.909Z",
+    "whois": {
+     "related_nets": [],
+     "net": {
+      "range": "8.8.8.0 - 8.8.8.255",
+      "start_ip": "8.8.8.0",
+      "name": "GOGL",
+      "cidr": [
+       "8.8.8.0/24"
+      ],
+      "end_ip": "8.8.8.255"
+     },
+     "asn": {
+      "country": "US",
+      "registry": "arin",
+      "number": [
+       "15169"
+      ],
+      "name": "GOOGLE - Google LLC",
+      "cidr": "8.8.8.0/24",
+      "updated": "2023-12-28"
+     }
+    },
+    "port": 853,
+    "host": "8.8.8.8",
+    "scan_date": "2026-11-11"
+   }
+  },
+  {
+   "data": {
+    "referer": [
+     "https://doxod.london:443/"
+    ],
+    "ip": "8.8.8.8",
+    "isp": "Google",
+    "certificate": {
+     "issuer_dn": "C=US, O=Google Trust Services, CN=WR2",
+     "fingerprint_md5": "039871a44e4febaa30de5b272dfbc87d",
+     "src": "https://admade.me:443/",
+     "redacted": false,
+     "subject": {
+      "common_name": [
+       "dns.google"
+      ]
+     },
+     "serial_number": "247997551634336095500192026829065483960",
+     "version": 3,
+     "issuer": {
+      "country": [
+       "US"
+      ],
+      "organization": [
+       "Google Trust Services"
+      ],
+      "common_name": [
+       "WR2"
+      ]
+     },
+     "tbs_noct_fingerprint": "5bf4c52d639bcbed937b920877c6651054f448009042b03f062ee14000eafa2e",
+     "fingerprint_sha256": "eae0983719c088effaf76aeb59a9a5ec8c947f2f7024681576d5414fea79142f",
+     "tbs_fingerprint": "b2639278db8f3247f57bf509dcf8a389b397b538d4fbceb7ecd7a21f6881008a",
+     "extensions": {
+      "subject_key_id": "284b7879868ba2d11f532b005c3021320061e935",
+      "key_usage": {
+       "digital_signature": true,
+       "key_encipherment": true,
+       "value": 5
+      },
+      "authority_key_id": "de1b1eed7915d43e3724c321bbec34396d42b230",
+      "subject_alt_name": {
+       "dns_names": [
+        "dns.google",
+        "dns.google.com",
+        "*.dns.google.com",
+        "8888.google",
+        "dns64.dns.google"
+       ],
+       "ip_addresses": [
+        "8.8.8.8",
+        "8.8.4.4",
+        "8.8.8.53",
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844",
+        "2001:4860:4860::6464",
+        "2001:4860:4860::64"
+       ]
+      },
+      "authority_info_access": {
+       "issuer_urls": [
+        "http://i.pki.goog/wr2.crt"
+       ]
+      },
+      "basic_constraints": {
+       "is_ca": false
+      },
+      "extended_key_usage": {
+       "server_auth": true
+      }
+     },
+     "names": [
+      "*.dns.google.com",
+      "8.8.4.4",
+      "8.8.8.53",
+      "8.8.8.8",
+      "8888.google",
+      "dns.google",
+      "dns.google.com",
+      "dns64.dns.google"
+     ],
+     "subject_dn": "CN=dns.google",
+     "fingerprint_sha1": "97bc39c77fd8149006acee7b81a7423ac41507bf",
+     "spki_subject_fingerprint": "9cf75f7bf0394f36c87260d1cb438ea885b921b8cda7eb7e6fee64e63ff598c4",
+     "validity": {
+      "length": 7257599,
+      "start": "2026-11-03T08:29:33Z",
+      "end": "2027-01-26T08:29:32Z"
+     },
+     "validation_level": "DV"
+    },
+    "uri": "https://admade.me:443/",
+    "host_type": "domain",
+    "target": {
+     "domain": "doxod.london",
+     "type": "domain"
+    },
+    "prot7": "http",
+    "geo": {
+     "continent": "North America",
+     "country": "US",
+     "city": "Los Angeles",
+     "tz": "America/Los_Angeles",
+     "accuracy": 1000,
+     "location": {
+      "lon": -118.2441,
+      "lat": 34.0544
+     },
+     "postal": "90009",
+     "registered_country": "US",
+     "subdivisions": [
+      "California"
+     ]
+    },
+    "path": "/",
+    "prot4": "tcp",
+    "protocol": "https",
+    "@timestamp": "2026-11-18T23:52:13.605Z",
+    "port": 443,
+    "whois": {
+     "related_nets": [],
+     "net": {
+      "range": "8.8.8.0 - 8.8.8.255",
+      "start_ip": "8.8.8.0",
+      "name": "GOGL",
+      "cidr": [
+       "8.8.8.0/24"
+      ],
+      "end_ip": "8.8.8.255"
+     },
+     "asn": {
+      "country": "US",
+      "registry": "arin",
+      "number": [
+       "15169"
+      ],
+      "name": "GOOGLE - Google LLC",
+      "cidr": "8.8.8.0/24",
+      "updated": "2023-12-28"
+     }
+    },
+    "host": "admade.me",
+    "http": {
+     "headers": {
+      "date": [
+       "Wed, 18 Nov 2026 23:51:58 GMT"
+      ],
+      "server": [
+       "HTTP server (unknown)"
+      ],
+      "content_type": [
+       "text/html; charset=UTF-8"
+      ],
+      "x_content_type_options": [
+       "nosniff"
+      ],
+      "location": [
+       "https://dns.google/"
+      ],
+      "x_xss_protection": [
+       "0"
+      ],
+      "access_control_allow_origin": [
+       "*"
+      ],
+      "alt_svc": [
+       "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      ],
+      "content_length": [
+       "216"
+      ],
+      "x_frame_options": [
+       "SAMEORIGIN"
+      ]
+     },
+     "status_code": 302,
+     "body_sha256": "4d2df97f002e1d1905cf64366eddaa9a57f2f99b3cc7101c3bebff18428ed894",
+     "meta": [
+      "http-equiv=\"content-type\" content=\"text/html;charset=utf-8\""
+     ],
+     "body": "<HTML><HEAD><meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<TITLE>302 Moved</TITLE></HEAD><BODY>\n<H1>302 Moved</H1>\nThe document has moved\n<A HREF=\"https://dns.google/\">here</A>.\r\n",
+     "status_line": "302 Found",
+     "version": "1.1",
+     "content_length": 216
+    },
+    "tag": [
+     {
+      "name": "http_3",
+      "description": "HTTP/3 is the third major version of the Hypertext Transfer Protocol used to exchange information on the World Wide Web.",
+      "fullname": "HTTP/3",
+      "category": [
+       "Miscellaneous"
+      ],
+      "http_3": {
+       "version": ""
+      }
+     }
+    ],
+    "linked_hosts": [
+     "dns.google"
+    ],
+    "scan_date": "2026-11-11"
+   }
+  }
+ ]
+}

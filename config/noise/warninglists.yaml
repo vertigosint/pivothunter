@@ -1,0 +1,91 @@
+# MISP warning lists used to qualify seeds and pivot results (T1.46, ADR-0014).
+# Source: https://github.com/MISP/misp-warninglists (CC0-1.0), read live (T1.47, analyst
+# 2026-11-28: "requêtes sur le répertoire GitHub plutôt qu'une copie locale désynchronisée"). The API
+# and the worker resolve `ref` to its current commit every `warninglists_refresh_hours` (default 6)
+# and download the lists below only when the commit changed; the last good download keeps serving
+# while GitHub is unreachable. See `tia noise warninglists` and Settings > Warning lists. Only list
+# names and a commit SHA are ever sent, never a case value.
+#
+# (ANALYST TUNING) which lists, and the effect of a hit. Chosen by the agent with the llm-council
+# (analyst 2026-11-28: "définis toi-même quelles listes bloquent et lesquelles avertissent").
+#   block: the value is tagged noise:warninglist; every pivot from it is blocked, seeds and entities
+#          found later alike (the entity stays in the case, flagged; the analyst can lift the block
+#          on it from the inspector, with a reason).
+#   warn:  a badge on the seed, the list named on any entity (inspector) and a context tag
+#          `warninglist:<list>` in the planner digest. No block, no score factor.
+#   block_only: on a `warn` list, the few entries that still block (they must be on the list).
+# Code guards, whatever this file says: a `substring` list only warns; `regex` lists are refused; a
+# block never applies to an IP in a CDN/cloud range nor to a name under a shared-parent zone (TIA's
+# own `cdn`, `cloud` and `shared_parent` categories scope those); documentation names and ranges are
+# dropped from every list.
+#
+# Arbitrated with the llm-council on 2026-11-28 (analyst: "fais un arbitrage toi-même avec le llm
+# council et implémente-le"). The principle the five advisors converged on: block a list only when
+# an actor cannot own, rent, register under or compromise any of its entries, AND it matches
+# precisely; a block has to be right for every entry, a warning only on average. Any list that
+# describes a population of hosts (open resolvers, residential IPs, platforms, DDNS, scanners on
+# rented cloud IPs) warns. A test keeps every eval world's seeds and expected hosts unblocked.
+#
+# Left out on purpose (checked on commit 922dbb3e):
+#   rfc5735, rfc3849  cover the documentation ranges the eval worlds use; rfc1918, rfc6598,
+#                     ipv6-linklocal are already kept local by tia.trust.internal (F-012).
+#   tlds, second-level-tlds: with suffix matching an entry such as `com` would match every domain.
+#   cloud, VPN, datacenter, vendor (google, microsoft, akamai…) and top-1M lists: actors rent there.
+#   windows-binary-hashes (55 MB), nioc-filehash (10 MB): too large for the repository and image.
+#   smtp-sending-ips: compromised mail hosts send phishing. common-contact-emails: a regex list.
+ref: main
+lists:
+  # --- block: an actor cannot own any entry ------------------------------------------------------
+  crl-ip: {effect: block}                  # CRL/OCSP servers; its 183 CDN/cloud IPs only warn (guard)
+  crl-hostname: {effect: block}            # exact names of CA responders
+  umbrella-blockpage-v4: {effect: block}   # Cisco Umbrella block pages
+  umbrella-blockpage-hostname: {effect: block}
+  multicast: {effect: block}               # not a host
+  captive-portals: {effect: block}         # exact names (apple.com itself, not its subdomains)
+  whats-my-ip: {effect: block}             # services malware calls, never the actor's server
+  microsoft-win10-connection-endpoints: {effect: block}  # Microsoft-owned zones (msedge.net…)
+  empty-hashes: {effect: block}
+  eicar.com: {effect: block}
+  common-ioc-false-positive: {effect: block}   # Florian Roth's list of false-positive hashes
+  ti-falsepositives: {effect: block}       # hashes of legitimate files
+  mozilla-CA: {effect: block}              # fingerprints of trusted root CA certificates
+  # --- warn, with the big anycast resolvers still blocked -----------------------------------------
+  # 62,780 entries, mostly residential and ISP open resolvers: a compromised SOHO router (the Volt
+  # Typhoon KV botnet) is one. Only the public anycast services below block.
+  public-dns-v4:
+    effect: warn
+    block_only: ["8.8.8.8", "8.8.4.4", "1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112",
+                 "208.67.222.222", "208.67.220.220", "94.140.14.14", "94.140.15.15",
+                 "76.76.2.0", "76.76.10.0", "185.228.168.9", "185.228.169.9", "64.6.64.6",
+                 "8.26.56.26", "8.20.247.20"]
+  public-dns-v6:
+    effect: warn
+    block_only: ["2001:4860:4860::8888", "2001:4860:4860::8844", "2606:4700:4700::1111",
+                 "2620:fe::fe", "2620:fe::9", "2620:119:35::35", "2a10:50c0::ad1:ff",
+                 "2a10:50c0::ad2:ff"]
+  # Suffix matching on ISP dynamic reverse-DNS names (dynamic.caiway.nl) would cover customer
+  # routers; MISP also listed example.com here.
+  public-dns-hostname:
+    effect: warn
+    block_only: ["dns.google", "one.one.one.one", "dns.quad9.net", "dns9.quad9.net",
+                 "doh.opendns.com", "resolver1.opendns.com", "dns.adguard.com"]
+  # --- warn ----------------------------------------------------------------------------------------
+  sinkholes: {effect: warn}                # stale snapshot: 12 entries in Cloudflare/AWS/GCP space
+                                           # and 17 ranges wider than a host; TIA's own curated
+                                           # `sinkhole` category keeps blocking
+  security-provider-blogpost: {effect: warn}   # lists whole platforms by suffix (github.com,
+                                           # githubusercontent.com, medium.com, ghostbin.com)
+  tranco10k: {effect: warn}                # suffix match over github.io, blogspot, PaaS zones
+  url-shortener: {effect: warn}            # abused platforms: the actor's path is the signal
+  link-in-bio: {effect: warn}
+  public-ipfs-gateways: {effect: warn}
+  dynamic-dns: {effect: warn}              # actors register under DDNS zones
+  parking-domain: {effect: warn}           # parked domains get reactivated
+  parking-domain-ns: {effect: warn}
+  tor-exit-nodes: {effect: warn}           # changes daily; actors run relays
+  shodan-scanning: {effect: warn}          # rented cloud IPs, reassigned over time
+  censys-scanning: {effect: warn}
+  automated-malware-analysis: {effect: warn}   # substring list: always warn
+  personal-email-domains: {effect: warn}   # a registrant at gmail.com: the domain pivot is noise,
+                                           # the address itself stays an indicator
+  disposable-email: {effect: warn}         # context for a registrant e-mail; never a block

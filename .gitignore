@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.egg-info/
+.dist/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# uv
+.python-version
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TIA runtime data (local)
+data/
+*.db
+blobs/
+
+# Secrets (never commit)
+*.pem
+*.key
+credentials.json
+/secrets/*
+!/secrets/README.md
+
+# Docker
+.docker/
+
+# Eval / fixtures with live keys (sanitised copies only in repo)
+**/fixtures/raw/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Raw Notion export (imported into skills/analyst-notes; keep local only)
+context/*ExportBlock*/
+
+# Material imported with `tia skills import` (T2.11.a): may be employer material, never committed
+skills-local/*
+!skills-local/README.md

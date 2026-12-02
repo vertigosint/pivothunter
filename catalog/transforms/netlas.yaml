@@ -1,0 +1,76 @@
+# Netlas `responses` (tia/gateway/sources/netlas). Checked live with the analyst's free key on
+# 2026-11-21: 50 requests a day; a count is 1 request and no coin; a search is 1 request plus 1
+# coin per document (up to 20, 2,500 coins a month) and carries no total. Analyst 2026-11-21
+# ("Count, then search"): every transform counts first and searches only when 0 < total <=
+# `fanout_threshold` (20 at most), so a broad pivot spends 1 request and no coin. A pivot is
+# recorded at its worst case (`quota_requests: 2`) against `netlas_daily_request_budget`
+# (config, ANALYST TUNING); `transform_step` also reads the live counter first.
+# Certificate fields answer 403 on a free key (live): no certificate transform here.
+# Pivot strengths follow the matching Shodan transforms.
+transforms:
+  - id: netlas.ip_responses
+    input: ipv4
+    output: [ipv4, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, http_body_hash, http_header]
+    source: netlas
+    filter: ip
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 20  # a shared IP (8.8.8.8: 27,864 responses) is counted, not searched
+    opsec: passive
+    planner: auto
+    description: What Netlas scanned on this IPv4 address (services, certificates, JARM, Server header, body hash, names scanned on it). Counts first; searches within one page.
+  - id: netlas.ipv6_responses
+    input: ipv6
+    output: [ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, http_body_hash, http_header]
+    source: netlas
+    filter: ip
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 20
+    opsec: passive
+    planner: auto
+    description: What Netlas scanned on this IPv6 address. Counts first; searches within one page.
+  - id: netlas.domain_responses
+    input: domain
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, http_body_hash, http_header]
+    source: netlas
+    filter: host
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: medium
+    fanout_threshold: 20
+    opsec: passive
+    planner: auto
+    description: The IPs where Netlas scanned this domain name, with what they served. Counts first; searches within one page.
+  - id: netlas.jarm_to_hosts
+    input: jarm
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, http_body_hash, http_header]
+    source: netlas
+    filter: jarm
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: low  # a JARM is a TLS stack's, shared by every server built the same way
+    fanout_threshold: 20
+    opsec: passive
+    planner: auto
+    description: Responses with this JARM TLS fingerprint. Counts first; searches within one page.
+  - id: netlas.body_hash_to_hosts
+    input: http_body_hash
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, http_body_hash, http_header]
+    source: netlas
+    filter: http.body_sha256
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: high
+    fanout_threshold: 20
+    opsec: passive
+    planner: auto
+    description: Responses whose HTTP body has this SHA-256 (`sha256:` body hashes only; Shodan's mmh3 ones do not apply). Counts first; searches within one page.
+  - id: netlas.http_header_to_hosts
+    input: http_header
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, http_body_hash, http_header]
+    source: netlas
+    filter: http.headers.server
+    cost: {api_credits: 0, quota_requests: 2}
+    pivot_strength_prior: low  # common Server values match millions of hosts; the count stops them
+    fanout_threshold: 20
+    opsec: passive
+    planner: auto
+    description: Responses whose Server header has exactly this value (Server header tokens only). Counts first; searches within one page.

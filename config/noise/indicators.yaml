@@ -1,0 +1,50 @@
+# Noise indicators (T1.13, HR-08). Analyst-maintained: add what you meet in cases.
+# Seed values are well-documented public facts only. Empty lists are deliberate: no guessing.
+# Matching: nameservers and domains match the name itself or any subdomain of it.
+
+parking_nameservers:          # parked-domain providers (same page/NS across many domains)
+  - sedoparking.com
+  - parkingcrew.net
+  - bodis.com
+  - above.com
+
+sinkhole_nameservers: []      # e.g. NS used by researchers after a takedown (fill from cases)
+sinkhole_ips: []              # single IPs or CIDRs
+
+default_cert_cns:             # certificates every default install presents
+  - Kubernetes Ingress Controller Fake Certificate
+  - localhost
+  - localhost.localdomain
+
+default_favicon_mmh3: []      # Shodan mmh3 of stock favicons (fill from cases)
+default_http_body_hash: []    # Shodan html_hash of stock pages (fill from cases)
+
+# Free subdomain / dynamic DNS / tunnel / PaaS providers: the parent domain belongs to the
+# provider, so its registration, nameservers and certificates say nothing about the actor.
+shared_parent_domains:
+  - duckdns.org
+  - ddns.net
+  - no-ip.org
+  - ngrok.io
+  - ngrok-free.app
+  - trycloudflare.com
+  - workers.dev
+  - pages.dev
+  - github.io
+  - herokuapp.com
+  - azurewebsites.net
+  - netlify.app
+  - vercel.app
+  - glitch.me
+
+# (ANALYST TUNING, review queue #69, ADR-0015 amendment) Zones an analysis sandbox contacts
+# whatever the sample: OS, browser and certificate-status traffic of the sandbox's own Windows.
+# Tagged noise:warninglist (list `tia-sandbox-telemetry`): every pivot blocked, the analyst can
+# lift it on one entity. Matching: the name itself or any subdomain. Only zones seen in a case and
+# not already blocked by a MISP list; each line names where it was seen.
+sandbox_telemetry_domains:
+  - dscr.akamai.net                     # VirusTotal sandbox, WannaCry 2026-11-28 (a1666., a1672.)
+  - assets.msn.com                      # same run (Windows news and widgets content)
+  - assets.msn.com-ion.edgesuite.net    # same run (Akamai alias of assets.msn.com)
+  - svc.cloud.microsoft                 # same run (atm.teams.mira.tm.svc.cloud.microsoft)
+  - o.lencr.org                         # same run (r3.o.lencr.org, Let's Encrypt OCSP; x1.c.lencr.org is on MISP crl-hostname)

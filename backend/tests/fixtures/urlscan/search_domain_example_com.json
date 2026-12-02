@@ -1,0 +1,181 @@
+{
+  "results": [
+    {
+      "submitter": {},
+      "canonical": {
+        "task": {
+          "url": "storage.googleapis.com/betweenthemiseasy/trustedbycommunities.html"
+        },
+        "page": {
+          "url": "yahoo.com"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "api",
+        "domain": "storage.googleapis.com",
+        "apexDomain": "storage.googleapis.com",
+        "time": "2026-11-01T11:18:02.480Z",
+        "uuid": "01a196d3-ff63-7203-8d35-003efae7b88a",
+        "url": "https://storage.googleapis.com/betweenthemiseasy/trustedbycommunities.html#4TElRE259509YXhb1787ohqpezkecc7413KRKRIFSBEFKFYSY57LSOF2197713v29"
+      },
+      "stats": {
+        "uniqIPs": 237,
+        "uniqCountries": 12,
+        "dataLength": 37304314,
+        "encodedDataLength": 15112252,
+        "requests": 2952
+      },
+      "page": {
+        "country": "US",
+        "server": "ATS",
+        "redirected": "off-domain",
+        "ip": "2001:4998:14:800::1000",
+        "apexDomainAgeDays": 4968,
+        "language": "en",
+        "mimeType": "text/html",
+        "title": "Yahoo | Mail, Weather, Search, Politics, News, Finance, Sports & Videos",
+        "url": "https://www.yahoo.com/",
+        "tlsValidDays": 50,
+        "tlsAgeDays": 33,
+        "domainAgeDays": 4968,
+        "tlsValidFrom": "2026-09-29T00:00:00.000Z",
+        "domain": "www.yahoo.com",
+        "umbrellaRank": 5655,
+        "apexDomain": "yahoo.com",
+        "asnname": "YAHOO - Yahoo Holdings Inc., US",
+        "asn": "AS14777",
+        "tlsIssuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "01a196d3-ff63-7203-8d35-003efae7b88a",
+      "_score": null,
+      "sort": [
+        1793531882480,
+        "01a196d3-ff63-7203-8d35-003efae7b88a"
+      ],
+      "result": "https://urlscan.io/api/v1/result/01a196d3-ff63-7203-8d35-003efae7b88a/",
+      "screenshot": "https://urlscan.io/screenshots/01a196d3-ff63-7203-8d35-003efae7b88a.png"
+    },
+    {
+      "submitter": {},
+      "canonical": {
+        "task": {
+          "url": "origin.zp-whatsapp.com"
+        },
+        "page": {
+          "url": "yahoo.com"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "api",
+        "domain": "origin.zp-whatsapp.com",
+        "apexDomain": "zp-whatsapp.com",
+        "time": "2026-11-01T10:46:08.321Z",
+        "uuid": "01a196b6-af62-7509-845b-8d5f052ab629",
+        "url": "https://origin.zp-whatsapp.com/"
+      },
+      "stats": {
+        "uniqIPs": 211,
+        "uniqCountries": 12,
+        "dataLength": 44436899,
+        "encodedDataLength": 19804871,
+        "requests": 1998
+      },
+      "page": {
+        "country": "US",
+        "server": "ATS",
+        "redirected": "off-domain",
+        "ip": "69.147.92.11",
+        "apexDomainAgeDays": 4968,
+        "language": "en",
+        "mimeType": "text/html",
+        "title": "Yahoo | Mail, Weather, Search, Politics, News, Finance, Sports & Videos",
+        "url": "https://www.yahoo.com/",
+        "tlsValidDays": 50,
+        "tlsAgeDays": 33,
+        "ptr": "e1.ycpi.vip.dca.yahoo.com",
+        "domainAgeDays": 4968,
+        "tlsValidFrom": "2026-09-29T00:00:00.000Z",
+        "domain": "www.yahoo.com",
+        "umbrellaRank": 5655,
+        "apexDomain": "yahoo.com",
+        "asnname": "YAHOO - Yahoo Holdings Inc., US",
+        "asn": "AS14777",
+        "tlsIssuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "01a196b6-af62-7509-845b-8d5f052ab629",
+      "_score": null,
+      "sort": [
+        1793529968321,
+        "01a196b6-af62-7509-845b-8d5f052ab629"
+      ],
+      "result": "https://urlscan.io/api/v1/result/01a196b6-af62-7509-845b-8d5f052ab629/",
+      "screenshot": "https://urlscan.io/screenshots/01a196b6-af62-7509-845b-8d5f052ab629.png"
+    },
+    {
+      "submitter": {},
+      "canonical": {
+        "task": {
+          "url": "designyoutrust.com"
+        },
+        "page": {
+          "url": "designyoutrust.com"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "api",
+        "domain": "designyoutrust.com",
+        "apexDomain": "designyoutrust.com",
+        "time": "2026-11-01T10:06:07.037Z",
+        "uuid": "01a19692-7860-70c9-8622-eb6d4eb397ae",
+        "url": "https://designyoutrust.com/"
+      },
+      "stats": {
+        "uniqIPs": 125,
+        "uniqCountries": 11,
+        "dataLength": 10407971,
+        "encodedDataLength": 4056065,
+        "requests": 552
+      },
+      "page": {
+        "server": "cloudflare",
+        "ip": "104.26.6.147",
+        "apexDomainAgeDays": 3442,
+        "language": "en",
+        "mimeType": "text/html",
+        "title": "Design You Trust — Design Daily Since 2007",
+        "url": "https://designyoutrust.com/",
+        "tlsValidDays": 90,
+        "tlsAgeDays": 56,
+        "domainAgeDays": 3442,
+        "tlsValidFrom": "2026-09-05T21:50:01.000Z",
+        "domain": "designyoutrust.com",
+        "umbrellaRank": 814422,
+        "apexDomain": "designyoutrust.com",
+        "asnname": "CLOUDFLARENET - Cloudflare, Inc., US",
+        "asn": "AS13335",
+        "tlsIssuer": "WE1",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "01a19692-7860-70c9-8622-eb6d4eb397ae",
+      "_score": null,
+      "sort": [
+        1793527567037,
+        "01a19692-7860-70c9-8622-eb6d4eb397ae"
+      ],
+      "result": "https://urlscan.io/api/v1/result/01a19692-7860-70c9-8622-eb6d4eb397ae/",
+      "screenshot": "https://urlscan.io/screenshots/01a19692-7860-70c9-8622-eb6d4eb397ae.png"
+    }
+  ],
+  "total": 10000,
+  "took": 338,
+  "has_more": true,
+  "search_date_limit_days": 365
+}

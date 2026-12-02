@@ -1,0 +1,101 @@
+# Modat Magnify (tia/gateway/sources/modat). Checked live with the analyst's free key on
+# 2026-11-21: a host lookup spends nothing (`uncounted`); a host search spends one of the key's
+# 100 searches a month plus one of its 1,000 results per host returned. One search carries the
+# total plus the first page (10 hosts, analyst: "at most 10 results each"); above
+# `fanout_threshold` the hits aggregate on the input entity instead of entering the graph.
+# Planner policy (analyst 2026-11-21, "Auto, daily cap"): every transform is `auto`; searches
+# declare `quota_requests: 1`, so `transform_step` reads the live quota first, then the daily cap
+# `modat_daily_search_budget` (config, ANALYST TUNING) from `api_calls`. Over either one the
+# pivot is skipped, retryable. Pivot strengths follow the matching Shodan transforms.
+transforms:
+  - id: modat.ip_host
+    input: ipv4
+    output: [ipv4, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    cost: {api_credits: 0, uncounted: true}
+    pivot_strength_prior: medium
+    fanout_threshold: 25  # a host lookup lists one host's services, not a fan-out
+    opsec: passive
+    planner: auto
+    description: Services, certificates, JARM, favicon and body hashes Modat saw on this IPv4 address (free, no search spent).
+  - id: modat.ipv6_host
+    input: ipv6
+    output: [ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    cost: {api_credits: 0, uncounted: true}
+    pivot_strength_prior: medium
+    fanout_threshold: 25
+    opsec: passive
+    planner: auto
+    description: Services, certificates, JARM, favicon and body hashes Modat saw on this IPv6 address (free, no search spent).
+  - id: modat.cert_to_hosts
+    input: x509_certificate
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    filter: tls.fingerprint_sha256
+    value_from: attributes.sha256
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: high
+    fanout_threshold: 10
+    opsec: passive
+    planner: auto
+    description: Hosts presenting this exact certificate (by SHA-256). One Modat search of the day's budget.
+  - id: modat.jarm_to_hosts
+    input: jarm
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    filter: tls.jarm
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: low  # a JARM is a TLS stack's, shared by every server built the same way
+    fanout_threshold: 10
+    opsec: passive
+    planner: auto
+    description: Hosts with this JARM TLS fingerprint. One Modat search of the day's budget.
+  - id: modat.favicon_to_hosts
+    input: favicon_mmh3
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    filter: http.favicon.mmh3
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 10
+    opsec: passive
+    planner: auto
+    description: Hosts serving a favicon with this mmh3 hash (same algorithm as Shodan's, checked live). One Modat search of the day's budget.
+  - id: modat.body_hash_to_hosts
+    input: http_body_hash
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    filter: http.body_sha256
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: high
+    fanout_threshold: 10
+    opsec: passive
+    planner: auto
+    description: Hosts whose HTTP body has this SHA-256 (`sha256:` body hashes only; Shodan's mmh3 ones do not apply). One Modat search of the day's budget.
+  - id: modat.cert_cn_to_hosts
+    input: cert_cn
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    filter: tls.subject.common_name
+    input_role: subject
+    params: {match: exact}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: low  # default hostnames (WIN-…) are shared by many unrelated hosts
+    fanout_threshold: 10
+    opsec: passive
+    planner: auto
+    description: Hosts whose certificate subject CN is exactly this value (case-insensitive). One Modat search of the day's budget.
+  - id: modat.cert_issuer_cn_to_hosts
+    input: cert_cn
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, cert_cn, cert_org, jarm, favicon_mmh3, http_body_hash]
+    source: modat
+    filter: tls.issuer.common_name
+    input_role: issuer
+    params: {match: exact}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium  # analyst's table (infra-pivoting): "certificate subject / issuer details"
+    fanout_threshold: 10
+    opsec: passive
+    planner: auto
+    description: Hosts whose certificate issuer CN is exactly this value (case-insensitive), e.g. a framework's private CA. One Modat search of the day's budget.

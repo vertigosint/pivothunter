@@ -1,0 +1,75 @@
+# Noise policy (ANALYST TUNING, HR-08): what TIA does with an entity tagged as noise.
+# `block` lists transform-id patterns (fnmatch) that are not run from such an entity; the
+# engine reports them as skipped with the reason. Tags are always kept on the entity so the
+# planner and the UI can see them. Spec §6.4 rule 3: noise is filtered before the LLM sees it.
+# T2.21/T2.22 (2026-11-21), T2.23 (2026-11-28): each `modat.*` / `netlas.*` / `zoomeye.*` entry mirrors the Shodan transform it
+# duplicates; a test
+# (`test_noise.py`) checks that every source's token and fingerprint pivots are listed.
+
+categories:
+  cdn:
+    description: IP inside a CDN / Google front-end range; it serves thousands of customers.
+    block: ["*.ip_to_domains", "*.ip_history", "*.ip_neighbours"]   # IP-only pivots (Validin, later)
+  cloud:
+    description: IP inside a public-cloud compute range. Actors rent here too, so tag only.
+    block: []
+  parking:
+    description: Nameserver or domain of a parking provider.
+    block: ["*.ns_to_domains", "shodan.*_to_hosts", "modat.*_to_hosts", "netlas.*_to_hosts", "netlas.domain_responses", "zoomeye.*_to_hosts", "zoomeye.domain_services", "crtsh.subdomains_via_certs"]
+  sinkhole:
+    description: Sinkholed infrastructure; the sinkhole operator is not the actor.
+    block: ["*"]
+  default_cert:
+    description: Certificate every default install presents.
+    block: ["shodan.cert_to_hosts", "modat.cert_to_hosts", "zoomeye.cert_to_hosts"]
+  default_content:
+    description: Stock favicon or page shared by every default install.
+    block: ["shodan.favicon_to_hosts", "shodan.body_hash_to_hosts", "modat.favicon_to_hosts", "modat.body_hash_to_hosts", "netlas.body_hash_to_hosts", "zoomeye.favicon_to_hosts"]
+  shared_parent:
+    description: Domain owned by a free-subdomain / DDNS / PaaS provider, or one of its children.
+    block: ["rdap.domain_registration", "crtsh.subdomains_via_certs"]
+  public_ca:
+    # T2.18.b, analyst decision 2026-11-05: ignored by default, the analyst can show them.
+    # Names from config/noise/public_ca.yaml (CCADB, via `tia noise sync`). Since F-015
+    # (2026-11-22) a name is public only when the certificates it issued carry a key id the
+    # CCADB lists; a known name on an unknown key is `spoofed_public_ca` (below). Residual risk:
+    # a source that gives no authority key id leaves the name alone to decide.
+    description: Certificate CN or O of a public certificate authority (issuer of millions of certificates).
+    block: ["shodan.cert_cn_to_hosts", "shodan.cert_issuer_cn_to_hosts", "shodan.cert_org_to_hosts", "shodan.cert_ou_to_hosts", "modat.cert_cn_to_hosts", "modat.cert_issuer_cn_to_hosts", "zoomeye.cert_cn_to_hosts", "zoomeye.cert_issuer_cn_to_hosts"]
+    hidden: true
+  spoofed_public_ca:
+    # Code review F-015 (analyst 2026-11-22, option A): a CA name copied from the CCADB on a
+    # certificate whose authority key id the CCADB does not list. Shown, never blocked: a private
+    # CA hiding behind a public name is a decisive pivot (the digest recommends it).
+    description: Name of a public certificate authority on a certificate its key does not match (likely a private CA copying the name).
+    block: []
+  prevalent:
+    # T2.18.d (ADR-0006): a pivot token whose free Shodan count exceeded `prevalence.count_above`
+    # is tagged noise:prevalent and its token pivots are blocked (reflex 6: `localhost` or a
+    # hoster template hostname is not a discriminator). The count is citable source data, so the
+    # tag is allowed under AGENTS.md *Noise*.
+    description: Pivot token shared by more hosts than the configured free-count threshold.
+    block: ["shodan.cert_cn_to_hosts", "shodan.cert_issuer_cn_to_hosts", "shodan.cert_org_to_hosts", "shodan.cert_ou_to_hosts", "shodan.banner_hash_to_hosts", "shodan.http_header_to_hosts", "modat.cert_cn_to_hosts", "modat.cert_issuer_cn_to_hosts", "netlas.http_header_to_hosts", "zoomeye.cert_cn_to_hosts", "zoomeye.cert_issuer_cn_to_hosts", "zoomeye.http_header_to_hosts"]
+
+  shared_hostname:
+    # HR-17 feedback 2026-11-11 (TraderTraitor real case): a domain that Shodan lists as the
+    # hostname of more hosts than `prevalence.count_above` (free `hostname:` count, set by the
+    # Shodan host lookup) is a hoster's reverse DNS or service namespace (dedicated.vsys.host:
+    # 23,789 hosts). Pivoting on it maps the hoster, not the actor: every pivot is blocked, and
+    # its links are weak in the scoring (config/scoring.yaml).
+    description: Hostname shared by more hosts than the free-count threshold (a provider's reverse DNS).
+    block: ["*"]
+  warninglist:
+    # T1.46 (ADR-0014, analyst 2026-11-28): a value on a MISP warning list set to `block` in
+    # config/noise/warninglists.yaml (a public DNS resolver, a CRL host, the hash of an empty
+    # file…): not an indicator. Kept in the case and flagged; the analyst can lift the block on
+    # one entity from the inspector, with a reason (audited).
+    description: Value on a warning list, MISP or TIA's own (known not to be an indicator, e.g. a public DNS resolver, sandbox telemetry).
+    block: ["*"]
+
+# --- (ANALYST TUNING, HR-29) ------------------------------------------------------------------
+# T2.18.d: above this free Shodan count, a cert_cn / cert_org / banner_hash / http_header token
+# found in a case is tagged noise:prevalent. Default 1,000: a shared hoster template or a default
+# hostname sits in the tens of thousands, a real C2 header value in the hundreds at most.
+prevalence:
+  count_above: 1000

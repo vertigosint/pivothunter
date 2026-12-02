@@ -1,0 +1,90 @@
+{
+ "page_nr": 1,
+ "total_pages": 1,
+ "total_records": 1,
+ "page": [
+  {
+   "ip": "8.8.8.8",
+   "geo": {
+    "city_name": null,
+    "country_name": "United States",
+    "country_iso_code": "US",
+    "continent_code": "NA",
+    "accuracy_radius": 1000,
+    "location": [
+     -97.822,
+     37.751
+    ]
+   },
+   "asn": {
+    "number": 15169,
+    "org": "Google LLC",
+    "netblock": "8.8.8.0/24"
+   },
+   "fqdns": [
+    "007515.com",
+    "0123m.com",
+    "01870.cfd",
+    "00kraistudystock.top",
+    "02032.top"
+   ],
+   "rdns": [
+    "dns.google"
+   ],
+   "is_anycast": true,
+   "tags": [],
+   "cves": [],
+   "services": [
+    {
+     "transport": "tcp",
+     "port": 443,
+     "ports": [
+      443
+     ],
+     "last_scanned_port": 443,
+     "protocol": "http",
+     "scanned_at": "2026-11-20T17:45:22Z",
+     "discovered_at": null,
+     "is_match": false
+    },
+    {
+     "transport": "udp",
+     "port": 53,
+     "ports": [
+      53
+     ],
+     "last_scanned_port": 53,
+     "protocol": "dns",
+     "scanned_at": "2026-11-20T18:47:32Z",
+     "discovered_at": null,
+     "is_match": false
+    },
+    {
+     "transport": "tcp",
+     "port": 853,
+     "ports": [
+      853
+     ],
+     "last_scanned_port": 853,
+     "protocol": "unknown",
+     "scanned_at": "2026-11-20T05:30:12Z",
+     "discovered_at": null,
+     "is_match": false
+    },
+    {
+     "transport": "tcp",
+     "port": 53,
+     "ports": [
+      53
+     ],
+     "last_scanned_port": 53,
+     "protocol": "dns",
+     "scanned_at": "2026-11-20T13:40:53Z",
+     "discovered_at": null,
+     "is_match": false
+    }
+   ]
+  }
+ ],
+ "facets": {}
+}

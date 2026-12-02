@@ -1,0 +1,25 @@
+# Allowlist: only what the Dockerfiles COPY reaches the build context.
+# Keeps secrets/, .env, context/ (analyst notes) and host node_modules out of images.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/README.md
+!backend/tia/
+!backend/alembic/
+!backend/alembic.ini
+!skills/
+!config/
+!prompts/
+!catalog/
+!templates/
+!eval/code/cases/
+!docker/nginx.conf
+!frontend/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.env
+**/.env.*

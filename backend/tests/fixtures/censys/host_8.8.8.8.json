@@ -1,0 +1,926 @@
+{
+ "result": {
+  "extensions": {},
+  "resource": {
+   "autonomous_system": {
+    "asn": 15169,
+    "bgp_prefix": "8.8.8.0/24",
+    "country_code": "US",
+    "description": "GOOGLE - Google LLC",
+    "name": "GOOGLE - Google LLC"
+   },
+   "dns": {
+    "forward_dns": {
+     "0-6.0.hotic.114ic.com": {
+      "name": "0-6.0.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T15:13:40Z"
+     },
+     "0.avantis.top": {
+      "name": "0.avantis.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T12:10:29Z"
+     },
+     "0.jtjt.fun": {
+      "name": "0.jtjt.fun",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:35:11Z"
+     },
+     "0.magas.services": {
+      "name": "0.magas.services",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T21:00:46Z"
+     },
+     "0.veridocs.top": {
+      "name": "0.veridocs.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:02:50Z"
+     },
+     "00-0.top": {
+      "name": "00-0.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:11:52Z"
+     },
+     "00.kiwinas.top": {
+      "name": "00.kiwinas.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T09:25:47Z"
+     },
+     "0000355com005xl02.sbs": {
+      "name": "0000355com005xl02.sbs",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:31:27Z"
+     },
+     "0000hao.hubsinasd.top": {
+      "name": "0000hao.hubsinasd.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T08:59:30Z"
+     },
+     "000625.com": {
+      "name": "000625.com",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T09:12:22Z"
+     },
+     "001.fangji123.xyz": {
+      "name": "001.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:18:29Z"
+     },
+     "002.fangji123.xyz": {
+      "name": "002.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T09:39:31Z"
+     },
+     "002lode45hg120.shop": {
+      "name": "002lode45hg120.shop",
+      "record_type": "a",
+      "resolve_time": "2026-10-30T23:14:21Z"
+     },
+     "003.fangji123.xyz": {
+      "name": "003.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T15:52:42Z"
+     },
+     "004.fangji123.xyz": {
+      "name": "004.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:44:31Z"
+     },
+     "005.fangji123.xyz": {
+      "name": "005.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:56:51Z"
+     },
+     "0050500.xyz": {
+      "name": "0050500.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:27:46Z"
+     },
+     "0058455.com": {
+      "name": "0058455.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:53:50Z"
+     },
+     "006.fangji123.xyz": {
+      "name": "006.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:50:42Z"
+     },
+     "007.fangji123.xyz": {
+      "name": "007.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:38:14Z"
+     },
+     "007515.com": {
+      "name": "007515.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:42:21Z"
+     },
+     "007xpj5699dd04.top": {
+      "name": "007xpj5699dd04.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:58:41Z"
+     },
+     "007xpj5699jj10.top": {
+      "name": "007xpj5699jj10.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:34:10Z"
+     },
+     "008.fangji123.xyz": {
+      "name": "008.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:57:58Z"
+     },
+     "009.fangji123.xyz": {
+      "name": "009.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T04:43:29Z"
+     },
+     "00b3f6a5-66d6-4b0c-9d2a-41aa31ae22ec.olx100.beauty": {
+      "name": "00b3f6a5-66d6-4b0c-9d2a-41aa31ae22ec.olx100.beauty",
+      "record_type": "a",
+      "resolve_time": "2026-10-30T16:26:31Z"
+     },
+     "00e00859-3d53-41c2-b778-cf812b7c879b.olx100.beauty": {
+      "name": "00e00859-3d53-41c2-b778-cf812b7c879b.olx100.beauty",
+      "record_type": "a",
+      "resolve_time": "2026-10-30T14:06:10Z"
+     },
+     "00pp.pp.ua": {
+      "name": "00pp.pp.ua",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:05:47Z"
+     },
+     "01.nebula.real.dev": {
+      "name": "01.nebula.real.dev",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:13:47Z"
+     },
+     "01.nrmvgw.pics": {
+      "name": "01.nrmvgw.pics",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T01:34:12Z"
+     },
+     "01.omega.real.dev": {
+      "name": "01.omega.real.dev",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:38:50Z"
+     },
+     "01.panel.vansoursheng.top": {
+      "name": "01.panel.vansoursheng.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T14:46:28Z"
+     },
+     "01.rribbk.pics": {
+      "name": "01.rribbk.pics",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T04:06:24Z"
+     },
+     "01.ujkjeb.pics": {
+      "name": "01.ujkjeb.pics",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:26:30Z"
+     },
+     "01.veja.top": {
+      "name": "01.veja.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T04:58:38Z"
+     },
+     "01.zeiliz.pics": {
+      "name": "01.zeiliz.pics",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:46:27Z"
+     },
+     "010.fangji123.xyz": {
+      "name": "010.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:41:23Z"
+     },
+     "0103ucza.sbs": {
+      "name": "0103ucza.sbs",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T06:22:41Z"
+     },
+     "0103zaw.cfd": {
+      "name": "0103zaw.cfd",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:02:02Z"
+     },
+     "01091.cfd": {
+      "name": "01091.cfd",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T13:03:40Z"
+     },
+     "011.fangji123.xyz": {
+      "name": "011.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:14:11Z"
+     },
+     "0116.top": {
+      "name": "0116.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:27:50Z"
+     },
+     "011y.iqlru.vip": {
+      "name": "011y.iqlru.vip",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T04:06:59Z"
+     },
+     "012.fangji123.xyz": {
+      "name": "012.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T19:08:04Z"
+     },
+     "0123.chenmo5524.top": {
+      "name": "0123.chenmo5524.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T08:58:08Z"
+     },
+     "0123m.com": {
+      "name": "0123m.com",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:31:27Z"
+     },
+     "013.fangji123.xyz": {
+      "name": "013.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T01:46:07Z"
+     },
+     "0137246.com": {
+      "name": "0137246.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:49:13Z"
+     },
+     "014.fangji123.xyz": {
+      "name": "014.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:21:46Z"
+     },
+     "014w8.0116.top": {
+      "name": "014w8.0116.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T15:10:28Z"
+     },
+     "014w8.6slot.top": {
+      "name": "014w8.6slot.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:53:14Z"
+     },
+     "014w8.cazinowin-win.top": {
+      "name": "014w8.cazinowin-win.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T14:08:10Z"
+     },
+     "014w8.facilita.top": {
+      "name": "014w8.facilita.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:47:55Z"
+     },
+     "014w8.freewebcamgirls.top": {
+      "name": "014w8.freewebcamgirls.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T01:25:56Z"
+     },
+     "014w8.kazinowin-win.top": {
+      "name": "014w8.kazinowin-win.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T08:26:48Z"
+     },
+     "014w8.pdrmavip.top": {
+      "name": "014w8.pdrmavip.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:15:08Z"
+     },
+     "014w8.ploxi.top": {
+      "name": "014w8.ploxi.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:27:37Z"
+     },
+     "014w8.promoedge.top": {
+      "name": "014w8.promoedge.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T04:41:42Z"
+     },
+     "014w8.promosurge.top": {
+      "name": "014w8.promosurge.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T14:47:58Z"
+     },
+     "014w8.sptoiletpay.top": {
+      "name": "014w8.sptoiletpay.top",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T04:57:48Z"
+     },
+     "014w8.supportexpert.top": {
+      "name": "014w8.supportexpert.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T08:53:42Z"
+     },
+     "015.fangji123.xyz": {
+      "name": "015.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:56:15Z"
+     },
+     "015r950.hotic.114ic.com": {
+      "name": "015r950.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:31:30Z"
+     },
+     "016.fangji123.xyz": {
+      "name": "016.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T15:46:17Z"
+     },
+     "0160.hotic.114ic.com": {
+      "name": "0160.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:19:40Z"
+     },
+     "0161.hotic.114ic.com": {
+      "name": "0161.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:27:07Z"
+     },
+     "016100tcr-m.hotic.114ic.com": {
+      "name": "016100tcr-m.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:38:44Z"
+     },
+     "0164.hotic.114ic.com": {
+      "name": "0164.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:39:13Z"
+     },
+     "016466.b2b.11467.com": {
+      "name": "016466.b2b.11467.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:23:18Z"
+     },
+     "016a.hotic.114ic.com": {
+      "name": "016a.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:13:18Z"
+     },
+     "016r33tna.hotic.114ic.com": {
+      "name": "016r33tna.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:43:00Z"
+     },
+     "017-1.hotic.114ic.com": {
+      "name": "017-1.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T22:55:01Z"
+     },
+     "0170013rev.hotic.114ic.com": {
+      "name": "0170013rev.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T09:44:59Z"
+     },
+     "017127.b2b.11467.com": {
+      "name": "017127.b2b.11467.com",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T01:46:23Z"
+     },
+     "0172579.hotic.114ic.com": {
+      "name": "0172579.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T16:07:39Z"
+     },
+     "017326.b2b.11467.com": {
+      "name": "017326.b2b.11467.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T13:44:43Z"
+     },
+     "0177.hotic.114ic.com": {
+      "name": "0177.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:11:22Z"
+     },
+     "017ag.hotic.114ic.com": {
+      "name": "017ag.hotic.114ic.com",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T19:06:56Z"
+     },
+     "018.fangji123.xyz": {
+      "name": "018.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:24:35Z"
+     },
+     "018b2d3b-9530-4e2a-a53f-f3b32def0bfe.olx100.beauty": {
+      "name": "018b2d3b-9530-4e2a-a53f-f3b32def0bfe.olx100.beauty",
+      "record_type": "a",
+      "resolve_time": "2026-10-30T17:05:15Z"
+     },
+     "019.fangji123.xyz": {
+      "name": "019.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:23:42Z"
+     },
+     "01982.icu": {
+      "name": "01982.icu",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:39:45Z"
+     },
+     "019t.yovlp.vip": {
+      "name": "019t.yovlp.vip",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:15:13Z"
+     },
+     "01afacan.xyz": {
+      "name": "01afacan.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:06:13Z"
+     },
+     "01fatih1453.site": {
+      "name": "01fatih1453.site",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T20:04:32Z"
+     },
+     "01smartes.win": {
+      "name": "01smartes.win",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T18:35:18Z"
+     },
+     "02.kiwinas.top": {
+      "name": "02.kiwinas.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T00:26:56Z"
+     },
+     "02.nrmvgw.pics": {
+      "name": "02.nrmvgw.pics",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T10:52:45Z"
+     },
+     "02.panel.vansoursheng.top": {
+      "name": "02.panel.vansoursheng.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T02:16:42Z"
+     },
+     "02.rribbk.pics": {
+      "name": "02.rribbk.pics",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:38:02Z"
+     },
+     "02.ujkjeb.pics": {
+      "name": "02.ujkjeb.pics",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T19:15:44Z"
+     },
+     "02.zeiliz.pics": {
+      "name": "02.zeiliz.pics",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T03:07:32Z"
+     },
+     "020.fangji123.xyz": {
+      "name": "020.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T09:22:51Z"
+     },
+     "020110.xyz": {
+      "name": "020110.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T08:41:05Z"
+     },
+     "02032.top": {
+      "name": "02032.top",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T05:18:22Z"
+     },
+     "02039810.xyz": {
+      "name": "02039810.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T23:41:18Z"
+     },
+     "020757.xyz": {
+      "name": "020757.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-10-31T15:18:24Z"
+     },
+     "02083.cfd": {
+      "name": "02083.cfd",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:28:38Z"
+     },
+     "021.fangji123.xyz": {
+      "name": "021.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T06:29:39Z"
+     },
+     "022.fangji123.xyz": {
+      "name": "022.fangji123.xyz",
+      "record_type": "a",
+      "resolve_time": "2026-11-01T00:28:24Z"
+     }
+    },
+    "names": [
+     "0-6.0.hotic.114ic.com",
+     "0.avantis.top",
+     "0.jtjt.fun",
+     "0.magas.services",
+     "0.veridocs.top"
+    ],
+    "reverse_dns": {
+     "names": [
+      "dns.google"
+     ],
+     "resolve_time": "2026-10-22T14:08:31Z"
+    }
+   },
+   "ip": "8.8.8.8",
+   "location": {
+    "city": "Mountain View",
+    "continent": "North America",
+    "coordinates": {
+     "latitude": 38.00881,
+     "longitude": -122.11746
+    },
+    "country": "United States",
+    "country_code": "US",
+    "postal_code": "94043",
+    "province": "California",
+    "timezone": "America/Los_Angeles"
+   },
+   "service_count": 5,
+   "services": [
+    {
+     "dns": {
+      "answers": [
+       {
+        "name": "ip.parrotdns.com.",
+        "response": "172.253.186.216",
+        "type": "a"
+       },
+       {
+        "name": "ip.parrotdns.com.",
+        "response": "35.202.119.40",
+        "type": "a"
+       }
+      ],
+      "edns": {
+       "do": true,
+       "udp": 512
+      },
+      "questions": [
+       {
+        "name": "ip.parrotdns.com.",
+        "response": ";ip.parrotdns.com.\tIN\t A",
+        "type": "a"
+       }
+      ],
+      "r_code": "success",
+      "resolves_correctly": true,
+      "server_type": "forwarding"
+     },
+     "ip": "8.8.8.8",
+     "port": 53,
+     "protocol": "DNS",
+     "scan_time": "2026-10-31T18:32:58Z",
+     "transport_protocol": "tcp"
+    },
+    {
+     "cert": {
+      "added_at": "2026-10-23T18:44:27Z",
+      "ever_seen_in_scan": true,
+      "fingerprint_md5": "f18003a14c8e7072916f90fc91de17a5",
+      "fingerprint_sha1": "94110b1a608e0fa53b9cf3bbc8f779d637464a3b",
+      "fingerprint_sha256": "6388f2d30443841db3a0d32c789bf6195064f2dd04720d07c45c8a7ddfa3e908",
+      "modified_at": "2026-10-23T18:44:27Z",
+      "names": [
+       "*.dns.google.com",
+       "8.8.4.4",
+       "8.8.8.53",
+       "8.8.8.8",
+       "8888.google",
+       "dns.google",
+       "dns.google.com",
+       "dns64.dns.google"
+      ],
+      "parent_spki_fingerprint_sha256": "95b148afc4c249d314067527813d43973574f8e11a905040c881510026ae74f9",
+      "parent_spki_subject_fingerprint_sha256": "95b148afc4c249d314067527813d43973574f8e11a905040c881510026ae74f9",
+      "parse_status": "success",
+      "parsed": {
+       "issuer": {
+        "common_name": [
+         "WR2"
+        ],
+        "country": [
+         "US"
+        ],
+        "organization": [
+         "Google Trust Services"
+        ]
+       },
+       "issuer_dn": "C=US, O=Google Trust Services, CN=WR2",
+       "serial_number": "80067645711634776643162758675595138486",
+       "serial_number_hex": "3c3c77b79994daa00a1786a9ca2215b6",
+       "signature": {
+        "signature_algorithm": {
+         "name": "SHA256-RSA",
+         "oid": "1.2.840.113549.1.1.11"
+        },
+        "valid": true,
+        "value": "1f06e4a6e781728360550a5ae295cb1071fe0221bf709b749a75699625f8d043491d4c87f79add9a4b5478c83537f36aedf74d6df22a32644e553393aa6896de70e7aae463f51ff409df50349298fe6ce30ef6105d90672f8ff7e7e4b5becc632265ff8f0d36d4d646a3dad242681e837ff29f58b4435b0f38053ba75b77e28d396d5cd73677581f61192a2cb173b0bbdc3bae938d0a9e2c66916a060edcec1563b157700b0de53ceaa26f83477efe68ccc55ff571e766f3d8ef9cd24ca21e5601694044c546a78a8191e290dfa8cbaa0883383979c923e05476994bfb2483d02ad0f538f1267899ce1882d96721a4d0bd371d90455743abf753161861ab858f"
+       },
+       "subject": {
+        "common_name": [
+         "dns.google"
+        ]
+       },
+       "subject_dn": "CN=dns.google",
+       "subject_key_info": {
+        "fingerprint_sha256": "86cd8366408f31f1637a0862cc01dd86b790c76da1ff97cf5e90ad57885e7a3f",
+        "key_algorithm": {
+         "name": "RSA",
+         "oid": "1.2.840.113549.1.1.1"
+        },
+        "rsa": {
+         "exponent": 65537,
+         "length": 2048,
+         "modulus": "ba169d3b0e57dcd9e32fd9b8554aae986d88f8fcc115103b22a22371997a182bcb720fac45320f208cbee01c53115001965630962a1fd9eb1b08b00900e3bc232338e64504e1466d28e996f8b52ba747e9331d08b2f44d54357d725d4626827c11f78c58d1769c69551e051e680a4d4f18232b52c45f541370ab484e0a5a67b09ae53b81b165cc3fe52b32601b48a6a9a5c48b96791eba4b76812d97e34f1f1738e6b490f653a790da991c1e2219ec37e33dd883ca5481034a43b89c3453e5f4af01dcef0b085899fc7e8cba5ff27081da36acee57531d977b533e81fbf0012a084e1cfbbecb675ec5293c5e03291626f900cfe3d3cdbda6d5151b899d1165af"
+        }
+       },
+       "validity_period": {
+        "length_seconds": 7257600,
+        "not_after": "2026-12-30T19:09:49Z",
+        "not_before": "2026-10-07T19:09:50Z"
+       },
+       "version": 3
+      },
+      "revocation": {
+       "crl": {
+        "reason": "unspecified"
+       },
+       "ocsp": {}
+      },
+      "spki_fingerprint_sha256": "80e8d510a89958dbaf231a259d4c4327c16e6167c99277404858431f585d445e",
+      "spki_subject_fingerprint_sha256": "80e8d510a89958dbaf231a259d4c4327c16e6167c99277404858431f585d445e",
+      "tbs_fingerprint_sha256": "e538e44ea3a794d72112f818503794bd810d8c02ea177b3e91d2df7a049e1ad9",
+      "tbs_no_ct_fingerprint_sha256": "bdc1b0b9533ff31961d16cb24592dce23b11ef40d676cbbaa86b288f7f35a8ca",
+      "validated_at": "2026-10-31T16:45:40Z",
+      "validation": {
+       "apple": {
+        "chains": [
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+          ]
+         },
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+           "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99"
+          ]
+         }
+        ],
+        "ever_valid": true,
+        "had_trusted_path": true,
+        "has_trusted_path": true,
+        "is_valid": true,
+        "parents": [
+         "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+        ],
+        "type": "leaf"
+       },
+       "chrome": {
+        "chains": [
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+          ]
+         }
+        ],
+        "ever_valid": true,
+        "had_trusted_path": true,
+        "has_trusted_path": true,
+        "is_valid": true,
+        "parents": [
+         "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+        ],
+        "type": "leaf"
+       },
+       "microsoft": {
+        "chains": [
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "2a575471e31340bc21581cbd2cf13e158463203ece94bcf9d3cc196bf09a5472"
+          ]
+         },
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+          ]
+         },
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+           "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99"
+          ]
+         }
+        ],
+        "ever_valid": true,
+        "had_trusted_path": true,
+        "has_trusted_path": true,
+        "is_valid": true,
+        "parents": [
+         "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+        ],
+        "type": "leaf"
+       },
+       "nss": {
+        "chains": [
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+          ]
+         },
+         {
+          "sha256fp": [
+           "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+           "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+           "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99"
+          ]
+         }
+        ],
+        "ever_valid": true,
+        "had_trusted_path": true,
+        "has_trusted_path": true,
+        "is_valid": true,
+        "parents": [
+         "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4"
+        ],
+        "type": "leaf"
+       }
+      },
+      "validation_level": "dv"
+     },
+     "endpoints": [
+      {
+       "endpoint_type": "HTTP",
+       "hostname": "8.8.8.8",
+       "http": {
+        "body": "<HTML><HEAD><meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<TITLE>302 Moved</TITLE></HEAD><BODY>\n<H1>302 Moved</H1>\nThe document has moved\n<A HREF=\"https://dns.google/\">here</A>.\r\n\u2026[clipped]",
+        "body_clipped_in_fixture": true,
+        "body_hash_sha1": "1fd84b37b709256752fe1f865f86b5bec05cf712",
+        "body_hash_sha256": "4d2df97f002e1d1905cf64366eddaa9a57f2f99b3cc7101c3bebff18428ed894",
+        "body_size": 216,
+        "headers": {
+         "Access-Control-Allow-Origin": {
+          "headers": [
+           "*"
+          ]
+         },
+         "Alt-Svc": {
+          "headers": [
+           "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+          ]
+         },
+         "Content-Length": {
+          "headers": [
+           "216"
+          ]
+         },
+         "Content-Type": {
+          "headers": [
+           "text/html; charset=UTF-8"
+          ]
+         },
+         "Date": {
+          "headers": [
+           "<REDACTED>"
+          ]
+         },
+         "Location": {
+          "headers": [
+           "https://dns.google/"
+          ]
+         },
+         "Server": {
+          "headers": [
+           "HTTP server (unknown)"
+          ]
+         },
+         "X-Content-Type-Options": {
+          "headers": [
+           "nosniff"
+          ]
+         },
+         "X-Frame-Options": {
+          "headers": [
+           "SAMEORIGIN"
+          ]
+         },
+         "X-XSS-Protection": {
+          "headers": [
+           "0"
+          ]
+         }
+        },
+        "html_tags": [
+         "<TITLE>302 Moved</TITLE>",
+         "<meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">"
+        ],
+        "html_title": "302 Moved",
+        "protocol": "HTTP/1.1",
+        "redirect_chain": [
+         {
+          "hostname": "dns.google",
+          "http_status": {
+           "code": 302,
+           "reason": "Found"
+          },
+          "path": "/",
+          "port": 443,
+          "reason": "HTTP_3XX",
+          "scheme": "https",
+          "transport_protocol": "tcp"
+         }
+        ],
+        "status_code": 302,
+        "status_reason": "Found",
+        "supported_versions": [
+         "HTTP/1.1",
+         "HTTP/2"
+        ],
+        "uri": "https://8.8.8.8/"
+       },
+       "ip": "8.8.8.8",
+       "path": "/",
+       "port": 443,
+       "scan_time": "2026-11-01T00:37:33Z",
+       "transport_protocol": "tcp"
+      }
+     ],
+     "ip": "8.8.8.8",
+     "port": 443,
+     "protocol": "HTTP",
+     "scan_time": "2026-11-01T00:37:33Z",
+     "tls": {
+      "fingerprint_sha256": "6388f2d30443841db3a0d32c789bf6195064f2dd04720d07c45c8a7ddfa3e908",
+      "presented_chain": [
+       {
+        "fingerprint_sha256": "e6fe22bf45e4f0d3b85c59e02c0f495418e1eb8d3210f788d48cd5e1cb547cd4",
+        "issuer_dn": "C=US, O=Google Trust Services LLC, CN=GTS Root R1",
+        "subject_dn": "C=US, O=Google Trust Services, CN=WR2"
+       },
+       {
+        "fingerprint_sha256": "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5",
+        "issuer_dn": "C=BE, O=GlobalSign nv-sa, OU=Root CA, CN=GlobalSign Root CA",
+        "subject_dn": "C=US, O=Google Trust Services LLC, CN=GTS Root R1"
+       }
+      ]
+     },
+     "transport_protocol": "tcp"
+    }
+   ],
+   "whois": {
+    "network": {
+     "allocation_type": "ALLOCATION",
+     "cidrs": [
+      "8.8.8.0/24"
+     ],
+     "created": "2023-12-28T00:00:00Z",
+     "handle": "GOGL",
+     "name": "Google LLC",
+     "updated": "2023-12-28T00:00:00Z"
+    },
+    "organization": {
+     "abuse_contacts": [
+      {
+       "email": "network-abuse@google.com",
+       "handle": "ABUSE5250-ARIN",
+       "name": "Abuse"
+      }
+     ],
+     "admin_contacts": [
+      {
+       "email": "arin-contact@google.com",
+       "handle": "ZG39-ARIN",
+       "name": "Google LLC"
+      }
+     ],
+     "city": "Mountain View",
+     "country": "US",
+     "handle": "GOGL",
+     "name": "Google LLC",
+     "postal_code": "94043",
+     "state": "CA",
+     "street": "1600 Amphitheatre Parkway",
+     "tech_contacts": [
+      {
+       "email": "arin-contact@google.com",
+       "handle": "ZG39-ARIN",
+       "name": "Google LLC"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

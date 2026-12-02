@@ -1,0 +1,23 @@
+# Token screener for third-party strings (ADR-0006, HR-25), read by backend/tia/trust/tokens.py.
+# A string from a scan (certificate CN/O, header value, banner line) becomes:
+#   token   - short and not sentence-like: a pivot the planner may see, quoted, in the DATA block
+#   text    - longer or sentence-like: withheld from the planner (pivot by reference only)
+#   suspect - looks like an instruction to a model: never shown to any LLM, flagged to the analyst
+# The suspect patterns live in code on purpose: weakening them is a code change, reviewed as such.
+# Strict schema, fail closed: a typo here stops the service.
+
+# --- (ANALYST TUNING) -------------------------------------------------------------------------
+# Approved by the analyst on 2026-11-05 (ADR-0006 Q1): 128 chars, 8 words, 3 stopwords.
+token_screen:
+  max_chars: 128          # longer than this -> text
+  max_words: 8            # more whitespace-separated words than this -> text
+  sentence_stopwords: 3   # this many stopwords or more -> sentence-like -> text
+  # Common words that make a string read like a sentence (lower case, compared word by word).
+  # Quote YAML 1.1 booleans ("on", "no", "yes", "off"): unquoted they load as true/false.
+  stopwords:
+    en: [a, an, the, and, or, but, to, of, for, in, "on", at, by, is, are, was, be, been, you,
+         your, we, our, this, that, these, with, as, it, its, all, not, "no", please, must, should,
+         will, can, now, then, any, every, from, into, before, after]
+    fr: [le, la, les, un, une, des, et, ou, mais, de, du, au, aux, pour, dans, sur, par, est,
+         sont, vous, tu, votre, ton, nous, ce, cette, ces, avec, comme, tous, toutes, pas, ne,
+         doit, doivent, maintenant, puis, chaque, avant, après]

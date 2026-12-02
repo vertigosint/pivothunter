@@ -1,0 +1,51 @@
+# Source reliability defaults (ANALYST TUNING, HR-06), spec §6.5.
+#
+# `reliability` is the Admiralty / NATO source rating:
+#   A completely reliable · B usually reliable · C fairly reliable · D not usually reliable
+#   E unreliable · F reliability cannot be judged
+# It rates the *source*, not one piece of information (that is the 1-6 credibility, computed
+# per link by `config/scoring.yaml`). A source missing from this file is rated F.
+#
+# `group` is the independence group used for corroboration: two sources in the same group count
+# as one (e.g. two resellers of the same passive-DNS feed). It defaults to the source name.
+
+sources:
+  rdap:
+    reliability: B
+    note: Registry / registrar RDAP data; authoritative but registrant fields are often redacted.
+  ripestat:
+    reliability: B
+    note: RIPE NCC routing and registry data (RIS collectors, RIR databases).
+  crtsh:
+    reliability: B
+    note: Certificate Transparency logs via crt.sh; the certificates are verifiable, the index can lag.
+  shodan:
+    reliability: B
+    note: Internet-wide scanner; banners can be stale or spoofed by the host.
+  censys:
+    reliability: B
+    note: Internet-wide scanner, independent from Shodan.
+  validin:
+    reliability: B
+    note: Passive DNS and host responses collected by Validin.
+  securitytrails:
+    reliability: B
+    note: Passive DNS / WHOIS history.
+  virustotal:
+    reliability: C
+    note: Aggregator; passive DNS from partners and community submissions.
+  urlscan:
+    reliability: C
+    note: Scans submitted by anyone; the page content is attacker-controlled.
+  ipdb:
+    reliability: C
+    note: Aggregator of 46 open blocklists, community reports and live DNSBL; the score is crowdsourced - treat it as a hint, not a verdict.
+  opencti:
+    reliability: C
+    note: Internal knowledge base; content can come from feeds of mixed quality.
+  dns:
+    reliability: C
+    note: Live DNS answers come from nameservers the adversary may run (active transform).
+  analyst:
+    reliability: F
+    note: Seed indicators typed or imported by the analyst; rate the report they came from instead.

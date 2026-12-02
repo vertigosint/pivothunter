@@ -1,0 +1,51 @@
+transforms:
+  - id: ripestat.ip_network
+    input: ipv4
+    output: [asn, netblock]
+    source: ripestat
+    params: {call: network_info}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 10
+    opsec: passive
+    description: Announcing AS and covering prefix of an IPv4 address.
+  - id: ripestat.ipv6_network
+    input: ipv6
+    output: [asn, netblock]
+    source: ripestat
+    params: {call: network_info}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 10
+    opsec: passive
+    description: Announcing AS and covering prefix of an IPv6 address.
+  - id: ripestat.asn_overview
+    input: asn
+    output: [asn]
+    source: ripestat
+    params: {call: as_overview}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 1
+    opsec: passive
+    description: AS holder and announcement status (context for hosting-provider patterns).
+  - id: ripestat.ip_routing_history
+    input: ipv4
+    output: [asn, netblock]
+    source: ripestat
+    params: {call: routing_history}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 20
+    opsec: passive
+    description: Which ASes announced this address over time (hosting moves).
+  - id: ripestat.prefix_routing_history
+    input: netblock
+    output: [asn, netblock]
+    source: ripestat
+    params: {call: routing_history}
+    cost: {api_credits: 0}
+    pivot_strength_prior: low
+    fanout_threshold: 20
+    opsec: passive
+    description: Which ASes announced this prefix over time.

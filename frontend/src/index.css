@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* Instrument palette. Dark is the default (long desk sessions); light is opt-in via data-theme. */
+:root {
+  color-scheme: dark;
+  --ground: #0c0f11;
+  --panel: #12161a;
+  --panel-raised: #181d22;
+  --seam: #262d33;
+  --seam-strong: #36404a;
+  --ink: #dce2e5;
+  --ink-muted: #8d989f;
+  --ink-faint: #7a858c;
+  --trace: #e6cf4a;
+  --trace-ink: #14120a;
+  --trace-soft: rgb(230 207 74 / 0.12);
+  --grid: rgb(141 152 159 / 0.07);
+  --danger: #ff6b5e;
+  --ok: #7fd17a;
+  --warn: #f0a35c;
+  /* Pivot case kind tag (analyst 2026-11-30): orange, apart from TLP:AMBER and warnings. */
+  --pivot: #ff8a3d;
+
+  /* Entity families: hue is always paired with a 3-letter code. */
+  --hue-net: #5cc8e0;
+  --hue-dns: #7fd17a;
+  --hue-url: #82a8f7;
+  --hue-tls: #b993f2;
+  --hue-asn: #f0a35c;
+  --hue-fp: #ef86b5;
+  --hue-who: #cbb88e;
+  --hue-misc: #9aa5ac;
+
+  /* Chart series (T1.38): categorical slots in fixed order, validated on --panel (dataviz
+     validator, 2026-11-17: all checks pass in dark). Never cycled; text never wears them. */
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+
+  /* Rule text (T2.32): the YAML view's syntax colours. A hue names a token class (key, Athar
+     field, modifier, value), never a state; all reach 4.5:1 on --ground in both themes. */
+  --syn-key: #82a8f7;
+  --syn-field: #5cc8e0;
+  --syn-modifier: #ef86b5;
+  --syn-string: #cbb88e;
+  --syn-number: #b993f2;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #eef1f2;
+  --panel: #f8f9fa;
+  --panel-raised: #ffffff;
+  --seam: #d5dbdf;
+  --seam-strong: #b5bec4;
+  --ink: #15191c;
+  --ink-muted: #4f5a61;
+  --ink-faint: #5f6a72;
+  --trace: #8a6d00;
+  --trace-ink: #ffffff;
+  --trace-soft: rgb(138 109 0 / 0.1);
+  --grid: rgb(79 90 97 / 0.08);
+  --danger: #c0281c;
+  --ok: #2f7a2b;
+  --warn: #a35a10;
+  --pivot: #b4530a;
+  --hue-net: #0f7891;
+  --hue-dns: #2f7a2b;
+  --hue-url: #2f5bc4;
+  --hue-tls: #7442c2;
+  --hue-asn: #a35a10;
+  --hue-fp: #b02a6a;
+  --hue-who: #7a6534;
+  --hue-misc: #5a656c;
+  /* Light slots: 3 sit below 3:1 on --panel, so every chart has a legend and a table view. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --syn-key: #2f5bc4;
+  --syn-field: #0b6c84;
+  --syn-modifier: #b02a6a;
+  --syn-string: #7a6534;
+  --syn-number: #7442c2;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-raised: var(--panel-raised);
+  --color-seam: var(--seam);
+  --color-seam-strong: var(--seam-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-trace: var(--trace);
+  --color-trace-ink: var(--trace-ink);
+  --color-trace-soft: var(--trace-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-pivot: var(--pivot);
+  --color-syn-key: var(--syn-key);
+  --color-syn-field: var(--syn-field);
+  --color-syn-modifier: var(--syn-modifier);
+  --color-syn-string: var(--syn-string);
+  --color-syn-number: var(--syn-number);
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--trace);
+  color: var(--trace-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--trace);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--seam-strong) transparent;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--trace);
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--ink-faint);
+}
+
+/* Graticule: only where data is plotted or awaited. */
+.graticule {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Signature: one sweep across the readout per parse. */
+@keyframes sweep {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(var(--sweep-distance, 100%));
+    opacity: 0.2;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sweep-line {
+  animation: sweep 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.settle {
+  animation: settle 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep-line {
+    display: none;
+  }
+  .settle {
+    animation: none;
+  }
+}

@@ -1,0 +1,113 @@
+# LLM catalog (spec §5.1-5.4): models, prices and task routing are configuration, not code.
+# Prices are USD per million tokens. `verified: false` = not confirmed on the provider's own
+# pricing page; costs computed from them are estimates (shown as such in the UI).
+# Anthropic: Claude API skill model table (cached 2026-10-06), checked 2026-10-30.
+# Mistral: model ids from GET /v1/models with the analyst's key (2026-10-30). Large 4 and Small:
+# the organisation's own price catalog on admin.mistral.ai > Usage > Costs (read 2026-11-15,
+# global / standard tier; Large 4 was listed at 1.36 / 4.18 by aggregators, about twice the real
+# price). Medium: still an aggregator figure, verify at https://mistral.ai/pricing.
+
+providers:
+  anthropic:
+    secret: anthropic
+    models:
+      claude-opus-5-5: {input: 4.00, output: 20.00, cache_read: 0.20, context: 1000000, verified: true}
+      claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_read: 0.20, context: 1000000, verified: true}
+      claude-haiku-5-5: {input: 0.10, output: 0.50, context: 1000000, verified: true}
+  mistral:
+    secret: mistral
+    models:
+      mistral-large-4-0: {input: 0.70, output: 2.10, cache_read: 0.07, context: 1048576, verified: true}
+      mistral-medium-2604: {input: 1.50, output: 7.50, context: 262144, verified: false}
+      mistral-small-2603: {input: 0.15, output: 0.60, cache_read: 0.02, context: 262144, verified: true}
+
+# Output ceiling per task (tokens). It also caps the worst-case cost checked against budgets
+# before each call, so keep it close to what the task really needs. Reasoning models count their
+# thinking as output: Mistral Large 4 used ~4.6k reasoning + ~0.8k answer tokens for one plan
+# (live, 2026-10-31), and another call went past 8k, so the planner ceiling leaves room for that.
+# Worst case per planner call: ~$0.03 on Mistral Large 4 (real prices, 2026-11-15); Sonnet is skipped for Mistral when
+# its worst case exceeds what is left of the run's LLM budget.
+max_tokens:
+  pivot_planning: 12000
+  # T2.17.c: one call of the pivot_agent tool loop; the last one writes the plan, so same ceiling.
+  pivot_agent: 12000
+  # T2.17.d: same loop, a shorter answer (a few signatures, no step list).
+  hunt_agent: 8000
+  # T2.17.e: one enum. Worst case ~$0.0006 per routing decision on Mistral Small.
+  agent_supervisor: 1024
+  # T2.17.f: a few short lessons, but Mistral Large 4 reasons first. Live 2026-11-06: 2 calls of 5
+  # truncated at 6000, the others used 4-4.6k. Worst case ~$0.05 per run.
+  run_memory: 12000
+  # One note per call; reasoning + up to 8 proposals. Live 2026-11-04: Mistral Large 4 ran past
+  # 12k output tokens on a 2.6k-token note (truncated), so 24k. Worst case ~$0.11 per note.
+  skill_distill: 24000
+  # T2.18 token classifier: 50 items x ~15 tokens of JSON. Worst case ~$0.0013 per batch on
+  # Mistral Small.
+  token_screen: 2048
+  # T1.32.c framework code analysis: up to 20 picks of ~20 tokens of JSON. Worst case ~$0.0013 on
+  # Mistral Small.
+  code_file_triage: 2048
+  # T2.28 repository qualification: a category and up to 6 signals, ~40 tokens of JSON, but
+  # Mistral Large 4 spent 368-994 output tokens live (2026-11-30) and 2 of 6 calls were cut at
+  # 1,024. Input ~2k tokens (description, topics, README head, top paths): ~$0.003 a call.
+  code_repo_qualification: 4096
+  # T1.32.d: up to 30 traits of ~40 tokens of JSON per file window. Input dominates: a full window
+  # (~120k characters, ~35k tokens) costs ~$0.006 on Mistral Small, 30 windows at most per analysis.
+  code_trait_extraction: 6144  # T1.32.g: an `http_body` trait may carry up to 4,000 characters
+  # Code review F-061: every task has an explicit ceiling. These four kept the providers' default
+  # (16,000, `tia.llm.core.DEFAULT_MAX_TOKENS`) until now; written out at that value so the
+  # budget checks judge the call that is really made. Lower them from live usage.
+  cluster_assessment: 16000
+  report_writing: 16000
+  report_extraction: 16000
+  result_triage: 16000
+  generic: 1024
+
+# Task -> ordered fallback chain of provider/model (used by the router, T1.05).
+# Spec §5.2: Sonnet-class for planning/assessment, Haiku-class for extraction/triage.
+# Reasoning effort per task and model (Mistral `reasoning_effort`, docs
+# https://docs.mistral.ai/capabilities/reasoning, checked 2026-11-12: Mistral Large 4 takes
+# low / medium / high and refuses `none`). Analyst 2026-11-12: planner runs were slow (45 s to
+# 3 min per wave, 3.3-5.4k output tokens of which ~0.6k is the plan itself), so the agent's
+# planning tasks reason at `low`. Tasks not listed keep the model's default.
+reasoning_effort:
+  pivot_planning: {mistral/mistral-large-4-0: low}
+  pivot_agent: {mistral/mistral-large-4-0: low}
+  hunt_agent: {mistral/mistral-large-4-0: low}
+  # HR-17 2026-11-16 (analyst point (ii)): `medium` keeps more judgment than the planner's `low`.
+  # One draft of a 69-item evidence pack: 6.1k in, 6.5k out, $0.018, 233 s.
+  cluster_assessment: {mistral/mistral-large-4-0: medium}
+
+# Wall-clock limit of one call per task, in seconds (default 300, `LLMRouter.call_timeout_s`).
+# HR-17 2026-11-16: Mistral Large 4 wrote ~12-28 tokens/s that day, so an assessment (6-7k
+# output tokens) failed at 300 s three times, whatever the effort. A run is a background job.
+call_timeout_s:
+  cluster_assessment: 900
+
+# The analyst has no Anthropic API credit yet (2026-10-30), so Mistral is the working fallback.
+tasks:
+  pivot_planning: [anthropic/claude-sonnet-5-5, mistral/mistral-large-4-0]
+  # T2.17.c: once the agent reads analyst-notes the egress policy leaves Mistral only.
+  pivot_agent: [anthropic/claude-sonnet-5-5, mistral/mistral-large-4-0]
+  hunt_agent: [anthropic/claude-sonnet-5-5, mistral/mistral-large-4-0]
+  agent_supervisor: [anthropic/claude-haiku-5-5, mistral/mistral-small-2603]
+  run_memory: [anthropic/claude-sonnet-5-5, mistral/mistral-large-4-0]
+  cluster_assessment: [anthropic/claude-sonnet-5-5, mistral/mistral-large-4-0]
+  report_writing: [anthropic/claude-sonnet-5-5, mistral/mistral-large-4-0]
+  report_extraction: [anthropic/claude-haiku-5-5, mistral/mistral-small-2603]
+  result_triage: [anthropic/claude-haiku-5-5, mistral/mistral-small-2603]
+  generic: [anthropic/claude-haiku-5-5, mistral/mistral-small-2603]
+  # T2.18 token classifier (ADR-0006, analyst decision 2026-11-05): Mistral Small first (EU,
+  # already integrated, negligible cost), Haiku as fallback. Values are public_osint.
+  token_screen: [mistral/mistral-small-2603, anthropic/claude-haiku-5-5]
+  # T1.32.c (ADR-0008): file paths only, public_osint; quarantined (no tools, index answer).
+  code_file_triage: [mistral/mistral-small-2603, anthropic/claude-haiku-5-5]
+  # T2.28: the repository's own description, topics, README head and top paths, public_osint;
+  # quarantined (no tools, enum answer). A larger model first: this answer can stop an analysis.
+  code_repo_qualification: [mistral/mistral-large-4-0, mistral/mistral-small-2603, anthropic/claude-haiku-5-5]
+  # T1.32.d (ADR-0008): public repository code, public_osint; quarantined (no tools, typed traits
+  # checked verbatim by code). Small models first: the code checks every value anyway.
+  code_trait_extraction: [mistral/mistral-small-2603, anthropic/claude-haiku-5-5]
+  # T2.11.b: the analyst's notes may go to Mistral only (egress class analyst_methodology,
+  # analyst decision 2026-11-04), so the chain has no Anthropic entry.
+  skill_distill: [mistral/mistral-large-4-0]

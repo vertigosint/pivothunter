@@ -1,0 +1,65 @@
+# Censys Platform API v3 (tia/gateway/sources/censys). Every action costs 1 credit (no free
+# count endpoint): lookups and searches alike, capped by `censys_monthly_credit_budget`
+# (Censys Free = 100 credits/month, docs 2026-11-01). A free PAT can only look up assets;
+# search answers 403 without an organization ID (verified live 2026-11-01) and the pivot is
+# skipped as retryable. Search transforms send one query whose response carries `total_hits`
+# plus the first page; above `fanout_threshold` the hits are aggregated, not expanded.
+# Planner policy (analyst 2026-11-15, replacing the 2026-11-04 approval rule): the three lookups
+# are `auto` (1 credit each, within the monthly budget); the two searches are `never` because a
+# free PAT gets 403 on search (re-checked live 2026-11-15). With an organization (paid) plan, set
+# the searches back to `approval`. The analyst can still run every one of them by hand.
+transforms:
+  - id: censys.ip_host
+    input: ipv4
+    output: [ipv4, asn, netblock, domain, x509_certificate, http_body_hash, cert_cn, cert_org]
+    source: censys
+    cost: {api_credits: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 25  # a host lookup lists one host's services, not a fan-out
+    opsec: passive
+    planner: auto  # analyst 2026-11-15: a lookup, 1 credit, no approval
+    description: Services, certificates, passive-DNS names and HTTP body hashes Censys saw on this IPv4 address (1 credit).
+  - id: censys.ipv6_host
+    input: ipv6
+    output: [ipv6, asn, netblock, domain, x509_certificate, http_body_hash, cert_cn, cert_org]
+    source: censys
+    cost: {api_credits: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 25
+    opsec: passive
+    planner: auto  # analyst 2026-11-15: a lookup, 1 credit, no approval
+    description: Services, certificates, passive-DNS names and HTTP body hashes Censys saw on this IPv6 address (1 credit).
+  - id: censys.cert_lookup
+    input: x509_certificate
+    output: [x509_certificate, domain, email, ipv4, ipv6, cert_cn, cert_org]
+    source: censys
+    value_from: attributes.sha256
+    cost: {api_credits: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 100  # SAN lists can be long; above this they aggregate
+    opsec: passive
+    planner: auto  # analyst 2026-11-15: a lookup, 1 credit, no approval
+    description: The certificate's SANs (domains, e-mails, IPs), serial, validity and issuer as Censys parsed it (1 credit; needs the SHA-256, see crtsh.cert_fingerprint).
+  - id: censys.cert_sha256_to_hosts
+    input: x509_certificate
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, http_body_hash, cert_cn, cert_org]
+    source: censys
+    filter: host.services.cert.fingerprint_sha256
+    value_from: attributes.sha256
+    cost: {api_credits: 1}
+    pivot_strength_prior: high
+    fanout_threshold: 50
+    opsec: passive
+    planner: never  # search: 403 for a free PAT (re-checked 2026-11-15); approval with a paid plan
+    description: Hosts currently presenting this exact certificate (Censys indexes certs by SHA-256, no SHA-1 needed). Needs an organization (paid) plan - a free PAT gets 403 on search (verified 2026-11-01).
+  - id: censys.domain_to_hosts
+    input: domain
+    output: [ipv4, ipv6, asn, netblock, domain, x509_certificate, http_body_hash, cert_cn, cert_org]
+    source: censys
+    filter: host.dns.names
+    cost: {api_credits: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 100
+    opsec: passive
+    planner: never  # search: 403 for a free PAT (re-checked 2026-11-15); approval with a paid plan
+    description: Hosts whose passive-DNS names include this domain (Censys `host.dns.names`). Needs an organization (paid) plan - a free PAT gets 403 on search (verified 2026-11-01).

@@ -1,0 +1,327 @@
+{
+ "data": {
+  "ip": "8.8.8.8",
+  "geo": {
+   "city_name": null,
+   "country_name": "United States",
+   "country_iso_code": "US",
+   "continent_code": "NA",
+   "accuracy_radius": 1000,
+   "location": [
+    -97.822,
+    37.751
+   ]
+  },
+  "asn": {
+   "number": 15169,
+   "org": "Google LLC",
+   "netblock": "8.8.8.0/24"
+  },
+  "fqdns": [
+   "0.0.d.5.9.6.0.7.4.0.1.0.0.2.ip6.arpa",
+   "0.avantis.top",
+   "0.d.5.9.6.0.7.4.0.1.0.0.2.ip6.arpa",
+   "0.magas.services",
+   "0.veridocs.top"
+  ],
+  "rdns": [
+   "dns.google"
+  ],
+  "is_anycast": true,
+  "tags": [],
+  "cves": [],
+  "services": [
+   {
+    "transport": "tcp",
+    "ports": [
+     443
+    ],
+    "last_scanned_port": 443,
+    "protocol": "http",
+    "scanned_at": "2026-11-20T17:45:22Z",
+    "discovered_at": null,
+    "is_match": false,
+    "banner": "HTTP/1.1 200 OK\r\nContent-Security-Policy: object-src 'none';base-uri 'self';script-src 'nonce-pFUatxcWNr8lK9aBejcbEw' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report",
+    "banner_hex": "485454502f312e3120323030204f4b0d0a436f6e74656e742d53656375726974792d506f6c6963793a206f626a6563742d73726320276e6f6e65273b626173652d757269202773656c66273b7363726970742d73726320276e6f6e63652d704655617478",
+    "banner_sha1": "d904645c2eb1edaa4e2744e820fde9cc5fdc071a",
+    "banner_sha256": "bccbf8338dbcad69ac89a536e86c398317bbf8f02ef083ac87501f36bc95cf68",
+    "banner_mmh3": -1559598055,
+    "ssh": null,
+    "tcp": {
+     "window_size": null,
+     "mptcp": false
+    },
+    "tls": {
+     "is_self_signed": false,
+     "is_trusted": true,
+     "valid_from": "2026-11-03T08:29:33Z",
+     "expires_at": "2027-01-26T08:29:32Z",
+     "validity_seconds": 7257599,
+     "supported_versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "fingerprint_sha256": "eae0983719c088effaf76aeb59a9a5ec8c947f2f7024681576d5414fea79142f",
+     "fingerprint_sha1": "97bc39c77fd8149006acee7b81a7423ac41507bf",
+     "jarm": "29d3fd00029d29d00042d43d00041da8040ca1d7d1b3e955a3535eb361ef06",
+     "ja3s": "redacted",
+     "ja4s": "redacted",
+     "ja4x": "redacted",
+     "ja4scan_tls": "redacted",
+     "serial_number": "247997551634336095500192026829065483960",
+     "issuer": {
+      "common_name": [
+       "WR2"
+      ],
+      "country": [
+       "US"
+      ],
+      "organization": [
+       "Google Trust Services"
+      ],
+      "organizational_unit": [],
+      "province": [],
+      "locality": [],
+      "email_address": []
+     },
+     "subject": {
+      "common_name": [
+       "dns.google"
+      ],
+      "country": [],
+      "organization": [],
+      "organizational_unit": [],
+      "province": [],
+      "locality": [],
+      "email_address": []
+     },
+     "extensions": {
+      "subject_alt_name": {
+       "dns": [
+        "dns.google",
+        "dns.google.com",
+        "*.dns.google.com",
+        "8888.google",
+        "dns64.dns.google"
+       ],
+       "ipv4": [
+        "8.8.4.4",
+        "8.8.8.8",
+        "8.8.8.53"
+       ],
+       "ipv6": [
+        "2001:4860:4860::64",
+        "2001:4860:4860::6464",
+        "2001:4860:4860::8844",
+        "2001:4860:4860::8888"
+       ],
+       "email": null,
+       "uri": null,
+       "directory": null,
+       "other_names": null
+      },
+      "issuer_alt_name": {
+       "dns": null,
+       "ipv4": null,
+       "ipv6": null,
+       "email": null,
+       "uri": null,
+       "directory": null,
+       "other_names": null
+      }
+     },
+     "is_valid": true
+    },
+    "fingerprints": {
+     "os": null,
+     "service": null,
+     "technologies": [],
+     "tags": []
+    },
+    "http": {
+     "title": "Google Public DNS",
+     "status_code": 200,
+     "headers": null,
+     "headers_sha256": "bccbf8338dbcad69ac89a536e86c398317bbf8f02ef083ac87501f36bc95cf68",
+     "body": "<!DOCTYPE html>\n<html lang=\"en\"> <head> <title>Google Public DNS</title>  <meta charset=\"UTF-8\"> <link href=\"/static/93dd5954/favicon.png\" rel=\"shortcut icon\" type=\"image/png\"> <link href=\"/static/e6e",
+     "body_mmh3": 1406636476,
+     "body_sha1": "172e399376b71c0b5ed45f07b4e98bd3c0213366",
+     "body_sha256": "94c932405e115399980d03a09941e12943cbe2b124e702f012f82bbd5c8b528f",
+     "css_mmh3": [],
+     "js_mmh3": [],
+     "files": [
+      {
+       "path": "/static/93dd5954/favicon.png",
+       "category": "favicon",
+       "sha256": "6eb6de385e2bde8472be2d52eee4e155e0d63b5ca9fbbd9c73410687a589eddf",
+       "sha1": "93dd5954bcdc8990bcb0bded60713b10702ee497",
+       "mmh3": 56641965
+      }
+     ]
+    },
+    "cves": []
+   },
+   {
+    "transport": "udp",
+    "ports": [
+     53
+    ],
+    "last_scanned_port": 53,
+    "protocol": "dns",
+    "scanned_at": "2026-11-20T18:47:32Z",
+    "discovered_at": null,
+    "is_match": false,
+    "banner": "00068182000100000000000008686f73746e616d650462696e6400001000030006818200010000000000000776657273696f6e0462696e640000100003",
+    "banner_hex": "30303036383138323030303130303030303030303030303030383638366637333734366536313664363530343632363936653634303030303130303030333030303638313832303030313030303030303030303030303037373636353732373336393666",
+    "banner_sha1": "51eaf07e21e9e3cc961ef8a5dca0ec2ea1a66049",
+    "banner_sha256": "0c723b7e9857f20f349b0b87567cf3b95b9a0e59cba2820f0c3f95b47acff1c8",
+    "banner_mmh3": 20076585,
+    "ssh": null,
+    "tcp": null,
+    "tls": null,
+    "fingerprints": {
+     "os": null,
+     "service": null,
+     "technologies": [],
+     "tags": []
+    },
+    "http": null,
+    "cves": []
+   },
+   {
+    "transport": "tcp",
+    "ports": [
+     853
+    ],
+    "last_scanned_port": 853,
+    "protocol": "unknown",
+    "scanned_at": "2026-11-20T05:30:12Z",
+    "discovered_at": null,
+    "is_match": false,
+    "banner": null,
+    "banner_hex": null,
+    "banner_sha1": null,
+    "banner_sha256": null,
+    "banner_mmh3": null,
+    "ssh": null,
+    "tcp": null,
+    "tls": {
+     "is_self_signed": false,
+     "is_trusted": true,
+     "valid_from": "2026-11-03T08:29:33Z",
+     "expires_at": "2027-01-26T08:29:32Z",
+     "validity_seconds": 7257599,
+     "supported_versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "fingerprint_sha256": "eae0983719c088effaf76aeb59a9a5ec8c947f2f7024681576d5414fea79142f",
+     "fingerprint_sha1": "97bc39c77fd8149006acee7b81a7423ac41507bf",
+     "jarm": null,
+     "ja3s": "redacted",
+     "ja4s": "redacted",
+     "ja4x": "redacted",
+     "ja4scan_tls": null,
+     "serial_number": "247997551634336095500192026829065483960",
+     "issuer": {
+      "common_name": [
+       "WR2"
+      ],
+      "country": [
+       "US"
+      ],
+      "organization": [
+       "Google Trust Services"
+      ],
+      "organizational_unit": [],
+      "province": [],
+      "locality": [],
+      "email_address": []
+     },
+     "subject": {
+      "common_name": [
+       "dns.google"
+      ],
+      "country": [],
+      "organization": [],
+      "organizational_unit": [],
+      "province": [],
+      "locality": [],
+      "email_address": []
+     },
+     "extensions": {
+      "subject_alt_name": {
+       "dns": [
+        "dns.google",
+        "dns.google.com",
+        "*.dns.google.com",
+        "8888.google",
+        "dns64.dns.google"
+       ],
+       "ipv4": [
+        "8.8.4.4",
+        "8.8.8.8",
+        "8.8.8.53"
+       ],
+       "ipv6": [
+        "2001:4860:4860::64",
+        "2001:4860:4860::6464",
+        "2001:4860:4860::8844",
+        "2001:4860:4860::8888"
+       ],
+       "email": null,
+       "uri": null,
+       "directory": null,
+       "other_names": null
+      },
+      "issuer_alt_name": {
+       "dns": null,
+       "ipv4": null,
+       "ipv6": null,
+       "email": null,
+       "uri": null,
+       "directory": null,
+       "other_names": null
+      }
+     },
+     "is_valid": true
+    },
+    "fingerprints": {
+     "os": null,
+     "service": null,
+     "technologies": [],
+     "tags": []
+    },
+    "http": null,
+    "cves": []
+   },
+   {
+    "transport": "tcp",
+    "ports": [
+     53
+    ],
+    "last_scanned_port": 53,
+    "protocol": "dns",
+    "scanned_at": "2026-11-20T13:40:53Z",
+    "discovered_at": null,
+    "is_match": false,
+    "banner": "001f00068182000100000000000008686f73746e616d650462696e640000100003001e0006818200010000000000000776657273696f6e0462696e640000100003",
+    "banner_hex": "30303166303030363831383230303031303030303030303030303030303836383666373337343665363136643635303436323639366536343030303031303030303330303165303030363831383230303031303030303030303030303030303737363635",
+    "banner_sha1": "1979e670a13e1a9fd030d17ba89f6676fa283e91",
+    "banner_sha256": "5e8779de44f9026e29b5e27e2e002457c82724f112131828c86bc609d730dbb5",
+    "banner_mmh3": -1602515075,
+    "ssh": null,
+    "tcp": null,
+    "tls": null,
+    "fingerprints": {
+     "os": null,
+     "service": null,
+     "technologies": [],
+     "tags": []
+    },
+    "http": null,
+    "cves": []
+   }
+  ]
+ }
+}

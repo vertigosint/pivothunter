@@ -1,0 +1,87 @@
+# VirusTotal API v3, read-only (tia/gateway/sources/virustotal). Each transform is one request
+# against the key's quota (public API: 4/min, 500/day): `quota_requests`, not paid credits.
+transforms:
+  - id: virustotal.domain_report
+    input: domain
+    output: [ipv4, ipv6, domain, nameserver, registrar, x509_certificate, jarm]
+    source: virustotal
+    params: {call: domain_report}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 30
+    opsec: passive
+    description: VirusTotal verdicts, categories and creation date, plus the last DNS records, registrar, HTTPS certificate and JARM it saw.
+  - id: virustotal.domain_resolutions
+    input: domain
+    output: [ipv4, ipv6]
+    source: virustotal
+    params: {call: domain_resolutions}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 40
+    opsec: passive
+    description: Passive DNS history - IPs the domain resolved to, with the last date seen (latest 40).
+  - id: virustotal.ip_report
+    input: ipv4
+    output: [asn, netblock, x509_certificate, jarm]
+    source: virustotal
+    params: {call: ip_report}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: low
+    fanout_threshold: 10
+    opsec: passive
+    description: VirusTotal verdicts, AS and network, plus the last HTTPS certificate and JARM it saw on the IP.
+  - id: virustotal.ip_resolutions
+    input: ipv4
+    output: [domain]
+    source: virustotal
+    params: {call: ip_resolutions}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: high
+    fanout_threshold: 40
+    opsec: passive
+    description: Passive DNS history - domains seen on the IP, with the last date (latest 40). Shared hosting fans out.
+  - id: virustotal.file_report
+    input: file_hash
+    output: [file_hash]
+    source: virustotal
+    params: {call: file_report}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: low
+    fanout_threshold: 1
+    opsec: passive
+    description: VirusTotal verdicts, threat label, names, type and first submission of the file (never uploads).
+  # ADR-0015 (T2.02, analyst 2026-11-28): hash pivots. Each is the report plus the public
+  # relationships' first 20 descriptors, in one request (`?relationships=`), checked live on
+  # WannaCry 2026-11-28. Sandbox traffic (loopback, private addresses, `*.in-addr.arpa`) is
+  # counted, never kept. Manual only like every VirusTotal transform (1 request a day).
+  - id: virustotal.file_relationships
+    input: file_hash
+    output: [file_hash, domain, ipv4, ipv6, url]
+    source: virustotal
+    params: {call: file_relationships}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 20
+    opsec: passive
+    description: The file's verdicts plus what it contacted in VirusTotal's sandboxes (domains, IPs, URLs), the files that executed it, and the files it dropped or bundles (first 20 of each, never uploads).
+  - id: virustotal.domain_files
+    input: domain
+    output: [ipv4, ipv6, domain, nameserver, registrar, x509_certificate, jarm, file_hash]
+    source: virustotal
+    params: {call: domain_files}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 20
+    opsec: passive
+    description: The domain's report plus the files that communicate with it or name it in their content (first 20 of each).
+  - id: virustotal.ip_files
+    input: ipv4
+    output: [asn, netblock, x509_certificate, jarm, file_hash]
+    source: virustotal
+    params: {call: ip_files}
+    cost: {api_credits: 0, quota_requests: 1}
+    pivot_strength_prior: medium
+    fanout_threshold: 20
+    opsec: passive
+    description: The IP's report plus the files that communicate with it or name it in their content (first 20 of each).

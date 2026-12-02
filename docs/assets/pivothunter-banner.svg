@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">PivotHunter</title>
+  <desc id="desc">Agentic adversary-infrastructure hunting, from IOCs to Athar rules.</desc>
+  <rect x="0.5" y="0.5" width="959" height="239" rx="16" fill="#0c0f11" stroke="#262d33"/>
+  <g transform="translate(52 52) scale(2.125)">
+    <circle cx="27" cy="27" r="15" fill="none" stroke="#e6cf4a" stroke-width="6"/>
+    <g fill="#e6cf4a" fill-opacity="0.55">
+      <circle cx="20" cy="20" r="2.6"/>
+      <circle cx="26" cy="26" r="2.6"/>
+      <circle cx="32" cy="32" r="2.6"/>
+    </g>
+    <path d="M38 38 L48 48" stroke="#e6cf4a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="52" cy="52" r="6.5" fill="#e6cf4a"/>
+  </g>
+  <text x="230" y="112" font-family="Barlow, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="600" letter-spacing="1"><tspan fill="#dce2e5">Pivot</tspan><tspan fill="#e6cf4a">Hunter</tspan></text>
+  <text x="234" y="150" fill="#8d989f" font-family="Barlow, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22">Agentic adversary-infrastructure hunting, from IOCs to Athar rules</text>
+  <g font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#dce2e5">
+    <rect x="234" y="170" width="120" height="26" rx="3" fill="#181d22" stroke="#36404a"/>
+    <text x="246" y="188">pivot agent</text>
+    <rect x="364" y="170" width="120" height="26" rx="3" fill="#181d22" stroke="#36404a"/>
+    <text x="376" y="188">Athar rules</text>
+    <rect x="494" y="170" width="212" height="26" rx="3" fill="#181d22" stroke="#36404a"/>
+    <text x="506" y="188">framework code → rules</text>
+    <rect x="716" y="170" width="80" height="26" rx="3" fill="#181d22" stroke="#36404a"/>
+    <text x="728" y="188">trends</text>
+  </g>
+</svg>

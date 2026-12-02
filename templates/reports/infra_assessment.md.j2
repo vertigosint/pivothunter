@@ -1,0 +1,198 @@
+{#- Default infrastructure assessment (HR-15, ANALYST TUNING). Variables: README.md.
+    Every value that comes from a source or from the LLM goes through `md`, `defang` or `prose`. -#}
+**TLP:{{ case.tlp | md }}**
+
+# Infrastructure assessment: {{ case.title | md }}
+
+Generated {{ generated_at | md }} by {{ tool.name | md }} {{ tool.version | md }}.
+{% if case.tags %}Tags: {% for tag in case.tags %}{{ tag | md }}{% if not loop.last %}, {% endif %}{% endfor %}.
+{% endif %}
+
+{% if verdict %}
+## Hunt outcome: {{ verdict.headline | md }}
+
+{{ verdict.explanation | md }}
+{% if verdict.caveat %}
+
+**Caveat:** {{ verdict.caveat | md }}
+{% endif %}
+
+*Computed by rules from what the sources returned (indicative signals, ADR-0007): {{ verdict.lookups }} lookup(s) on {{ verdict.seeds_total }} seed(s){% if verdict.seeds_unchecked %}, {{ verdict.seeds_unchecked }} seed(s) not checked yet{% endif %}.*
+
+{% if not clusters %}
+{#- Per seed only when no cluster formed: then the outcome is the finding. With clusters, their
+    tables name the seeds that matter (a page URL is never listed, HR-17 review 2026-11-28). -#}
+| Seed | Found | Linked to | Lookups |
+|---|---|---|---|
+{% for s in verdict.seeds %}
+| {{ s.value | defang }}{% if s.host %} (host {{ s.host | defang }}){% endif %} | {% if s.blocked %}on a blocking warning list{% else %}{{ s.footprint_label | md }}{% endif %} | {% for t, n in s.linked.items() %}{{ n }} {{ t | md }}{% if not loop.last %}, {% endif %}{% else %}nothing{% endfor %} | {{ s.lookups }} |
+{% endfor %}
+{% endif %}
+
+{% endif %}
+## 1. Summary
+
+{% set assessed = clusters | selectattr("assessment") | list %}
+{% if assessed %}
+{% for c in assessed %}
+- **{{ c.id }}** ({{ c.size }} entities): {{ c.assessment.summary | prose }}
+{% endfor %}
+{% elif clusters %}
+No cluster has an accepted assessment yet. The clusters below carry their computed confidence only.
+{% elif verdict %}
+No cluster: {{ verdict.headline | md }}.
+{% else %}
+No cluster yet.
+{% endif %}
+
+Scope: {{ seeds | length }} seed indicator(s), {{ stats.entities }} entities and {{ stats.relationships }} links in the graph, {{ stats.clusters }} cluster(s) of strong, time-coherent links.
+{% if file_urls %}
+
+**URLs serving a file** (found by the pivots, in a cluster or not; a file a payload can be delivered as):
+
+{% for u in file_urls %}
+- {{ u.value | defang }} (`.{{ u.extension | md }}`){% if u.seed %}, seed{% endif %}
+
+{% endfor %}
+{% endif %}
+
+## 2. Clusters
+
+{% for c in clusters %}
+### {{ c.id }}: {% if c.assessment and c.assessment.confidence_llm %}{{ c.assessment.confidence_llm | capitalize }} confidence (assessment); computed signals {{ c.confidence | capitalize }} (indicative){% else %}{{ c.confidence | capitalize }} confidence (computed signals, indicative){% endif %}
+
+{{ c.size }} entities ({% for type, count in c.types.items() %}{{ count }} {{ type | md }}{% if not loop.last %}, {% endif %}{% endfor %}); {{ c.metrics.strong_links }} strong link(s), {{ c.metrics.pivot_families }} pivot type(s), {{ c.metrics.source_groups }} independent source(s).
+{% if c.seeds %}Seeds: {% for s in c.seeds %}{{ s.value | defang }}{% if not loop.last %}, {% endif %}{% endfor %}.
+{% endif %}
+
+{% if c.assessment %}
+{{ c.assessment.narrative | prose }}
+
+{% if c.assessment.decisive %}
+**What ties the cluster** (assessment):
+{% for j in c.assessment.decisive %}
+- {{ j.why | prose }}
+{% endfor %}
+
+{% endif %}
+{% if c.assessment.generic %}
+**Shared but generic** (counted by the computed signals, not evidence of one operator):
+{% for j in c.assessment.generic %}
+- {{ j.why | prose }}
+{% endfor %}
+
+{% endif %}
+{% if c.assessment.alternative %}
+**Alternative explanation** (the best reading that is not one operator, argued by the assessment): {{ c.assessment.alternative.explanation | prose }}
+
+What would rule it out: {{ c.assessment.alternative.rule_out | prose }}
+
+{% endif %}
+{% else %}
+*Not assessed yet.*{% if c.has_outdated_assessment %} An earlier assessment exists for a previous version of this cluster; its members have changed since.{% endif %}
+
+
+{% endif %}
+| Type | Value | Seed |
+|---|---|---|
+{% for m in c.members[:30] %}
+| {{ m.type | md }} | {{ m.value | defang }} | {{ "yes" if m.seed else "" }} |
+{% endfor %}
+{% if c.size > 30 %}
+| … | {{ c.size - 30 }} more (see the graph) | |
+{% endif %}
+
+{% else %}
+No cluster yet: no group of entities is joined by strong, time-coherent links.
+
+{% endfor %}
+## 3. Key pivots
+
+{% if key_links %}
+The strongest links in the graph by computed strength (indicative signals, blind to what a trait means; the assessment above says which ones tie a cluster):
+
+| From | Link | To | Strength | Credibility | Source |
+|---|---|---|---|---|---|
+{% for l in key_links %}
+| {{ l.src.value | defang }} | {{ l.type | md }} | {{ l.dst.value | defang }} | {{ "%.2f" | format(l.strength) }} | {{ l.credibility }} | {% for s in l.sources %}{{ s | md }}{% if not loop.last %}, {% endif %}{% endfor %} ({{ l.reliability | md }}) |
+{% endfor %}
+{% else %}
+No strong link yet.
+{% endif %}
+
+## 4. Confidence and source reliability
+
+{% for c in assessed %}
+- **{{ c.id }}**: assessment **{{ (c.assessment.confidence_llm or c.assessment.confidence_computed) | capitalize }}**; computed signals **{{ c.assessment.confidence_computed | capitalize }}**{% if c.assessment.confidence_llm and c.assessment.confidence_llm != c.assessment.confidence_computed %} (the assessment differs from the computed signals){% endif %}. {{ c.assessment.justification | prose }}
+{% endfor %}
+
+Computed signals come from rules (`config/scoring.yaml`) and are indicative. The assessment states its own level from the collected facts and cites its evidence; when the two differ, both are shown (ADR-0007).
+
+| Source | Reliability (Admiralty) | Links observed | Configured |
+|---|---|---|---|
+{% for s in sources %}
+| {{ s.name | md }} | {{ s.reliability | md }} | {{ s.links }} | {{ "yes" if s.configured else "no" }} |
+{% endfor %}
+
+## 5. Gaps and caveats
+
+{% for c in assessed %}
+{% for gap in c.assessment.gaps %}
+- {{ c.id }}: {{ gap | prose }}
+{% endfor %}
+{% endfor %}
+{% if unconfigured_sources %}
+- Sources not configured for this case: {% for s in unconfigured_sources %}{{ s | md }}{% if not loop.last %}, {% endif %}{% endfor %}.
+{% endif %}
+- Passive collection only: results reflect what the sources indexed, not the current state of the hosts.
+
+## 6. Recommended next steps
+
+{% for c in assessed %}
+{% for step in c.assessment.next_steps %}
+- {{ c.id }}: {{ step | prose }}
+{% endfor %}
+{% else %}
+{% if clusters %}
+- Run an assessment of the clusters (graph view, Clusters panel).
+{% elif verdict %}
+- {{ verdict.next_step | md }}
+{% else %}
+- Pivot from the seeds (graph view): no cluster has formed yet.
+{% endif %}
+{% endfor %}
+{% if open_leads and open_leads.total %}
+
+**Open leads ({{ open_leads.total }}).** Pivots nobody ran yet, counted by rules from the graph (a list of what is left, not a judgment of its worth):
+
+| Lead | On | Pivot | Who can run it | Detail |
+|---|---|---|---|---|
+{% for l in open_leads.leads %}
+| {{ l.kind_label | md }} | {{ l.entity_type | md }} {{ l.value | defang }} | {{ l.transform_id | md }} | {{ l.class_label | md }} | {% if l.shodan_hosts is not none %}on {{ l.shodan_hosts }} host(s) at Shodan, {{ l.case_hosts or 0 }} in the case{% else %}-{% endif %}{% if l.declined %}; the agent declined it: {{ l.declined | defang }}{% endif %} |
+{% endfor %}
+{% if open_leads.truncated %}
+
+{{ open_leads.truncated }} more open lead(s) are not listed.
+{% endif %}
+{% endif %}
+
+{% if assessed %}
+## Appendix: evidence
+
+Citations `[E:n]` are numbered per cluster assessment.
+
+{% for c in assessed %}
+### {{ c.id }}
+
+Written {{ c.assessment.written_at | md }} by {% for m in c.assessment.models %}{{ m | md }}{% if not loop.last %}, {% endif %}{% endfor %} ({{ c.assessment.prompt | md }}).
+{% for w in c.assessment.warnings %}
+- Validator warning: {{ w | md }}
+{% endfor %}
+
+{% for e in c.assessment.evidence %}
+- **[{{ e.id }}]** {{ e.line | defang }}
+{% endfor %}
+
+{% endfor %}
+{% endif %}
+**TLP:{{ case.tlp | md }}**

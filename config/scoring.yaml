@@ -1,0 +1,144 @@
+# Scoring, clustering and confidence rules (ANALYST TUNING, HR-14), spec §6.5.
+# Everything here is deterministic: the LLM never sets a strength, a cluster or a confidence
+# level. `backend/tia/scoring/` reads this file; `tests/test_scoring.py` pins the behaviour.
+
+# --- Link strength (0-1) = prior × relationship cap × fan-out × noise × temporal × corroboration
+link_strength:
+  # Value of the producing transform's `pivot_strength_prior` (max across transforms).
+  prior: {low: 0.45, medium: 0.7, high: 0.9}
+  # Ceiling per relationship type: shared generic infrastructure says little about who runs a
+  # host, whatever transform produced the edge. Types not listed are capped at 1.0.
+  relationship_cap:
+    hosted_in_asn: 0.15
+    in_netblock: 0.25
+    registered_with: 0.15
+    uses_nameserver: 0.35
+    member_of_cluster: 0.1
+    shares_jarm: 0.3
+    shares_ja4x: 0.4
+    shares_html_title: 0.4
+    related_in_opencti: 0.5
+    # T2.18.b (ADR-0006, ANALYST TUNING, HR-14): tokens chosen by the server. A shared CN or O is
+    # often a hoster template or a tool default, so weak until a second family agrees (reflex 15);
+    # a shared non-HTTP banner hash is stronger (exact bytes of an SSH/FTP greeting).
+    shares_cert_cn: 0.3
+    shares_cert_org: 0.2
+    # ADR-0008 (ANALYST TUNING, HR-14): an OU is a token chosen by the server like a CN (mkcert's
+    # `user@machine` is specific, a department name is not: the free count tells them apart).
+    shares_cert_ou: 0.3
+    # ADR-0008: the owner of a domain controls its subdomains, but a link derived from the names
+    # alone stays below a link a source observed (provider zones and rDNS are never linked).
+    subdomain_of: 0.7
+    shares_http_header: 0.3
+    shares_banner_hash: 0.6
+    # ADR-0015 (ANALYST TUNING, HR-14): a binary names update servers, CRL URLs and libraries'
+    # domains (`references`); a dropped / parent / bundled file is closer but still one sample.
+    references: 0.5
+    file_related: 0.6
+  # Fan-out: n = links of the same type on the busier endpoint (or the source's total count when
+  # the result was aggregated), compared with the producing transform's `fanout_threshold`.
+  fanout:
+    free_ratio: 0.2      # n <= 20 % of the threshold: no penalty
+    at_threshold: 0.4    # factor when n reaches the threshold (linear in between)
+    beyond: 0.25         # factor above the threshold
+    default_threshold: 50
+  # Endpoint tagged as noise (config/noise): lowest factor among its tags.
+  noise:
+    cdn: 0.2
+    cloud: 0.8
+    parking: 0.3
+    sinkhole: 0.1
+    default_cert: 0.2
+    default_content: 0.2
+    shared_parent: 0.3
+    public_ca: 0.05   # T2.18.b: a public CA's name links unrelated hosts
+    shared_hostname: 0.05  # HR-17 2026-11-11: a hoster's reverse DNS links its customers
+    prevalent: 0.05   # a pivot token tagged noise:prevalent (config/noise/policy.yaml)
+    # T1.46: a value on a blocking MISP warning list (public resolver, CRL host…). Ignored once
+    # the analyst lifts the block on that entity (ADR-0014).
+    warninglist: 0.05
+  # HR-14, analyst 2026-11-16 (HR-17 TraderTraitor): a trait the source counted on more hosts
+  # than `count_above` (Shodan's free count, stored as `shodan_count.total` by the census or a
+  # pivot) is weak like noise. Without it, a header hash on 5.2M hosts and a body hash on 306k
+  # tied the cluster while the mkcert issuer CN did not. Same threshold as
+  # config/noise/policy.yaml `prevalence.count_above` (a test keeps them equal).
+  prevalence:
+    count_above: 1000
+    factor: 0.05
+  # Temporal overlap: gap between this link's first/last-seen window and the closest window of
+  # the other dated links on its endpoints. Undated links (the source gave no dates) stay at 1.0.
+  temporal:
+    slack_days: 30       # gap tolerated without penalty
+    decay_days: 365      # linear decay after the slack ...
+    floor: 0.3           # ... down to this factor
+  # Corroboration by independent source groups (config/sources.yaml).
+  corroboration:
+    single_group: 0.9
+    multi_group: 1.0
+  bands:
+    strong: 0.6
+    medium: 0.35         # below: weak
+    # Code review F-019 (analyst 2026-11-22, option A): a link is strong only when two
+    # independent source groups saw it, or its transform's prior is high. One source and a
+    # medium prior (0.7 x 0.9 = 0.63) used to pass 0.6 alone.
+    strong_min_source_groups: 2
+    strong_without_corroboration: high
+
+# --- Information credibility (Admiralty 1-6), per link -------------------------------------
+# 1 confirmed: >= 2 independent groups, one of them rated B or better
+# 2 probably true: >= 2 independent groups, or a single source rated B or better
+# 3 possibly true: a single source rated C or D
+# 4 doubtful: a single source rated E
+# 6 cannot be judged: only sources rated F
+# A link last seen more than `stale_days` ago drops one level (never below 4).
+# 5 (improbable: contradicted by other information) is not produced in v1: TIA does not yet
+# detect contradictions.
+credibility:
+  stale_days: 730
+
+# --- Clustering ---------------------------------------------------------------------------
+# Connected components over strong links whose temporal factor >= `min_temporal_factor`
+# (temporal coherence). Aggregated `cluster` nodes never join a cluster.
+clustering:
+  min_temporal_factor: 0.7
+  min_size: 2
+  # Links found only by these name searches are scored and shown, but never form a cluster: the
+  # crt.sh certificates of one domain made a Low "star" around it (analyst batch #15, 2026-11-10).
+  # A certificate found again by an exact pivot (fingerprint, CN token) still clusters.
+  unclustered_transforms: [crtsh.domain_to_certs, crtsh.subdomains_via_certs]
+
+# --- Analytic confidence (Low / Moderate / High), per cluster -------------------------------
+# Levels are evaluated from high down, whatever their order here (F-019); the first whose `all` conditions hold and (when present) at
+# least one `any` condition holds wins. `low` is the floor. Metrics:
+#   strong_links, medium_links      links inside the cluster per band
+#   pivot_families                  distinct pivot families among strong links (see below)
+#   source_groups                   independent source groups behind the cluster's links
+#   noise_members                   members tagged as noise
+#   temporal_coherence              share of dated strong links with no temporal penalty (0-1)
+#   reliability                     best source rating among the links (letter, A best)
+confidence:
+  levels:
+    - level: high
+      all:
+        min_strong_links: 3
+        min_pivot_families: 2
+        min_source_groups: 2
+        max_noise_members: 0
+        min_temporal_coherence: 0.8
+        max_reliability: B
+    # Code review F-019 (analyst 2026-11-22, option A): Moderate needs two strong links from two
+    # distinct pivot families (it rested on one strong link plus any one of three easy extras).
+    - level: moderate
+      all:
+        min_strong_links: 2
+        min_pivot_families: 2
+  # Relationship types that count as one pivot family. Unlisted types are their own family.
+  pivot_families:
+    resolution: [resolves_to, historical_resolves_to]
+    certificate: [presents_certificate, cert_san_contains]
+    # #56 (analyst 2026-11-16): a certificate's CN, OU and O tokens often restate one fact (mkcert
+    # writes the same user@machine in the issuer CN and OU), so together they are one family.
+    cert_token: [shares_cert_cn, shares_cert_ou, shares_cert_org]
+  # ADR-0008: these links join a cluster (connectivity) but never count as evidence for its
+  # confidence: a subdomain link restates names a source already gave.
+  derived_relationships: [subdomain_of]

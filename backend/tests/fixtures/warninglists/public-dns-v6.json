@@ -1,0 +1,20 @@
+{
+  "description": "Event contains one or more public IPv6 DNS resolvers as attribute with an IDS flag set",
+  "list": [
+    "2001:148f:fffe::1",
+    "2001:148f:ffff::1",
+    "2001:1608:10:25::1c04:b12f",
+    "2001:1608:10:25::9249:d69b",
+    "2001:19f0:5:3bd7:5400:4ff:fe05:da83"
+  ],
+  "matching_attributes": [
+    "ip-src",
+    "ip-dst",
+    "domain|ip",
+    "ip-src|port",
+    "ip-dst|port"
+  ],
+  "name": "List of known IPv6 public DNS resolvers",
+  "type": "cidr",
+  "version": 20260829
+}

@@ -1,0 +1,68 @@
+# Playbooks (T2.06, spec §6.3/§6.4): deterministic, ordered transforms with conditions, executed as
+# a `playbook` run. ANALYST TUNING (HR-09): reorder, add or remove steps here.
+#
+# Loader rules (fail closed): every step must be a catalog transform; only `opsec: passive`
+# transforms (live DNS stays manual — analyst decision 2026-10-31); no duplicate transform in one
+# playbook. A step runs on every entity of its input type in the case at that point; pairs already
+# done in the case are skipped, so re-running a playbook is idempotent. Paid steps are capped by
+# the run budget (`max_api_credits`), quota steps by the source daily cap (urlscan 1,000/day).
+# VirusTotal (1 request/day) is deliberately absent from these defaults: manual pivots only.
+playbooks:
+  - id: infra_standard
+    title: Standard infrastructure hunt
+    description: Free enrichment first (RDAP, certificate transparency, RIPEstat, Shodan host lookups), then the paid pivots within the run budget — cert-to-hosts, fingerprint fan-outs, Censys host lookups, urlscan scans of the domains and IPs found.
+    steps:
+      - { transform: rdap.domain_registration }
+      - { transform: crtsh.domain_to_certs }
+      - { transform: crtsh.subdomains_via_certs }
+      - { transform: crtsh.cert_fingerprint }
+      - { transform: shodan.domain_resolve }
+      - { transform: shodan.domain_dns_records }
+      - { transform: shodan.ip_host }
+      - { transform: shodan.ipv6_host }
+      - { transform: ripestat.ip_network }
+      - { transform: ripestat.ipv6_network }
+      - { transform: ripestat.asn_overview }
+      - { transform: shodan.cert_to_hosts }
+      - { transform: shodan.body_hash_to_hosts }
+      - { transform: shodan.favicon_to_hosts }
+      - { transform: shodan.jarm_to_hosts }
+      - { transform: censys.ip_host, when: { source_enabled: censys } }
+      - { transform: censys.ipv6_host, when: { source_enabled: censys } }
+      - { transform: censys.cert_lookup, when: { source_enabled: censys } }
+      - { transform: urlscan.domain_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.page_domain_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.ipv4_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.ipv6_scans, when: { source_enabled: urlscan } }
+  - id: cert_reuse
+    title: Certificate reuse
+    description: From every certificate in the case — the SHA-1 fingerprint, then every host presenting it (Shodan, Censys), then those hosts' details and hosting. The classic infra-clustering pivot.
+    steps:
+      - { transform: crtsh.cert_fingerprint }
+      - { transform: shodan.cert_to_hosts }
+      - { transform: censys.cert_lookup, when: { source_enabled: censys } }
+      - { transform: censys.cert_sha256_to_hosts, when: { source_enabled: censys } }
+      - { transform: shodan.ip_host }
+      - { transform: shodan.ipv6_host }
+      - { transform: ripestat.ip_network }
+      - { transform: ripestat.ipv6_network }
+      - { transform: urlscan.ipv4_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.ipv6_scans, when: { source_enabled: urlscan } }
+  - id: phishing_site
+    title: Phishing / scam site hunt
+    description: urlscan-first — scans of the page domain and of every URL seen, plus scans that contacted the IPs, then RDAP/CT registration and what those IPs serve (Shodan) and who hosts them (RIPEstat, Censys).
+    steps:
+      - { transform: urlscan.page_domain_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.domain_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.url_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.ipv4_scans, when: { source_enabled: urlscan } }
+      - { transform: urlscan.ipv6_scans, when: { source_enabled: urlscan } }
+      - { transform: rdap.domain_registration }
+      - { transform: crtsh.domain_to_certs }
+      - { transform: crtsh.cert_fingerprint }
+      - { transform: shodan.ip_host }
+      - { transform: shodan.ipv6_host }
+      - { transform: shodan.cert_to_hosts }
+      - { transform: ripestat.ip_network }
+      - { transform: ripestat.ipv6_network }
+      - { transform: censys.ip_host, when: { source_enabled: censys } }

@@ -1,0 +1,22 @@
+# False positives reviewed by a human or agent. One gitleaks fingerprint per line, with the reason above it.
+
+# Public SSH *host* key of Volt Typhoon KV-botnet infrastructure (threat-intel IOC, not a credential),
+# from the analyst's course notes. Reviewed 2026-10-30.
+30b239158917f13a39d39a76ff2f8b5a609effd0:skills/analyst-notes/references/challenge-volt-typhoon-kv-botnet.md:generic-api-key:73
+
+# Test fixture: a variable named `key` holding a fake cluster key ("c1"*8), not a credential.
+# Reviewed 2026-11-01.
+062cb8c119a40fdf4d6a6dd31cfb1e82aaea2b87:backend/tests/test_assessment.py:generic-api-key:78
+
+# RFC 6238 Appendix B public test vector (base32 of ASCII "12345678901234567890"), used to check
+# the TOTP implementation in tests. It is a published constant, not a credential. Reviewed 2026-11-03.
+a33b859d17f4882f58737e2209b681c173b2f23c:backend/tests/test_auth_users.py:generic-api-key:69
+
+# Test fixture: FAKE_KEY in the settings tests, a made-up value the tests check is never echoed
+# by the API. Not a credential. Reviewed 2026-11-11.
+0a7ba83316bb4ed66c39530ce92a85f82f0f2c83:backend/tests/test_settings_routes.py:generic-api-key:17
+
+# Test fixture: FAKE_KEY in the blob-store tests (T1.44, F-003), a made-up value the tests check
+# never reaches a stored blob. Not a credential; replaced by a low-entropy value in the next commit.
+# Reviewed 2026-11-22.
+c49e5b5f2a514b9835baa6f67f14f8ae0d485b72:backend/tests/test_blob_store.py:generic-api-key:20

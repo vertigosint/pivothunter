@@ -1,0 +1,13 @@
+{
+  "id": "msg_synthetic_tool_use",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-5-5",
+  "content": [
+    {"type": "text", "text": "Looking it up."},
+    {"type": "tool_use", "id": "toolu_synthetic01", "name": "lookup_ip", "input": {"ip": "198.51.100.23"}}
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {"input_tokens": 120, "output_tokens": 30}
+}

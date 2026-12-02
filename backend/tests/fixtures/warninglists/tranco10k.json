@@ -1,0 +1,17 @@
+{
+  "description": "Event contains one or more entries from the top 10K most-used sites (https://tranco-list.eu/).",
+  "list": [
+    "0lin.com",
+    "github.io",
+    "google.com"
+  ],
+  "matching_attributes": [
+    "hostname",
+    "domain",
+    "url",
+    "domain|ip"
+  ],
+  "name": "Top 10K most-used sites from Tranco",
+  "type": "hostname",
+  "version": 20261123
+}

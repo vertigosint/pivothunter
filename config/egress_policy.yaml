@@ -1,0 +1,21 @@
+# Egress policy (spec §5.3, mandatory): which data classes may be sent to each LLM provider.
+# A call carrying a class that is neither allowed nor redactable for a provider is BLOCKED
+# (that provider is skipped; if no provider in the chain qualifies, the call fails).
+# `secrets` can never be allowed: the loader rejects any policy that tries.
+# Phase 1: pseudonymising redaction (HOST_0007…) is not built yet, so `redact` classes are
+# blocked too. Falcon telemetry (corp_telemetry) therefore never reaches a cloud LLM for now.
+# `analyst_methodology` = the analyst's own notes in skills/analyst-notes/ (T2.11.b distill).
+# Analyst decision 2026-11-04: allowed to Mistral only. Material imported into skills-local/
+# is never sent to any LLM (it may be employer material) and has no data class.
+
+classes: [public_osint, case_metadata, corp_telemetry, secrets, analyst_methodology]
+
+providers:
+  anthropic:
+    kind: cloud
+    allow: [public_osint, case_metadata]
+    redact: [corp_telemetry]
+  mistral:
+    kind: cloud
+    allow: [public_osint, case_metadata, analyst_methodology]
+    redact: [corp_telemetry]

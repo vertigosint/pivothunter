@@ -1,0 +1,12 @@
+# Transform catalog (spec §6.3, HR-09). Each entry maps to a handler in tia/engine/transforms.
+# pivot_strength_prior and fanout_threshold are ANALYST TUNING (see skills/infra-pivoting).
+transforms:
+  - id: rdap.domain_registration
+    input: domain
+    output: [registrar, nameserver]
+    source: rdap
+    cost: {api_credits: 0}
+    pivot_strength_prior: medium
+    fanout_threshold: 50
+    opsec: passive
+    description: Registrar, nameservers and registration dates of a domain (RDAP, free).

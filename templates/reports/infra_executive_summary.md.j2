@@ -1,0 +1,49 @@
+{#- Executive summary (HR-15, ANALYST TUNING): at most 5 sentences, key judgment first
+    (skills/intel-writing). Variables: README.md. Every value that comes from a source or from
+    the LLM goes through `md`, `defang` or `prose`. The key judgment is the summary of the
+    assessed cluster with the highest computed confidence (the largest one on a tie). Its level
+    is the assessment's own; the computed signals follow, labelled as such, so the two never
+    read as one contradictory statement (HR-17 review 2026-11-28). -#}
+**TLP:{{ case.tlp | md }}**
+
+# Executive summary: {{ case.title | md }}
+
+{% set assessed = clusters | selectattr("assessment") | list %}
+{% set ranked = (assessed | selectattr("confidence", "equalto", "high") | list)
+    + (assessed | selectattr("confidence", "equalto", "moderate") | list)
+    + (assessed | selectattr("confidence", "equalto", "low") | list) %}
+{% macro files() -%}
+{% if file_urls %}; {{ file_urls | length }} URL(s) serve a file: {% for u in file_urls[:3] %}{{ u.value | defang }}{% if not loop.last %}, {% endif %}{% endfor %}{% if file_urls | length > 3 %} and more in the full report{% endif %}{% endif %}
+{%- endmacro %}
+{% if ranked %}
+{% set top = ranked[0] %}
+{% set argued = top.assessment.confidence_llm or top.assessment.confidence_computed %}
+**Key judgment** (assessment, {{ argued | capitalize }} confidence): {{ top.assessment.summary | prose }}
+
+Computed signals (rules, indicative): **{{ top.confidence | capitalize }}**, from {{ top.metrics.strong_links }} strong link(s), {{ top.metrics.pivot_families }} pivot type(s) and {{ top.metrics.source_groups }} independent source(s){% if argued != top.confidence %}; the assessment's level differs because the rules count links and cannot read what a trait means (its reasons are in the full report){% endif %}.
+
+The hunt started from {{ seeds | length }} seed indicator(s) and mapped {{ stats.entities }} entities into {{ stats.clusters }} cluster(s) of strong, time-coherent links{{ files() }}.
+{% if ranked | length > 1 %}{{ ranked | length - 1 }} other assessed cluster(s) are in the full assessment report.
+{% endif %}
+{% if top.assessment.next_steps %}Next step: {{ top.assessment.next_steps[0] | prose }}
+{% endif %}
+{% elif verdict and not clusters %}
+**Key judgment** (computed signals, indicative): {{ verdict.headline | md }}.{% if verdict.caveat %} {{ verdict.caveat | md }}{% endif %}
+
+The hunt started from {{ seeds | length }} seed indicator(s), ran {{ verdict.lookups }} lookup(s) and mapped {{ stats.entities }} entities; no strong, time-coherent link formed a cluster{{ files() }}.
+Next step: {{ verdict.next_step | md }}
+{% else %}
+**Key judgment.** None yet: no cluster has an accepted assessment.{% if verdict %} Hunt outcome (computed signals, indicative): {{ verdict.headline | md }}.{% endif %}
+
+The hunt started from {{ seeds | length }} seed indicator(s) and mapped {{ stats.entities }} entities into {{ stats.clusters }} cluster(s) of strong, time-coherent links{{ files() }}.
+Next step: assess the clusters from the graph view (Clusters panel).
+{% endif %}
+{% if open_leads and open_leads.total %}
+
+Open leads (counted by rules, not a judgment): {{ open_leads.total }} pivot(s) nobody ran yet{% if open_leads.by_class.free %}, {{ open_leads.by_class.free }} of them free{% endif %}{% if open_leads.by_class.needs_credit %}, {{ open_leads.by_class.needs_credit }} needing a credit{% endif %}{% if open_leads.by_class.analyst_only %}, {{ open_leads.by_class.analyst_only }} analyst-only{% endif %}{% if open_leads.by_class.no_key %}, {{ open_leads.by_class.no_key }} on a source without a key{% endif %}; they are listed in the full report.
+{% endif %}
+
+---
+Generated {{ generated_at | md }} by {{ tool.name | md }} {{ tool.version | md }}. Passive collection only. Citations `[E:n]` refer to the evidence appendix of the full assessment report (`infra_assessment`).
+
+**TLP:{{ case.tlp | md }}**
