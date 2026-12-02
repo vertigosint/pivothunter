@@ -1,4 +1,4 @@
-"""v0.1 smoke suite (T1.29): the analyst's main path through the real UI, headless.
+"""Smoke suite (T1.29): the analyst's main path through the real UI, headless.
 
 Usage (from backend/, stack running at http://localhost:8080):
     TIA_SMOKE_USER=<user> TIA_SMOKE_PASSWORD=<password> \
@@ -7,19 +7,20 @@ Usage (from backend/, stack running at http://localhost:8080):
 Credentials come from the environment only, never from this file. Uses the locally installed
 Chrome (`channel="chrome"`), so no browser download.
 
-Free by construction: nothing here starts a run, spends a credit or calls an LLM. The urlscan
-signature is validated for syntax only (urlscan has no free count, so nothing is sent), and no
-Shodan count is triggered. Everything the suite creates lives in one
-throw-away case, deleted at the end even when a check fails.
+Free by construction: nothing here starts a run, spends a credit or calls an LLM. The rule the
+Rules tab checks is malformed, so it never reaches a count, and no Shodan count is triggered.
+Everything the suite creates lives in one throw-away case, deleted at the end even when a check
+fails.
 
 Checks:
  1. sign in with a local account;
  2. create a case whose title is an XSS string, and check it renders as text;
  3. paste seeds (refanged), see the parser's preview, import them;
  4. the graph renders; full-window mode opens, the inspector edge reveals, Esc leaves;
- 5. the executive summary opens in a plain-text preview and downloads, TLP-marked, inventing nothing;
+ 5. the executive summary opens in a plain-text preview and downloads, TLP-marked, invents
+    nothing;
  6. the Agent and Playbook panels open with an estimate; budgets can be typed (no run started);
- 7. a urlscan signature written in native syntax is validated, stored canonically, deleted;
+ 7. the Rules tab shows its empty state, and a malformed Athar rule is refused by the check;
  8. Settings lists the sources and never shows a key; with an admin account, the API keys form
     (T1.36) refuses a wrong password, then sets a fake `validin` key (only when none is set; the
     stack has no Validin client, so nothing is called), never shows it back, and removes it;
@@ -65,11 +66,12 @@ def sign_in(page: Page) -> None:
 
 def create_case(page: Page, title: str = TITLE, kind: str = "Pivot / hunting") -> None:
     step(f"create a {kind} case" + (" titled with an XSS string" if title == TITLE else ""))
-    page.get_by_role("button", name="New", exact=True).click()
-    page.get_by_label("Case title").fill(title)
+    page.get_by_role("button", name="New case", exact=True).click()  # a dialog since T2.30
+    page.get_by_role("textbox", name="Title", exact=True).fill(title)
     create = page.get_by_role("button", name="Create case")
     expect(create).to_be_disabled()  # T1.37: no kind is preselected
-    page.get_by_role("radio", name=kind).check()  # substring of the label
+    page.get_by_text(kind, exact=True).click()  # the kind card (its radio is visually hidden)
+    expect(page.get_by_role("radio", name=kind)).to_be_checked()
     create.click()
     expect(page.get_by_role("heading", name=title)).to_be_visible()
     assert page.evaluate("window.__pwned") is None, "the case title was rendered as HTML"
@@ -78,7 +80,13 @@ def create_case(page: Page, title: str = TITLE, kind: str = "Pivot / hunting") -
 
 def import_seeds(page: Page) -> None:
     step("paste seeds, preview, import")
-    page.get_by_role("tab", name="Indicators").click()
+    # An empty pivot case opens on Indicators by itself once it has loaded (text typed before that
+    # is lost when the intake remounts), and moves to the graph after its first import unless the
+    # analyst chose the tab: wait for the switch, then choose Indicators, as an analyst would.
+    indicators = page.get_by_role("tab", name="Indicators")
+    expect(indicators).to_have_attribute("aria-selected", "true")
+    indicators.click()
+    expect(page.locator("#seed-text")).to_be_visible()
     page.locator("#seed-text").fill(SEEDS)
     button = page.get_by_role("button", name=re.compile(r"^Import \d+ seeds?$"))
     expect(button).to_be_enabled()
@@ -108,16 +116,18 @@ def executive_summary(page: Page) -> None:
     page.get_by_label("Report template").select_option("infra_executive_summary")
     page.get_by_role("button", name="Report", exact=True).click()
     preview = page.get_by_role("dialog")
-    expect(preview).to_contain_text("None yet: no cluster has an accepted assessment.")
+    # No run: the key judgment is the code-computed hunt outcome (T2.27), never invented.
+    expect(preview).to_contain_text("Key judgment (computed signals, indicative): Not hunted yet.")
     assert preview.locator("img").count() == 0, "the report preview rendered HTML"
     with page.expect_download() as info:
         preview.get_by_role("button", name="Download").click()
     page.keyboard.press("Escape")
     expect(preview).to_have_count(0)
     path = info.value.path()
-    text = open(path, encoding="utf-8").read()  # noqa: PTH123 - Playwright's temp file
+    with open(path, encoding="utf-8") as report:  # noqa: PTH123 - Playwright's temp file
+        text = report.read()
     assert text.startswith("**TLP:"), "the report is not TLP-marked"
-    assert "None yet: no cluster has an accepted assessment." in text
+    assert "**Key judgment** (computed signals, indicative): Not hunted yet." in text
     # The `md` filter escapes the XSS title (`\<img ...`): no raw tag may survive.
     assert "<img" not in text.replace("\\<", ""), "the case title reached the report unescaped"
 
@@ -143,19 +153,15 @@ def run_panels(page: Page) -> None:
     page.get_by_role("button", name="Playbook", exact=True).click()
 
 
-def signature(page: Page) -> None:
-    step("urlscan signature in native syntax: validated, canonical, deleted")
-    page.get_by_role("tab", name="Signatures").click()
-    page.locator("#sig-name").fill("smoke urlscan")
-    page.locator("#sig-type").select_option("urlscan_query")
-    page.locator("#sig-text").fill("domain:example.com")
-    page.get_by_role("button", name="Validate and save").click()
-    card = page.locator("li", has_text="smoke urlscan")
-    expect(card).to_be_visible()
-    expect(card.get_by_text("valid", exact=True)).to_be_visible()
-    card.get_by_role("button", name="Delete smoke urlscan").click()
-    card.get_by_role("button", name="Delete", exact=True).click()
-    expect(page.get_by_text("No signature yet")).to_be_visible()
+def rules_tab(page: Page) -> None:
+    step("Rules tab: empty state; a malformed rule is refused by the check (nothing counted)")
+    page.get_by_role("tab", name="Rules").click()
+    expect(page.get_by_text("No rule validated yet")).to_be_visible()
+    page.get_by_role("button", name="Bring a rule").click()
+    page.get_by_role("textbox", name="Athar rule (YAML)").fill("title: [not closed")
+    page.get_by_role("button", name="Check", exact=True).click()
+    expect(page.get_by_role("alert")).to_be_visible()
+    page.get_by_role("tab", name="Graph").click()
 
 
 def frameworks(page: Page) -> None:
@@ -239,7 +245,7 @@ def main() -> int:
             graph_and_full_window(page)
             executive_summary(page)
             run_panels(page)
-            signature(page)
+            rules_tab(page)
             settings(page)
             delete_case(page)
             created = None

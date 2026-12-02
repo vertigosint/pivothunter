@@ -38,7 +38,7 @@ uses its codename `tia` (Python package, CLI, `TIA_*` settings).
 |---|---|
 | Backend | `cd backend && uv sync --extra dev` then `uv run --extra dev pytest`, `uv run --extra dev ruff check .`, `uv run --extra dev ruff format --check .`, `uv run --extra dev mypy --strict tia`, `uv run --extra dev bandit -q -r tia -ll` |
 | Frontend | `cd frontend && corepack pnpm install` then `corepack pnpm format:check`, `corepack pnpm lint`, `corepack pnpm build` (pnpm is pinned in `package.json`; never add a `package-lock.json`) |
-| Stack | `docker compose up -d --build --wait`, then `uv run --no-project --with httpx python scripts/smoke/smoke.py` |
+| Stack | `docker compose up -d --build --wait`, then `TIA_SMOKE_USER=… TIA_SMOKE_PASSWORD=… uv run --no-project --with playwright python scripts/smoke/smoke.py` (local Chrome, free: no run, no credit, no LLM call) |
 | Secrets | `docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1 git /repo --redact` |
 
 ## Conventions by area

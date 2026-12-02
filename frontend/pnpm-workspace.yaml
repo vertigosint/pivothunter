@@ -1,0 +1,6 @@
+# pnpm settings for this single-package project (no workspace packages).
+overrides:
+  # GHSA-ghv9-86vm-4v8m (critical, command injection on Windows batch files) in cross-spawn
+  # <7.1.0, reached only through ESLint (dev tooling). 7.1.2 = upstream tag v7.1.2 (9bfd202) by the
+  # package's maintainer, checked 2026-12-02. Drop this once ESLint depends on >=7.1.0 itself.
+  "cross-spawn@>=7.0.0 <7.1.0": "7.1.2"

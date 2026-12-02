@@ -5,7 +5,8 @@ FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 WORKDIR /app
 # pnpm version + sha512 are pinned by package.json "packageManager"; corepack verifies them.
-COPY frontend/package.json frontend/pnpm-lock.yaml ./
+# pnpm-workspace.yaml holds the dependency overrides the lockfile records (frozen install).
+COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile
 COPY frontend/ .
 RUN pnpm build

@@ -98,7 +98,10 @@ def _download(url: str) -> bytes:
     if not url.startswith("https://github.com/Athar-HQ/Athar/releases/download/"):
         raise OracleError("refusing a download outside the pinned release")
     request = urllib.request.Request(url, headers={"User-Agent": "tia-athar-oracle"})  # noqa: S310
-    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310  # nosec B310
+    # The URL was checked just above: https and the pinned release path only, never `file://`
+    # (semgrep's dynamic-urllib rule, bandit B310 and ruff S310 all flag the call itself).
+    opened = urllib.request.urlopen(request, timeout=60)  # noqa: S310  # nosec B310  # nosemgrep
+    with opened as response:
         data: bytes = response.read(MAX_ARCHIVE + 1)
     if len(data) > MAX_ARCHIVE:
         raise OracleError("archive larger than the cap")
